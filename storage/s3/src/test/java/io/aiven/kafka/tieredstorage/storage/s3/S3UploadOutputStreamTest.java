@@ -46,6 +46,10 @@ import software.amazon.awssdk.services.s3.model.CompleteMultipartUploadResponse;
 import software.amazon.awssdk.services.s3.model.CompletedPart;
 import software.amazon.awssdk.services.s3.model.CreateMultipartUploadRequest;
 import software.amazon.awssdk.services.s3.model.CreateMultipartUploadResponse;
+import software.amazon.awssdk.services.s3.model.HeadObjectRequest;
+import software.amazon.awssdk.services.s3.model.HeadObjectResponse;
+import software.amazon.awssdk.services.s3.model.NoSuchKeyException;
+import software.amazon.awssdk.services.s3.model.NoSuchUploadException;
 import software.amazon.awssdk.services.s3.model.PutObjectRequest;
 import software.amazon.awssdk.services.s3.model.PutObjectResponse;
 import software.amazon.awssdk.services.s3.model.StorageClass;
@@ -215,6 +219,92 @@ class S3UploadOutputStreamTest {
         verify(mockedS3).abortMultipartUpload(abortMultipartUploadRequestCaptor.capture());
 
         assertAbortMultipartUploadRequest(abortMultipartUploadRequestCaptor.getValue());
+    }
+
+    @Test
+    void abortFailureDoesNotReplaceCompleteError() throws Exception {
+        when(mockedS3.uploadPart(any(UploadPartRequest.class), any(RequestBody.class)))
+            .thenReturn(newUploadPartResponse("SOME_ETAG#1"));
+        final RuntimeException completeError = new RuntimeException("complete failed");
+        final RuntimeException abortError = new RuntimeException("abort failed");
+        when(mockedS3.completeMultipartUpload(any(CompleteMultipartUploadRequest.class))).thenThrow(completeError);
+        when(mockedS3.abortMultipartUpload(any(AbortMultipartUploadRequest.class))).thenThrow(abortError);
+
+        final var out = new S3UploadOutputStream(BUCKET_NAME, FILE_KEY, 10, mockedS3);
+        out.write(new byte[10]);
+
+        assertThatThrownBy(out::close)
+            .isInstanceOf(IOException.class)
+            .hasRootCause(completeError)
+            .satisfies(e -> assertThat(completeError.getSuppressed()).containsExactly(abortError));
+    }
+
+    @Test
+    void noSuchUploadOnCompleteIsSuccessWhenObjectSizeMatches() throws Exception {
+        when(mockedS3.uploadPart(any(UploadPartRequest.class), any(RequestBody.class)))
+            .thenReturn(newUploadPartResponse("SOME_ETAG#1"));
+        when(mockedS3.completeMultipartUpload(any(CompleteMultipartUploadRequest.class)))
+            .thenThrow(NoSuchUploadException.builder().message("gone").build());
+        when(mockedS3.headObject(any(HeadObjectRequest.class)))
+            .thenReturn(HeadObjectResponse.builder().contentLength(10L).build());
+
+        final var out = new S3UploadOutputStream(BUCKET_NAME, FILE_KEY, 10, mockedS3);
+        out.write(new byte[10]);
+
+        assertThatCode(out::close).doesNotThrowAnyException();
+
+        verify(mockedS3).headObject(any(HeadObjectRequest.class));
+        verify(mockedS3, never()).abortMultipartUpload(any(AbortMultipartUploadRequest.class));
+    }
+
+    @Test
+    void noSuchUploadOnCompleteFailsWhenObjectSizeDiffers() throws Exception {
+        when(mockedS3.uploadPart(any(UploadPartRequest.class), any(RequestBody.class)))
+            .thenReturn(newUploadPartResponse("SOME_ETAG#1"));
+        final var noSuchUpload = NoSuchUploadException.builder().message("gone").build();
+        when(mockedS3.completeMultipartUpload(any(CompleteMultipartUploadRequest.class))).thenThrow(noSuchUpload);
+        when(mockedS3.headObject(any(HeadObjectRequest.class)))
+            .thenReturn(HeadObjectResponse.builder().contentLength(5L).build());
+
+        final var out = new S3UploadOutputStream(BUCKET_NAME, FILE_KEY, 10, mockedS3);
+        out.write(new byte[10]);
+
+        assertThatThrownBy(out::close).isInstanceOf(IOException.class).hasRootCause(noSuchUpload);
+        verify(mockedS3, never()).abortMultipartUpload(any(AbortMultipartUploadRequest.class));
+    }
+
+    @Test
+    void noSuchUploadOnCompleteFailsWhenObjectMissing() throws Exception {
+        when(mockedS3.uploadPart(any(UploadPartRequest.class), any(RequestBody.class)))
+            .thenReturn(newUploadPartResponse("SOME_ETAG#1"));
+        final var noSuchUpload = NoSuchUploadException.builder().message("gone").build();
+        when(mockedS3.completeMultipartUpload(any(CompleteMultipartUploadRequest.class))).thenThrow(noSuchUpload);
+        when(mockedS3.headObject(any(HeadObjectRequest.class)))
+            .thenThrow(NoSuchKeyException.builder().message("missing").build());
+
+        final var out = new S3UploadOutputStream(BUCKET_NAME, FILE_KEY, 10, mockedS3);
+        out.write(new byte[10]);
+
+        assertThatThrownBy(out::close).isInstanceOf(IOException.class).hasRootCause(noSuchUpload);
+        verify(mockedS3, never()).abortMultipartUpload(any(AbortMultipartUploadRequest.class));
+    }
+
+    @Test
+    void noSuchUploadOnCompleteFailsWhenHeadObjectFails() throws Exception {
+        when(mockedS3.uploadPart(any(UploadPartRequest.class), any(RequestBody.class)))
+            .thenReturn(newUploadPartResponse("SOME_ETAG#1"));
+        final var noSuchUpload = NoSuchUploadException.builder().message("gone").build();
+        final var headError = new RuntimeException("head failed");
+        when(mockedS3.completeMultipartUpload(any(CompleteMultipartUploadRequest.class))).thenThrow(noSuchUpload);
+        when(mockedS3.headObject(any(HeadObjectRequest.class))).thenThrow(headError);
+
+        final var out = new S3UploadOutputStream(BUCKET_NAME, FILE_KEY, 10, mockedS3);
+        out.write(new byte[10]);
+
+        assertThatThrownBy(out::close)
+            .isInstanceOf(IOException.class)
+            .hasRootCause(noSuchUpload)
+            .satisfies(e -> assertThat(noSuchUpload.getSuppressed()).containsExactly(headError));
     }
 
     @Test
