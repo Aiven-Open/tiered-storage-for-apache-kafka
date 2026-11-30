@@ -33,7 +33,7 @@ ext {
 
     icebergVersion = "1.12.0"
 
-    parquetVersion = "1.15.2"
+    parquetVersion = "1.18.2"
 
     hadoopVersion = "3.4.1"
 }
