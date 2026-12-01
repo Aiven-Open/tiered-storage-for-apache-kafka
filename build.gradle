@@ -124,7 +124,7 @@ subprojects {
 
         apacheCommonsIOVersion = "2.22.0"
 
-        jacksonVersion = "2.21.3"
+        jacksonVersion = "2.23.0"
 
         awaitilityVersion = "4.3.0"
 
