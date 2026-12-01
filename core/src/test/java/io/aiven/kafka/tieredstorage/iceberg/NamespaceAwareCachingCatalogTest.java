@@ -77,7 +77,7 @@ class NamespaceAwareCachingCatalogTest {
     void doesNotCacheWhenDisabled() {
         when(originalCatalog.loadTable(tableIdentifier)).thenReturn(table);
 
-        final NamespaceAwareCachingCatalog catalog = NamespaceAwareCachingCatalog.wrap(originalCatalog, 1L);
+        final NamespaceAwareCachingCatalog catalog = NamespaceAwareCachingCatalog.wrap(originalCatalog, 0L);
         
         catalog.loadTable(tableIdentifier);
         catalog.loadTable(tableIdentifier);
