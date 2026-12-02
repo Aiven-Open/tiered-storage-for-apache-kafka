@@ -17,6 +17,6 @@
 package io.aiven.kafka.tieredstorage;
 
 @FunctionalInterface
-interface UploadMetricReporter {
+public interface UploadMetricReporter {
     void report(final ObjectKeyFactory.Suffix suffix, final long bytes);
 }

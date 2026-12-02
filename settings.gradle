@@ -16,6 +16,7 @@
 
 rootProject.name = 'tiered-storage-for-apache-kafka'
 include 'core'
+include 'iceberg'
 include 'storage'
 include 'storage:core'
 include 'storage:filesystem'

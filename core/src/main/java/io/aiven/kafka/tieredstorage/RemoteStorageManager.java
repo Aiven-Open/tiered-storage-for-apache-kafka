@@ -23,6 +23,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.TimeUnit;
 
+import org.apache.kafka.common.config.ConfigException;
 import org.apache.kafka.common.metrics.MetricConfig;
 import org.apache.kafka.common.metrics.Sensor;
 import org.apache.kafka.common.utils.Time;
@@ -49,7 +50,7 @@ public class RemoteStorageManager implements org.apache.kafka.server.log.remote.
     private static final Logger log = LoggerFactory.getLogger(RemoteStorageManager.class);
 
     private KafkaRemoteStorageManager kafkaRsm;
-    private IcebergRemoteStorageManager icebergRsm;
+    private InternalRemoteStorageManager icebergRsm;
     private InternalRemoteStorageManagerSelector irsmSelector;
 
     private final Time time;
@@ -86,9 +87,23 @@ public class RemoteStorageManager implements org.apache.kafka.server.log.remote.
 
         this.kafkaRsm = new KafkaRemoteStorageManager(log, time, config);
         this.icebergRsm = segmentFormat == SegmentFormat.ICEBERG
-            ? new IcebergRemoteStorageManager(log, time, config)
+            ? createIcebergRsm(log, time, config)
             : null;
         this.irsmSelector = new InternalRemoteStorageManagerSelector(segmentFormat, kafkaRsm, icebergRsm);
+    }
+
+    /**
+     * Creates the RSM for the Iceberg segment format.
+     *
+     * <p>The Iceberg support is shipped separately, so this fails unless it is overridden by the Iceberg
+     * distribution's {@code io.aiven.kafka.tieredstorage.iceberg.DualFormatRemoteStorageManager}.
+     */
+    protected InternalRemoteStorageManager createIcebergRsm(
+        final Logger log, final Time time, final RemoteStorageManagerConfig config
+    ) {
+        throw new ConfigException(
+            "The Iceberg segment format requires the Iceberg distribution on the class path and "
+                + "io.aiven.kafka.tieredstorage.iceberg.DualFormatRemoteStorageManager as the RSM class");
     }
 
     @Override
