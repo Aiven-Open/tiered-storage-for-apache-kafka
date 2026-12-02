@@ -132,7 +132,7 @@ subprojects {
 
         gcpSdkVersion = "2.79.0"
 
-        azureSdkVersion = "1.3.3"
+        azureSdkVersion = "1.3.10"
 
         testcontainersVersion = "2.0.5"
 

@@ -23,6 +23,8 @@ dependencies {
     integrationTestImplementation "commons-io:commons-io:$apacheCommonsIOVersion"
     integrationTestImplementation("software.amazon.awssdk:s3:$awsSdkVersion") {
         exclude group: "org.slf4j"
+        // Brings Netty 4.1 `netty-codec`, which clashes with Netty 4.2 `netty-codec-base` required by Azure SDK.
+        exclude group: "software.amazon.awssdk", module: "netty-nio-client"
     }
     integrationTestImplementation ("com.google.cloud:google-cloud-storage:$gcpSdkVersion") {
         exclude group: "org.slf4j"
