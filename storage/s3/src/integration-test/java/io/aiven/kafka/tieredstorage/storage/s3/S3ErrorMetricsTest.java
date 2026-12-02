@@ -67,7 +67,7 @@ class S3ErrorMetricsTest {
     private ObjectName s3MetricsObjectName;
     private final Random random = new Random();
     // The minimum allowed part size. The tests only need payloads just below and just above it.
-    // A larger one makes WireMock hold hundreds of MB of request bodies (4 attempts per case),
+    // A larger one makes WireMock hold hundreds of MB of request bodies (3 attempts per case),
     // which can exhaust the default test heap and make the retry counts flaky.
     private static final int UPLOAD_PART_SIZE = 5 * 1024 * 1024;
 
@@ -123,9 +123,9 @@ class S3ErrorMetricsTest {
                 .isEqualTo(statusCode);
         }
 
-        // Comparing to 4 since the SDK makes 3 retries by default.
+        // Comparing to 3 since the SDK makes 2 retries by default.
         assertThat(MBEAN_SERVER.getAttribute(s3MetricsObjectName, metricName + "-total"))
-            .isEqualTo(4.0);
+            .isEqualTo(3.0);
         assertThat(MBEAN_SERVER.getAttribute(s3MetricsObjectName, metricName + "-rate"))
             .asInstanceOf(DOUBLE)
             .isGreaterThan(0.0);
@@ -229,9 +229,9 @@ class S3ErrorMetricsTest {
             .hasMessageStartingWith(
                 "HTTP request execution did not complete before the specified timeout configuration: 100 millis");
 
-        // Comparing to 4 since the SDK makes 3 retries by default.
+        // Comparing to 3 since the SDK makes 2 retries by default.
         assertThat(MBEAN_SERVER.getAttribute(s3MetricsObjectName, metricName + "-total"))
-            .isEqualTo(4.0);
+            .isEqualTo(3.0);
         assertThat(MBEAN_SERVER.getAttribute(s3MetricsObjectName, metricName + "-rate"))
             .asInstanceOf(DOUBLE)
             .isGreaterThan(0.0);
@@ -262,9 +262,9 @@ class S3ErrorMetricsTest {
             .cause()
             .hasMessageStartingWith("Unable to execute HTTP request: The target server failed to respond");
 
-        // Comparing to 4 since the SDK makes 3 retries by default.
+        // Comparing to 3 since the SDK makes 2 retries by default.
         assertThat(MBEAN_SERVER.getAttribute(s3MetricsObjectName, metricName + "-total"))
-            .isEqualTo(4.0);
+            .isEqualTo(3.0);
         assertThat(MBEAN_SERVER.getAttribute(s3MetricsObjectName, metricName + "-rate"))
             .asInstanceOf(DOUBLE)
             .isGreaterThan(0.0);
