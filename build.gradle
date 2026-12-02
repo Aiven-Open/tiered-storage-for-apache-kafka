@@ -126,7 +126,7 @@ subprojects {
 
         jacksonVersion = "2.23.0"
 
-        awaitilityVersion = "4.3.0"
+        awaitilityVersion = "4.4.0"
 
         awsSdkVersion = "2.57.8"
 
