@@ -32,11 +32,11 @@ import io.aiven.kafka.tieredstorage.storage.BytesRange;
 
 import org.slf4j.Logger;
 
-abstract class InternalRemoteStorageManager implements Closeable {
+public abstract class InternalRemoteStorageManager implements Closeable {
     protected final Logger log;
     protected final Time time;
 
-    InternalRemoteStorageManager(
+    protected InternalRemoteStorageManager(
         final Logger log, final Time time,
         final RemoteStorageManagerConfig config
     ) {
@@ -44,23 +44,23 @@ abstract class InternalRemoteStorageManager implements Closeable {
         this.time = Objects.requireNonNull(time);
     }
 
-    abstract Optional<RemoteLogSegmentMetadata.CustomMetadata> copyLogSegmentData(
+    public abstract Optional<RemoteLogSegmentMetadata.CustomMetadata> copyLogSegmentData(
         final RemoteLogSegmentMetadata remoteLogSegmentMetadata,
         final LogSegmentData logSegmentData,
         final UploadMetricReporter uploadMetricReporter
     ) throws RemoteStorageException;
 
-    abstract InputStream fetchLogSegment(
+    public abstract InputStream fetchLogSegment(
         final RemoteLogSegmentMetadata remoteLogSegmentMetadata,
         final BytesRange range
     ) throws RemoteStorageException, SegmentManifestNotFoundException;
 
-    abstract InputStream fetchIndex(
+    public abstract InputStream fetchIndex(
         final RemoteLogSegmentMetadata remoteLogSegmentMetadata,
         final RemoteStorageManager.IndexType indexType
     ) throws RemoteStorageException, SegmentManifestNotFoundException;
 
-    abstract void deleteLogSegmentData(
+    public abstract void deleteLogSegmentData(
         final RemoteLogSegmentMetadata remoteLogSegmentMetadata
     ) throws RemoteStorageException;
 }

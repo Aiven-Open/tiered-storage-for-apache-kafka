@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package io.aiven.kafka.tieredstorage;
+package io.aiven.kafka.tieredstorage.iceberg;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -36,13 +36,10 @@ import org.apache.kafka.server.log.remote.storage.RemoteStorageException;
 import org.apache.kafka.server.log.remote.storage.RemoteStorageManager;
 import org.apache.kafka.storage.internals.log.OffsetIndex;
 
+import io.aiven.kafka.tieredstorage.InternalRemoteStorageManager;
+import io.aiven.kafka.tieredstorage.ObjectKeyFactory;
+import io.aiven.kafka.tieredstorage.UploadMetricReporter;
 import io.aiven.kafka.tieredstorage.config.RemoteStorageManagerConfig;
-import io.aiven.kafka.tieredstorage.iceberg.BatchEnumeration;
-import io.aiven.kafka.tieredstorage.iceberg.IcebergConfig;
-import io.aiven.kafka.tieredstorage.iceberg.IcebergTableManager;
-import io.aiven.kafka.tieredstorage.iceberg.MultiFileReader;
-import io.aiven.kafka.tieredstorage.iceberg.RecordBatchGrouper;
-import io.aiven.kafka.tieredstorage.iceberg.StructureProvider;
 import io.aiven.kafka.tieredstorage.iceberg.data.IcebergWriter;
 import io.aiven.kafka.tieredstorage.iceberg.data.ParquetAvroValueReaders;
 import io.aiven.kafka.tieredstorage.iceberg.data.RowSchema;
@@ -90,8 +87,8 @@ public class IcebergRemoteStorageManager extends InternalRemoteStorageManager {
     private final Namespace icebergNamespace;
     private final StructureProvider structureProvider;
 
-    IcebergRemoteStorageManager(final Logger log, final Time time,
-                                final RemoteStorageManagerConfig config) {
+    public IcebergRemoteStorageManager(final Logger log, final Time time,
+                                       final RemoteStorageManagerConfig config) {
         super(log, time, config);
         this.customMetadataFields = config.customMetadataKeysIncluded();
         this.customMetadataSerde = new SegmentCustomMetadataSerde();
@@ -431,7 +428,7 @@ public class IcebergRemoteStorageManager extends InternalRemoteStorageManager {
     }
 
     @Override
-    InputStream fetchIndex(
+    public InputStream fetchIndex(
         final RemoteLogSegmentMetadata remoteLogSegmentMetadata,
         final RemoteStorageManager.IndexType indexType
     ) throws RemoteStorageException {

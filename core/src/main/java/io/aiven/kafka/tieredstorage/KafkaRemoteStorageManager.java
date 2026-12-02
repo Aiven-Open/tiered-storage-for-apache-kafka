@@ -163,7 +163,7 @@ class KafkaRemoteStorageManager extends InternalRemoteStorageManager {
     }
 
     @Override
-    Optional<RemoteLogSegmentMetadata.CustomMetadata> copyLogSegmentData(
+    public Optional<RemoteLogSegmentMetadata.CustomMetadata> copyLogSegmentData(
         final RemoteLogSegmentMetadata remoteLogSegmentMetadata,
         final LogSegmentData logSegmentData,
         final UploadMetricReporter uploadMetricReporter
@@ -448,7 +448,7 @@ class KafkaRemoteStorageManager extends InternalRemoteStorageManager {
     }
 
     @Override
-    InputStream fetchLogSegment(
+    public InputStream fetchLogSegment(
         final RemoteLogSegmentMetadata remoteLogSegmentMetadata,
         final BytesRange range
     ) throws RemoteStorageException, SegmentManifestNotFoundException {
@@ -486,7 +486,7 @@ class KafkaRemoteStorageManager extends InternalRemoteStorageManager {
     }
 
     @Override
-    InputStream fetchIndex(
+    public InputStream fetchIndex(
         final RemoteLogSegmentMetadata remoteLogSegmentMetadata,
         final RemoteStorageManager.IndexType indexType
     ) throws RemoteStorageException, SegmentManifestNotFoundException {
@@ -590,7 +590,7 @@ class KafkaRemoteStorageManager extends InternalRemoteStorageManager {
     }
 
     @Override
-    void deleteLogSegmentData(
+    public void deleteLogSegmentData(
         final RemoteLogSegmentMetadata remoteLogSegmentMetadata
     ) throws RemoteStorageException {
         try {

@@ -28,6 +28,8 @@ Here are some steps you need to make to your brokers to get started with the plu
 The plugin consists of the core library (`core-<version>.tgz`) 
 and object storage-specific libraries (`azure-<version>.tgz`, `gcs-<version>.tgz`, `s3-<version>.tgz`).
 Extract the core library and selected storage library to the same or different directories.
+The Iceberg mode is shipped separately (`iceberg-<version>.tgz`) and is needed only if you use it,
+see the [whitepaper](iceberg_whitepaper.md).
 
 **Step 2. Configure the brokers**:
 

@@ -23,9 +23,12 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.TimeUnit;
 
+import org.apache.kafka.common.KafkaException;
+import org.apache.kafka.common.config.ConfigException;
 import org.apache.kafka.common.metrics.MetricConfig;
 import org.apache.kafka.common.metrics.Sensor;
 import org.apache.kafka.common.utils.Time;
+import org.apache.kafka.common.utils.Utils;
 import org.apache.kafka.server.log.remote.storage.LogSegmentData;
 import org.apache.kafka.server.log.remote.storage.RemoteLogSegmentMetadata;
 import org.apache.kafka.server.log.remote.storage.RemoteLogSegmentMetadata.CustomMetadata;
@@ -48,8 +51,11 @@ import static io.aiven.kafka.tieredstorage.config.RemoteStorageManagerConfig.MET
 public class RemoteStorageManager implements org.apache.kafka.server.log.remote.storage.RemoteStorageManager {
     private static final Logger log = LoggerFactory.getLogger(RemoteStorageManager.class);
 
+    private static final String ICEBERG_RSM_CLASS_NAME =
+        "io.aiven.kafka.tieredstorage.iceberg.IcebergRemoteStorageManager";
+
     private KafkaRemoteStorageManager kafkaRsm;
-    private IcebergRemoteStorageManager icebergRsm;
+    private InternalRemoteStorageManager icebergRsm;
     private InternalRemoteStorageManagerSelector irsmSelector;
 
     private final Time time;
@@ -86,9 +92,23 @@ public class RemoteStorageManager implements org.apache.kafka.server.log.remote.
 
         this.kafkaRsm = new KafkaRemoteStorageManager(log, time, config);
         this.icebergRsm = segmentFormat == SegmentFormat.ICEBERG
-            ? new IcebergRemoteStorageManager(log, time, config)
+            ? newIcebergRsm(config)
             : null;
         this.irsmSelector = new InternalRemoteStorageManagerSelector(segmentFormat, kafkaRsm, icebergRsm);
+    }
+
+    // The Iceberg support is shipped separately, so it is loaded only when it is needed.
+    private InternalRemoteStorageManager newIcebergRsm(final RemoteStorageManagerConfig config) {
+        try {
+            return Utils.loadClass(ICEBERG_RSM_CLASS_NAME, InternalRemoteStorageManager.class)
+                .getConstructor(Logger.class, Time.class, RemoteStorageManagerConfig.class)
+                .newInstance(log, time, config);
+        } catch (final ClassNotFoundException e) {
+            throw new ConfigException(
+                "The Iceberg segment format requires the Iceberg distribution on the class path", e);
+        } catch (final ReflectiveOperationException e) {
+            throw new KafkaException("Cannot create the Iceberg RSM", e);
+        }
     }
 
     @Override
