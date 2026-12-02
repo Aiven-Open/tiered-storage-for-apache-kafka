@@ -48,6 +48,11 @@ jobs:
           export core_zip_file=$(ls ./core/build/distributions/ | grep zip)
           echo core_tar_file=${core_tar_file} >> $GITHUB_ENV
           echo core_zip_file=${core_zip_file} >> $GITHUB_ENV
+          # Iceberg libs
+          export iceberg_tar_file=$(ls ./iceberg/build/distributions/ | grep tgz)
+          export iceberg_zip_file=$(ls ./iceberg/build/distributions/ | grep zip)
+          echo iceberg_tar_file=${iceberg_tar_file} >> $GITHUB_ENV
+          echo iceberg_zip_file=${iceberg_zip_file} >> $GITHUB_ENV
           # S3 libs
           export s3_tar_file=$(ls ./storage/s3/build/distributions/ | grep tgz)
           export s3_zip_file=$(ls ./storage/s3/build/distributions/ | grep zip)
@@ -71,6 +76,8 @@ jobs:
 
           echo core_tar_path=`realpath ./core/build/distributions/${core_tar_file}` >> $GITHUB_ENV
           echo core_zip_path=`realpath ./core/build/distributions/${core_zip_file}` >> $GITHUB_ENV
+          echo iceberg_tar_path=`realpath ./iceberg/build/distributions/${iceberg_tar_file}` >> $GITHUB_ENV
+          echo iceberg_zip_path=`realpath ./iceberg/build/distributions/${iceberg_zip_file}` >> $GITHUB_ENV
           echo s3_tar_path=`realpath ./storage/s3/build/distributions/${s3_tar_file}` >> $GITHUB_ENV
           echo s3_zip_path=`realpath ./storage/s3/build/distributions/${s3_zip_file}` >> $GITHUB_ENV
           echo gcs_tar_path=`realpath ./storage/gcs/build/distributions/${gcs_tar_file}` >> $GITHUB_ENV
@@ -120,6 +127,24 @@ jobs:
           upload_url: ${{ steps.create_release.outputs.upload_url }}
           asset_path: ${{ env.core_zip_path }}
           asset_name: ${{ env.core_zip_file }}
+          asset_content_type: application/zip
+      - name: Upload iceberg tar
+        uses: actions/upload-release-asset@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          upload_url: ${{ steps.create_release.outputs.upload_url }}
+          asset_path: ${{ env.iceberg_tar_path }}
+          asset_name: ${{ env.iceberg_tar_file }}
+          asset_content_type: application/tar
+      - name: Upload iceberg zip
+        uses: actions/upload-release-asset@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          upload_url: ${{ steps.create_release.outputs.upload_url }}
+          asset_path: ${{ env.iceberg_zip_path }}
+          asset_name: ${{ env.iceberg_zip_file }}
           asset_content_type: application/zip
       - name: Upload s3 tar
         uses: actions/upload-release-asset@v1
