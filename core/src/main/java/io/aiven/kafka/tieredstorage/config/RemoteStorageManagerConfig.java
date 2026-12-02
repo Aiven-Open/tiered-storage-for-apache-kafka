@@ -34,7 +34,6 @@ import org.apache.kafka.common.metrics.Sensor;
 import org.apache.kafka.common.utils.Utils;
 
 import io.aiven.kafka.tieredstorage.config.validators.Null;
-import io.aiven.kafka.tieredstorage.manifest.SegmentFormat;
 import io.aiven.kafka.tieredstorage.metadata.SegmentCustomMetadataField;
 import io.aiven.kafka.tieredstorage.storage.StorageBackend;
 
@@ -42,10 +41,6 @@ import static org.apache.kafka.common.config.ConfigDef.Range.atLeast;
 import static org.apache.kafka.common.config.ConfigDef.ValidString.in;
 
 public class RemoteStorageManagerConfig extends AbstractConfig {
-    // TODO consider finding a better name
-    private static final String SEGMENT_FORMAT_CONFIG = "segment.format";
-    private static final String SEGMENT_FORMAT_DOC = "The format of the segment";
-
     public static final String STORAGE_PREFIX = "storage.";
     public static final String FETCH_INDEXES_CACHE_PREFIX = "fetch.indexes.cache.";
     public static final String SEGMENT_MANIFEST_CACHE_PREFIX = "fetch.manifest.cache.";
@@ -98,15 +93,6 @@ public class RemoteStorageManagerConfig extends AbstractConfig {
 
     public static ConfigDef configDef() {
         final ConfigDef configDef = new ConfigDef();
-
-        configDef.define(
-            SEGMENT_FORMAT_CONFIG,
-            ConfigDef.Type.STRING,
-            SegmentFormat.KAFKA.getValue(),
-            ConfigDef.ValidString.in(SegmentFormat.allowedConfigValues()),
-            ConfigDef.Importance.MEDIUM,
-            SEGMENT_FORMAT_DOC
-        );
 
         configDef.define(
             STORAGE_BACKEND_CLASS_CONFIG,
@@ -208,7 +194,6 @@ public class RemoteStorageManagerConfig extends AbstractConfig {
             ConfigDef.Importance.MEDIUM,
             UPLOAD_RATE_LIMIT_BYTES_DOC
         );
-
         return configDef;
     }
 
@@ -327,13 +312,6 @@ public class RemoteStorageManagerConfig extends AbstractConfig {
             throw new ConfigException(
                 COMPRESSION_ENABLED_CONFIG + " must be enabled if " + COMPRESSION_HEURISTIC_ENABLED_CONFIG + " is");
         }
-    }
-
-    public SegmentFormat segmentFormat() {
-        final String segmentFormatStr = getString(SEGMENT_FORMAT_CONFIG);
-        return segmentFormatStr != null
-            ? SegmentFormat.fromValue(segmentFormatStr)
-            : null;
     }
 
     public StorageBackend storage() {

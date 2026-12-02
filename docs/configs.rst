@@ -48,14 +48,6 @@ RemoteStorageManagerConfig
   * Valid Values: non-null string
   * Importance: high
 
-``segment.format``
-  The format of the segment
-
-  * Type: string
-  * Default: kafka
-  * Valid Values: [kafka, iceberg]
-  * Importance: medium
-
 ``upload.rate.limit.bytes.per.second``
   Upper bound on bytes to upload (therefore read from disk) per second. Rate limit must be equal or larger than 1 MiB/sec and less than 953 Mib/sec (10^9 byte/sec).
 
@@ -143,6 +135,14 @@ IcebergConfig
 
   * Type: string
   * Default: null
+  * Importance: medium
+
+``segment.format``
+  The format of the segment
+
+  * Type: string
+  * Default: kafka
+  * Valid Values: [kafka, iceberg]
   * Importance: medium
 
 ``structure.provider.class``

@@ -23,6 +23,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Supplier;
+import java.util.stream.Stream;
 
 import org.apache.kafka.common.TopicIdPartition;
 import org.apache.kafka.common.TopicPartition;
@@ -31,6 +33,7 @@ import org.apache.kafka.common.header.Header;
 import org.apache.kafka.server.log.remote.storage.LogSegmentData;
 import org.apache.kafka.server.log.remote.storage.RemoteLogSegmentId;
 import org.apache.kafka.server.log.remote.storage.RemoteLogSegmentMetadata;
+import org.apache.kafka.server.log.remote.storage.RemoteStorageManager;
 
 import io.aiven.kafka.tieredstorage.iceberg.kafka.KafkaBatchWriter;
 
@@ -40,8 +43,9 @@ import io.confluent.kafka.serializers.KafkaAvroSerializer;
 import org.apache.avro.Schema;
 import org.apache.avro.generic.GenericData;
 import org.apache.iceberg.inmemory.InMemoryCatalog;
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -49,8 +53,15 @@ class DualFormatRemoteStorageManagerTest {
     @TempDir
     Path tempDir;
 
-    @Test
-    void writesAndReadsIcebergSegments(@TempDir final Path localDir) throws Exception {
+    // The Iceberg RSM can also be configured on its own.
+    static Stream<Supplier<RemoteStorageManager>> rsms() {
+        return Stream.of(DualFormatRemoteStorageManager::new, IcebergRemoteStorageManager::new);
+    }
+
+    @ParameterizedTest
+    @MethodSource("rsms")
+    void writesAndReadsIcebergSegments(final Supplier<RemoteStorageManager> rsms,
+                                       @TempDir final Path localDir) throws Exception {
         Files.createDirectories(tempDir.resolve("remote"));
         final String registryScope = "dual-format-smoke-" + Uuid.randomUuid();
         final String registryUrl = "mock://" + registryScope;
@@ -77,10 +88,10 @@ class DualFormatRemoteStorageManagerTest {
 
             final Map<String, Object> config = icebergConfig(registryUrl);
 
-            try (var dual = new DualFormatRemoteStorageManager()) {
-                dual.configure(config);
-                dual.copyLogSegmentData(metadata, segment);
-                assertThat(dual.fetchLogSegment(metadata, 0).readAllBytes()).isEqualTo(segmentBytes);
+            try (var rsm = rsms.get()) {
+                rsm.configure(config);
+                rsm.copyLogSegmentData(metadata, segment);
+                assertThat(rsm.fetchLogSegment(metadata, 0).readAllBytes()).isEqualTo(segmentBytes);
             }
         } finally {
             MockSchemaRegistry.dropScope(registryScope);

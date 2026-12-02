@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package io.aiven.kafka.tieredstorage;
+package io.aiven.kafka.tieredstorage.iceberg;
 
 import java.io.InputStream;
 
@@ -22,8 +22,6 @@ import org.apache.kafka.server.log.remote.storage.RemoteLogSegmentMetadata;
 import org.apache.kafka.server.log.remote.storage.RemoteResourceNotFoundException;
 import org.apache.kafka.server.log.remote.storage.RemoteStorageException;
 import org.apache.kafka.server.log.remote.storage.RemoteStorageManager;
-
-import io.aiven.kafka.tieredstorage.manifest.SegmentFormat;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -43,12 +41,12 @@ class InternalRemoteStorageManagerSelectorTest {
     @Mock
     InputStream is;
     @Mock
-    InternalRemoteStorageManager kafkaRsm;
+    RemoteStorageManager kafkaRsm;
     @Mock
-    InternalRemoteStorageManager icebergRsm;
+    RemoteStorageManager icebergRsm;
 
     @Test
-    void onlyKafkaFound() throws RemoteStorageException, SegmentManifestNotFoundException {
+    void onlyKafkaFound() throws RemoteStorageException {
         when(kafkaRsm.fetchIndex(any(), any())).thenReturn(is);
         final var selector = new InternalRemoteStorageManagerSelector(SegmentFormat.KAFKA, kafkaRsm, null);
         final InputStream result = selector.call(irsm -> irsm.fetchIndex(null, null));
@@ -58,19 +56,18 @@ class InternalRemoteStorageManagerSelectorTest {
     }
 
     @Test
-    void onlyKafkaNotFound() throws RemoteStorageException, SegmentManifestNotFoundException {
-        final SegmentManifestNotFoundException exception = new SegmentManifestNotFoundException();
+    void onlyKafkaNotFound() throws RemoteStorageException {
+        final RemoteResourceNotFoundException exception = new RemoteResourceNotFoundException(new Exception());
         when(kafkaRsm.fetchIndex(any(), any())).thenThrow(exception);
         final var selector = new InternalRemoteStorageManagerSelector(SegmentFormat.KAFKA, kafkaRsm, null);
         assertThatThrownBy(() -> selector.call(irsm -> irsm.fetchIndex(null, null)))
-            .isInstanceOf(RemoteResourceNotFoundException.class)
-            .hasCause(exception);
+            .isSameAs(exception);
         verify(kafkaRsm)
             .fetchIndex(isNull(RemoteLogSegmentMetadata.class), isNull(RemoteStorageManager.IndexType.class));
     }
 
     @Test
-    void onlyIcebergFound() throws RemoteStorageException, SegmentManifestNotFoundException {
+    void onlyIcebergFound() throws RemoteStorageException {
         when(icebergRsm.fetchIndex(any(), any())).thenReturn(is);
         final var selector = new InternalRemoteStorageManagerSelector(SegmentFormat.ICEBERG, null, icebergRsm);
         final InputStream result = selector.call(irsm -> irsm.fetchIndex(null, null));
@@ -80,19 +77,18 @@ class InternalRemoteStorageManagerSelectorTest {
     }
 
     @Test
-    void onlyIcebergNotFound() throws RemoteStorageException, SegmentManifestNotFoundException {
-        final SegmentManifestNotFoundException exception = new SegmentManifestNotFoundException();
+    void onlyIcebergNotFound() throws RemoteStorageException {
+        final RemoteResourceNotFoundException exception = new RemoteResourceNotFoundException(new Exception());
         when(icebergRsm.fetchIndex(any(), any())).thenThrow(exception);
         final var selector = new InternalRemoteStorageManagerSelector(SegmentFormat.ICEBERG, null, icebergRsm);
         assertThatThrownBy(() -> selector.call(irsm -> irsm.fetchIndex(null, null)))
-            .isInstanceOf(RemoteResourceNotFoundException.class)
-            .hasCause(exception);
+            .isSameAs(exception);
         verify(icebergRsm)
             .fetchIndex(isNull(RemoteLogSegmentMetadata.class), isNull(RemoteStorageManager.IndexType.class));
     }
 
     @Test
-    void bothKafkaFirstAndItReturns() throws RemoteStorageException, SegmentManifestNotFoundException {
+    void bothKafkaFirstAndItReturns() throws RemoteStorageException {
         when(kafkaRsm.fetchIndex(any(), any())).thenReturn(is);
         final var selector = new InternalRemoteStorageManagerSelector(SegmentFormat.KAFKA, kafkaRsm, icebergRsm);
         final InputStream result = selector.call(irsm -> irsm.fetchIndex(null, null));
@@ -103,8 +99,8 @@ class InternalRemoteStorageManagerSelectorTest {
     }
 
     @Test
-    void bothKafkaFirstButReturnsIceberg() throws RemoteStorageException, SegmentManifestNotFoundException {
-        when(kafkaRsm.fetchIndex(any(), any())).thenThrow(new SegmentManifestNotFoundException());
+    void bothKafkaFirstButReturnsIceberg() throws RemoteStorageException {
+        when(kafkaRsm.fetchIndex(any(), any())).thenThrow(new RemoteResourceNotFoundException(new Exception()));
         when(icebergRsm.fetchIndex(any(), any())).thenReturn(is);
         final var selector = new InternalRemoteStorageManagerSelector(SegmentFormat.KAFKA, kafkaRsm, icebergRsm);
         final InputStream result = selector.call(irsm -> irsm.fetchIndex(null, null));
@@ -116,7 +112,7 @@ class InternalRemoteStorageManagerSelectorTest {
     }
 
     @Test
-    void bothIcebergFirstAndItReturns() throws RemoteStorageException, SegmentManifestNotFoundException {
+    void bothIcebergFirstAndItReturns() throws RemoteStorageException {
         when(icebergRsm.fetchIndex(any(), any())).thenReturn(is);
         final var selector = new InternalRemoteStorageManagerSelector(SegmentFormat.ICEBERG, kafkaRsm, icebergRsm);
         final InputStream result = selector.call(irsm -> irsm.fetchIndex(null, null));
@@ -127,9 +123,9 @@ class InternalRemoteStorageManagerSelectorTest {
     }
 
     @Test
-    void bothIcebergFirstButReturnsKafka() throws RemoteStorageException, SegmentManifestNotFoundException {
+    void bothIcebergFirstButReturnsKafka() throws RemoteStorageException {
         when(kafkaRsm.fetchIndex(any(), any())).thenReturn(is);
-        when(icebergRsm.fetchIndex(any(), any())).thenThrow(new SegmentManifestNotFoundException());
+        when(icebergRsm.fetchIndex(any(), any())).thenThrow(new RemoteResourceNotFoundException(new Exception()));
         final var selector = new InternalRemoteStorageManagerSelector(SegmentFormat.ICEBERG, kafkaRsm, icebergRsm);
         final InputStream result = selector.call(irsm -> irsm.fetchIndex(null, null));
         assertThat(result).isSameAs(is);

@@ -24,11 +24,16 @@ import java.nio.ByteBuffer;
 import java.nio.file.Files;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
+import java.util.concurrent.TimeUnit;
 
+import org.apache.kafka.common.TopicPartition;
 import org.apache.kafka.common.header.Header;
+import org.apache.kafka.common.metrics.MetricConfig;
+import org.apache.kafka.common.metrics.Sensor;
 import org.apache.kafka.common.utils.Time;
 import org.apache.kafka.server.log.remote.storage.LogSegmentData;
 import org.apache.kafka.server.log.remote.storage.RemoteLogSegmentMetadata;
@@ -36,9 +41,7 @@ import org.apache.kafka.server.log.remote.storage.RemoteStorageException;
 import org.apache.kafka.server.log.remote.storage.RemoteStorageManager;
 import org.apache.kafka.storage.internals.log.OffsetIndex;
 
-import io.aiven.kafka.tieredstorage.InternalRemoteStorageManager;
 import io.aiven.kafka.tieredstorage.ObjectKeyFactory;
-import io.aiven.kafka.tieredstorage.UploadMetricReporter;
 import io.aiven.kafka.tieredstorage.config.RemoteStorageManagerConfig;
 import io.aiven.kafka.tieredstorage.iceberg.data.IcebergWriter;
 import io.aiven.kafka.tieredstorage.iceberg.data.ParquetAvroValueReaders;
@@ -52,6 +55,7 @@ import io.aiven.kafka.tieredstorage.iceberg.manifest.SegmentManifestWriter;
 import io.aiven.kafka.tieredstorage.metadata.SegmentCustomMetadataBuilder;
 import io.aiven.kafka.tieredstorage.metadata.SegmentCustomMetadataField;
 import io.aiven.kafka.tieredstorage.metadata.SegmentCustomMetadataSerde;
+import io.aiven.kafka.tieredstorage.metrics.Metrics;
 import io.aiven.kafka.tieredstorage.storage.BytesRange;
 import io.aiven.kafka.tieredstorage.storage.ObjectKey;
 
@@ -76,20 +80,52 @@ import org.apache.iceberg.parquet.Parquet;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class IcebergRemoteStorageManager extends InternalRemoteStorageManager {
+import static io.aiven.kafka.tieredstorage.config.RemoteStorageManagerConfig.METRICS_NUM_SAMPLES_CONFIG;
+import static io.aiven.kafka.tieredstorage.config.RemoteStorageManagerConfig.METRICS_RECORDING_LEVEL_CONFIG;
+import static io.aiven.kafka.tieredstorage.config.RemoteStorageManagerConfig.METRICS_SAMPLE_WINDOW_MS_CONFIG;
+
+public class IcebergRemoteStorageManager implements RemoteStorageManager {
     private static final Logger LOG = LoggerFactory.getLogger(IcebergRemoteStorageManager.class);
 
-    private final Catalog catalog;
-    private final IcebergTableManager icebergTableManager;
-    private final ObjectKeyFactory objectKeyFactory;
-    private final Set<SegmentCustomMetadataField> customMetadataFields;
-    private final SegmentCustomMetadataSerde customMetadataSerde;
-    private final Namespace icebergNamespace;
-    private final StructureProvider structureProvider;
+    private final Time time;
+    private Metrics metrics;
+    private final boolean metricsInjected;
 
-    IcebergRemoteStorageManager(final Logger log, final Time time,
-                                final RemoteStorageManagerConfig config) {
-        super(log, time, config);
+    private Catalog catalog;
+    private IcebergTableManager icebergTableManager;
+    private ObjectKeyFactory objectKeyFactory;
+    private Set<SegmentCustomMetadataField> customMetadataFields;
+    private SegmentCustomMetadataSerde customMetadataSerde;
+    private Namespace icebergNamespace;
+    private StructureProvider structureProvider;
+
+    public IcebergRemoteStorageManager() {
+        this.time = Time.SYSTEM;
+        this.metricsInjected = false;
+    }
+
+    // Reports into metrics owned by the caller, which closes them.
+    IcebergRemoteStorageManager(final Time time, final Metrics metrics) {
+        this.time = time;
+        this.metrics = metrics;
+        this.metricsInjected = true;
+    }
+
+    static Metrics newMetrics(final Time time, final RemoteStorageManagerConfig config) {
+        final MetricConfig metricConfig = new MetricConfig()
+            .samples(config.getInt(METRICS_NUM_SAMPLES_CONFIG))
+            .timeWindow(config.getLong(METRICS_SAMPLE_WINDOW_MS_CONFIG), TimeUnit.MILLISECONDS)
+            .recordLevel(Sensor.RecordingLevel.forName(config.getString(METRICS_RECORDING_LEVEL_CONFIG)));
+        return new Metrics(time, metricConfig);
+    }
+
+    @Override
+    public void configure(final Map<String, ?> configs) {
+        final RemoteStorageManagerConfig config = new RemoteStorageManagerConfig(configs);
+        if (!metricsInjected) {
+            metrics = newMetrics(time, config);
+        }
+
         this.customMetadataFields = config.customMetadataKeysIncluded();
         this.customMetadataSerde = new SegmentCustomMetadataSerde();
 
@@ -105,8 +141,7 @@ public class IcebergRemoteStorageManager extends InternalRemoteStorageManager {
     @Override
     public Optional<RemoteLogSegmentMetadata.CustomMetadata> copyLogSegmentData(
         final RemoteLogSegmentMetadata remoteLogSegmentMetadata,
-        final LogSegmentData logSegmentData,
-        final UploadMetricReporter uploadMetricReporter) throws RemoteStorageException {
+        final LogSegmentData logSegmentData) throws RemoteStorageException {
         try {
             Objects.requireNonNull(remoteLogSegmentMetadata, "remoteLogSegmentId must not be null");
             Objects.requireNonNull(logSegmentData, "logSegmentData must not be null");
@@ -114,6 +149,9 @@ public class IcebergRemoteStorageManager extends InternalRemoteStorageManager {
                 remoteLogSegmentMetadata.remoteLogSegmentId().topicIdPartition().topicPartition().topic();
 
             LOG.info("Copying log segment data, metadata: {}", remoteLogSegmentMetadata);
+            final TopicPartition topicPartition =
+                remoteLogSegmentMetadata.remoteLogSegmentId().topicIdPartition().topicPartition();
+            final long startedMs = time.milliseconds();
 
             final LogSegmentProcessingResult processingResult = processLogSegment(
                 remoteLogSegmentMetadata, logSegmentData, topicName);
@@ -158,7 +196,9 @@ public class IcebergRemoteStorageManager extends InternalRemoteStorageManager {
                     remoteLogSegmentMetadata);
             customMetadataBuilder.addUploadResult(ObjectKeyFactory.Suffix.MANIFEST,
                 statisticsFile.fileSizeInBytes());
-            uploadMetricReporter.report(ObjectKeyFactory.Suffix.MANIFEST, statisticsFile.fileSizeInBytes());
+            metrics.recordObjectUpload(topicPartition, ObjectKeyFactory.Suffix.MANIFEST,
+                statisticsFile.fileSizeInBytes());
+            metrics.recordSegmentCopyTime(topicPartition, startedMs, time.milliseconds());
             LOG.info("Segment file data successfully appended to Iceberg table");
             return buildCustomMetadata(customMetadataBuilder);
 
@@ -355,7 +395,26 @@ public class IcebergRemoteStorageManager extends InternalRemoteStorageManager {
     }
 
     @Override
-    public InputStream fetchLogSegment(final RemoteLogSegmentMetadata remoteLogSegmentMetadata, final BytesRange range)
+    public InputStream fetchLogSegment(final RemoteLogSegmentMetadata remoteLogSegmentMetadata,
+                                       final int startPosition) throws RemoteStorageException {
+        return fetchLogSegment(
+            remoteLogSegmentMetadata, startPosition, remoteLogSegmentMetadata.segmentSizeInBytes() - 1);
+    }
+
+    @Override
+    public InputStream fetchLogSegment(final RemoteLogSegmentMetadata remoteLogSegmentMetadata,
+                                       final int startPosition,
+                                       final int endPosition) throws RemoteStorageException {
+        final BytesRange range = BytesRange.of(
+            startPosition,
+            Math.min(endPosition, remoteLogSegmentMetadata.segmentSizeInBytes() - 1)
+        );
+        metrics.recordSegmentFetch(remoteLogSegmentMetadata.topicIdPartition().topicPartition(), range.size());
+        return fetchLogSegment(remoteLogSegmentMetadata, range);
+    }
+
+    private InputStream fetchLogSegment(final RemoteLogSegmentMetadata remoteLogSegmentMetadata,
+                                        final BytesRange range)
         throws RemoteStorageException {
         final int startPosition = range.firstPosition();
         LOG.info("fetchLogSegment from position {}", startPosition);
@@ -430,7 +489,7 @@ public class IcebergRemoteStorageManager extends InternalRemoteStorageManager {
     @Override
     public InputStream fetchIndex(
         final RemoteLogSegmentMetadata remoteLogSegmentMetadata,
-        final RemoteStorageManager.IndexType indexType
+        final IndexType indexType
     ) throws RemoteStorageException {
         final String topicName = remoteLogSegmentMetadata.topicIdPartition().topic();
         final Table table = catalog.loadTable(TableIdentifier.of(icebergNamespace, topicName));
@@ -470,5 +529,8 @@ public class IcebergRemoteStorageManager extends InternalRemoteStorageManager {
 
     @Override
     public void close() throws IOException {
+        if (metrics != null && !metricsInjected) {
+            metrics.close();
+        }
     }
 }

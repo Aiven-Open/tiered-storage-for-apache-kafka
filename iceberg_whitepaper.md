@@ -217,9 +217,19 @@ These settings need to be added to the broker configuration file:
 remote.log.storage.system.enable=true
 # Enable Aiven RSM plugin with Iceberg support
 # (the broker class path must also contain the Iceberg distribution, `iceberg-<version>.tgz`)
+# (io.aiven.kafka.tieredstorage.iceberg.IcebergRemoteStorageManager can be used directly instead,
+# without the Kafka format fallback)
 remote.log.storage.manager.class.name=io.aiven.kafka.tieredstorage.iceberg.DualFormatRemoteStorageManager
 # Use Iceberg
 rsm.config.segment.format=iceberg
+# Kafka segment format storage. DualFormatRemoteStorageManager always configures the Kafka format too,
+# to read segments written before Iceberg was used, so these are required even with segment.format=iceberg.
+# 4 MiB, a starting point; benchmark for your workload
+rsm.config.chunk.size=4194304
+rsm.config.storage.backend.class=io.aiven.kafka.tieredstorage.storage.s3.S3Storage
+rsm.config.storage.s3.bucket.name=<bucket>
+rsm.config.storage.s3.region=<region>
+# For non-AWS S3-compatible storage, also set storage.s3.endpoint.url, path-style access, and credentials.
 # Structure provider, responsible for serialization and deserialization,
 # and for schemas.
 rsm.config.structure.provider.class=io.aiven.kafka.tieredstorage.iceberg.AvroSchemaRegistryStructureProvider

@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package io.aiven.kafka.tieredstorage.manifest;
+package io.aiven.kafka.tieredstorage.iceberg;
 
 import java.util.Arrays;
 

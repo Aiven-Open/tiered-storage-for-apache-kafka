@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package io.aiven.kafka.tieredstorage;
+package io.aiven.kafka.tieredstorage.iceberg;
 
 import java.io.InputStream;
 import java.util.Objects;
@@ -24,20 +24,17 @@ import org.apache.kafka.server.log.remote.storage.RemoteResourceNotFoundExceptio
 import org.apache.kafka.server.log.remote.storage.RemoteStorageException;
 import org.apache.kafka.server.log.remote.storage.RemoteStorageManager;
 
-import io.aiven.kafka.tieredstorage.manifest.SegmentFormat;
-import io.aiven.kafka.tieredstorage.storage.BytesRange;
-
 /**
- * Selects an {@link InternalRemoteStorageManager} based on the segment format.
+ * Selects a {@link RemoteStorageManager} based on the segment format.
  */
 public class InternalRemoteStorageManagerSelector {
     private final SegmentFormat segmentFormat;
-    private final InternalRemoteStorageManager kafkaRsm;
-    private final InternalRemoteStorageManager icebergRsm;
+    private final RemoteStorageManager kafkaRsm;
+    private final RemoteStorageManager icebergRsm;
 
     public InternalRemoteStorageManagerSelector(final SegmentFormat segmentFormat,
-                                                final InternalRemoteStorageManager kafkaRsm,
-                                                final InternalRemoteStorageManager icebergRsm) {
+                                                final RemoteStorageManager kafkaRsm,
+                                                final RemoteStorageManager icebergRsm) {
         this.segmentFormat = Objects.requireNonNull(segmentFormat, "segmentFormat cannot be null");
 
         if (segmentFormat == SegmentFormat.KAFKA
@@ -54,20 +51,20 @@ public class InternalRemoteStorageManagerSelector {
     }
 
     /**
-     * Call the selected {@link InternalRemoteStorageManager}.
+     * Call the selected {@link RemoteStorageManager}.
      *
      * <p>If both are present, they are called in the order where {@code segmentFormat} defines the precedence.
      * @param call function to call (normally
-     *     {@link InternalRemoteStorageManager#fetchLogSegment(RemoteLogSegmentMetadata, BytesRange)} or
-     *     {@link InternalRemoteStorageManager#fetchIndex(RemoteLogSegmentMetadata, RemoteStorageManager.IndexType)}).
+     *     {@link RemoteStorageManager#fetchLogSegment(RemoteLogSegmentMetadata, int, int)} or
+     *     {@link RemoteStorageManager#fetchIndex(RemoteLogSegmentMetadata, RemoteStorageManager.IndexType)}).
      * @return result {@link InputStream}.
      * @throws RemoteResourceNotFoundException when no manifest is found.
      * @throws RemoteStorageException generic error.
      */
     public InputStream call(final Call call) throws RemoteResourceNotFoundException, RemoteStorageException {
         // TODO expose segment format in custom metadata to avoid double looking
-        final InternalRemoteStorageManager firstRsm;
-        final InternalRemoteStorageManager secondRsm;
+        final RemoteStorageManager firstRsm;
+        final RemoteStorageManager secondRsm;
         switch (segmentFormat) {
             case KAFKA -> {
                 firstRsm = kafkaRsm;
@@ -84,15 +81,15 @@ public class InternalRemoteStorageManagerSelector {
 
         try {
             return call.call(firstRsm);
-        } catch (final SegmentManifestNotFoundException firstException) {
+        } catch (final RemoteResourceNotFoundException firstException) {
             if (secondRsm != null) {
                 try {
                     return call.call(secondRsm);
-                } catch (final SegmentManifestNotFoundException e) {
-                    throw new RemoteResourceNotFoundException(firstException);
+                } catch (final RemoteResourceNotFoundException e) {
+                    throw firstException;
                 }
             } else {
-                throw new RemoteResourceNotFoundException(firstException);
+                throw firstException;
             }
         }
 
@@ -100,7 +97,6 @@ public class InternalRemoteStorageManagerSelector {
 
     @FunctionalInterface
     interface Call {
-        InputStream call(final InternalRemoteStorageManager irsm)
-            throws RemoteStorageException, SegmentManifestNotFoundException;
+        InputStream call(final RemoteStorageManager irsm) throws RemoteStorageException;
     }
 }

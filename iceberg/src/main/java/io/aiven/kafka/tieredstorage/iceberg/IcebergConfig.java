@@ -34,6 +34,10 @@ import org.apache.iceberg.catalog.Namespace;
  * {@link io.aiven.kafka.tieredstorage.config.RemoteStorageManagerConfig}, which ignores these keys.
  */
 public class IcebergConfig extends AbstractConfig {
+    // TODO consider finding a better name
+    private static final String SEGMENT_FORMAT_CONFIG = "segment.format";
+    private static final String SEGMENT_FORMAT_DOC = "The format of the segment";
+
     private static final String STRUCTURE_PROVIDER_PREFIX = "structure.provider.";
 
     private static final String STRUCTURE_PROVIDER_CLASS_CONFIG = STRUCTURE_PROVIDER_PREFIX + "class";
@@ -64,6 +68,15 @@ public class IcebergConfig extends AbstractConfig {
 
     public static ConfigDef configDef() {
         final ConfigDef configDef = new ConfigDef();
+
+        configDef.define(
+            SEGMENT_FORMAT_CONFIG,
+            ConfigDef.Type.STRING,
+            SegmentFormat.KAFKA.getValue(),
+            ConfigDef.ValidString.in(SegmentFormat.allowedConfigValues()),
+            ConfigDef.Importance.MEDIUM,
+            SEGMENT_FORMAT_DOC
+        );
 
         configDef.define(
             STRUCTURE_PROVIDER_CLASS_CONFIG,
@@ -111,6 +124,13 @@ public class IcebergConfig extends AbstractConfig {
 
     public IcebergConfig(final Map<String, ?> props) {
         super(configDef(), props);
+    }
+
+    public SegmentFormat segmentFormat() {
+        final String segmentFormatStr = getString(SEGMENT_FORMAT_CONFIG);
+        return segmentFormatStr != null
+            ? SegmentFormat.fromValue(segmentFormatStr)
+            : null;
     }
 
     public StructureProvider structureProvider() {

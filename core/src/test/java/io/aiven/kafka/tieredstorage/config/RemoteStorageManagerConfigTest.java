@@ -19,19 +19,13 @@ package io.aiven.kafka.tieredstorage.config;
 import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.stream.Stream;
 
 import org.apache.kafka.common.config.ConfigException;
 
-import io.aiven.kafka.tieredstorage.manifest.SegmentFormat;
 import io.aiven.kafka.tieredstorage.metadata.SegmentCustomMetadataField;
 import io.aiven.kafka.tieredstorage.storage.StorageBackend;
 
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.Arguments;
-import org.junit.jupiter.params.provider.MethodSource;
-import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -46,7 +40,6 @@ class RemoteStorageManagerConfigTest {
                 "chunk.size", "123"
             )
         );
-        assertThat(config.segmentFormat()).isEqualTo(SegmentFormat.KAFKA);
         assertThat(config.storage()).isInstanceOf(StorageBackend.class);
         assertThat(config.chunkSize()).isEqualTo(123);
         assertThat(config.compressionEnabled()).isFalse();
@@ -58,45 +51,6 @@ class RemoteStorageManagerConfigTest {
         assertThat(config.keyPrefixMask()).isFalse();
         assertThat(config.customMetadataKeysIncluded()).isEmpty();
         assertThat(config.uploadRateLimit()).isEmpty();
-    }
-
-    @ParameterizedTest
-    @MethodSource("validSegmentFormatArgs")
-    void validSegmentFormat(final String format, final SegmentFormat expectedFormat) {
-        final Map<String, String> conf = new HashMap<>(
-            Map.of(
-                "storage.backend.class", NoopStorageBackend.class.getCanonicalName(),
-                "chunk.size", "123"
-            )
-        );
-        if (format != null) {
-            conf.put("segment.format", format);
-        }
-        final var config = new RemoteStorageManagerConfig(conf);
-        assertThat(config.segmentFormat()).isEqualTo(expectedFormat);
-    }
-
-    static Stream<Arguments> validSegmentFormatArgs() {
-        return Stream.of(
-            Arguments.of("kafka", SegmentFormat.KAFKA),
-            Arguments.of("iceberg", SegmentFormat.ICEBERG),
-            Arguments.of(null, SegmentFormat.KAFKA)
-        );
-    }
-
-    @ParameterizedTest
-    @ValueSource(strings = {"KafkA", "aaa"})
-    void invalidSegmentFormat(final String format) {
-        final Map<String, String> config = Map.of(
-            "storage.backend.class", NoopStorageBackend.class.getCanonicalName(),
-            "chunk.size", "123",
-            "segment.format", format
-        );
-        final String expectedErrorMessage = String.format(
-            "Invalid value %s for configuration segment.format: String must be one of: kafka, iceberg", format);
-        assertThatThrownBy(() -> new RemoteStorageManagerConfig(config))
-            .isInstanceOf(ConfigException.class)
-            .hasMessage(expectedErrorMessage);
     }
 
     @Test
