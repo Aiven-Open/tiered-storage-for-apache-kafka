@@ -32,7 +32,7 @@ services:
       KAFKA_REMOTE_LOG_STORAGE_SYSTEM_ENABLE: "true"
       KAFKA_REMOTE_LOG_METADATA_MANAGER_LISTENER_NAME: "PLAINTEXT"
       KAFKA_REMOTE_LOG_STORAGE_MANAGER_CLASS_PATH: "/home/appuser/plugin/*"
-      KAFKA_REMOTE_LOG_STORAGE_MANAGER_CLASS_NAME: "io.aiven.kafka.tieredstorage.RemoteStorageManager"
+      KAFKA_REMOTE_LOG_STORAGE_MANAGER_CLASS_NAME: "io.aiven.kafka.tieredstorage.iceberg.DualFormatRemoteStorageManager"
       KAFKA_RSM_CONFIG_CHUNK_SIZE: 4194304 # 4 MiB
       # In future won't be needed.
       KAFKA_RSM_CONFIG_STORAGE_BACKEND_CLASS: "io.aiven.kafka.tieredstorage.storage.filesystem.FileSystemStorage"

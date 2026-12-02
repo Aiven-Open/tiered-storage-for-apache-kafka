@@ -87,8 +87,8 @@ public class IcebergRemoteStorageManager extends InternalRemoteStorageManager {
     private final Namespace icebergNamespace;
     private final StructureProvider structureProvider;
 
-    public IcebergRemoteStorageManager(final Logger log, final Time time,
-                                       final RemoteStorageManagerConfig config) {
+    IcebergRemoteStorageManager(final Logger log, final Time time,
+                                final RemoteStorageManagerConfig config) {
         super(log, time, config);
         this.customMetadataFields = config.customMetadataKeysIncluded();
         this.customMetadataSerde = new SegmentCustomMetadataSerde();

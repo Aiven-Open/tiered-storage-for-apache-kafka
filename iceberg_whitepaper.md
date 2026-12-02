@@ -215,9 +215,9 @@ These settings need to be added to the broker configuration file:
 ```
 # Enable remote storage
 remote.log.storage.system.enable=true
-# Enable Aiven RSM plugin
+# Enable Aiven RSM plugin with Iceberg support
 # (the broker class path must also contain the Iceberg distribution, `iceberg-<version>.tgz`)
-remote.log.storage.manager.class.name=io.aiven.kafka.tieredstorage.RemoteStorageManager
+remote.log.storage.manager.class.name=io.aiven.kafka.tieredstorage.iceberg.DualFormatRemoteStorageManager
 # Use Iceberg
 rsm.config.segment.format=iceberg
 # Structure provider, responsible for serialization and deserialization,
