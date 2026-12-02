@@ -36,6 +36,10 @@ import software.amazon.awssdk.services.s3.model.CompletedMultipartUpload;
 import software.amazon.awssdk.services.s3.model.CompletedPart;
 import software.amazon.awssdk.services.s3.model.CreateMultipartUploadRequest;
 import software.amazon.awssdk.services.s3.model.CreateMultipartUploadResponse;
+import software.amazon.awssdk.services.s3.model.HeadObjectRequest;
+import software.amazon.awssdk.services.s3.model.HeadObjectResponse;
+import software.amazon.awssdk.services.s3.model.NoSuchKeyException;
+import software.amazon.awssdk.services.s3.model.NoSuchUploadException;
 import software.amazon.awssdk.services.s3.model.PutObjectRequest;
 import software.amazon.awssdk.services.s3.model.UploadPartRequest;
 import software.amazon.awssdk.services.s3.model.UploadPartResponse;
@@ -146,7 +150,7 @@ public class S3UploadOutputStream extends OutputStream {
             closed = true;
             if (multiPartUploadStarted()) {
                 log.error("Failed to write to stream on upload {}, aborting transaction", uploadId, e);
-                abortUpload();
+                abortUpload(e);
             }
             throw new IOException(e);
         }
@@ -195,7 +199,7 @@ public class S3UploadOutputStream extends OutputStream {
                 } catch (final RuntimeException e) {
                     if (multiPartUploadStarted()) {
                         log.error("Failed to upload last part {}, aborting transaction", uploadId, e);
-                        abortUpload();
+                        abortUpload(e);
                     } else {
                         log.error("Failed to upload the file {}", key, e);
                     }
@@ -213,13 +217,36 @@ public class S3UploadOutputStream extends OutputStream {
             try {
                 completeUpload();
                 log.debug("Completed multipart upload {}", uploadId);
+            } catch (final NoSuchUploadException e) {
+                // S3 can answer 200 + InternalError for Complete; SDK retry then gets NoSuchUpload
+                // outcome unconfirmed (completed | aborted | invalid id)
+                if (uploadedObjectMatches(e)) {
+                    log.warn("Multipart upload {} not found on retry, but object {} is present with expected size, "
+                        + "treating as completed", uploadId, key, e);
+                } else {
+                    log.error("Failed to complete multipart upload {}, object {} not confirmed", uploadId, key, e);
+                    throw new IOException(e);
+                }
             } catch (final RuntimeException e) {
                 log.error("Failed to complete multipart upload {}, aborting transaction", uploadId, e);
-                abortUpload();
+                abortUpload(e);
                 throw new IOException(e);
             }
         } else {
             abortUpload();
+        }
+    }
+
+    private boolean uploadedObjectMatches(final RuntimeException completeError) {
+        try {
+            final HeadObjectResponse head = client.headObject(
+                HeadObjectRequest.builder().bucket(bucketName).key(key.value()).build());
+            return head.contentLength() != null && head.contentLength() == processedBytes;
+        } catch (final NoSuchKeyException e) {
+            return false;
+        } catch (final RuntimeException e) {
+            completeError.addSuppressed(e);
+            return false;
         }
     }
 
@@ -251,6 +278,15 @@ public class S3UploadOutputStream extends OutputStream {
             .multipartUpload(completedMultipartUpload)
             .build();
         client.completeMultipartUpload(request);
+    }
+
+    // Abort failure must not replace the original error
+    private void abortUpload(final RuntimeException primary) {
+        try {
+            abortUpload();
+        } catch (final RuntimeException e) {
+            primary.addSuppressed(e);
+        }
     }
 
     private void abortUpload() {
