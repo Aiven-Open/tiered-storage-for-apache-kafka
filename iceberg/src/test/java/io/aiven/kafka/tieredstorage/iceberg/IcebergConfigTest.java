@@ -34,6 +34,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.NullSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -42,9 +43,40 @@ class IcebergConfigTest {
     @Test
     void minimalConfig() {
         final var config = new IcebergConfig(Map.of());
+        assertThat(config.segmentFormat()).isEqualTo(SegmentFormat.KAFKA);
         assertThat(config.structureProvider()).isNull();
         assertThat(config.icebergCatalog()).isNull();
         assertThat(config.icebergNamespace()).isEqualTo(Namespace.empty());
+    }
+
+    @ParameterizedTest
+    @MethodSource("validSegmentFormatArgs")
+    void validSegmentFormat(final String format, final SegmentFormat expectedFormat) {
+        final Map<String, String> conf = new HashMap<>();
+        if (format != null) {
+            conf.put("segment.format", format);
+        }
+        final var config = new IcebergConfig(conf);
+        assertThat(config.segmentFormat()).isEqualTo(expectedFormat);
+    }
+
+    static Stream<Arguments> validSegmentFormatArgs() {
+        return Stream.of(
+            Arguments.of("kafka", SegmentFormat.KAFKA),
+            Arguments.of("iceberg", SegmentFormat.ICEBERG),
+            Arguments.of(null, SegmentFormat.KAFKA)
+        );
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"KafkA", "aaa"})
+    void invalidSegmentFormat(final String format) {
+        final Map<String, String> config = Map.of("segment.format", format);
+        final String expectedErrorMessage = String.format(
+            "Invalid value %s for configuration segment.format: String must be one of: kafka, iceberg", format);
+        assertThatThrownBy(() -> new IcebergConfig(config))
+            .isInstanceOf(ConfigException.class)
+            .hasMessage(expectedErrorMessage);
     }
 
     @Nested

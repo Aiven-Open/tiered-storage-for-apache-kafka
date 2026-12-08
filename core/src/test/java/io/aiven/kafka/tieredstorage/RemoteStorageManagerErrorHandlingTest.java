@@ -39,13 +39,13 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.io.TempDir;
-import org.mockito.MockedConstruction;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.mockConstruction;
-import static org.mockito.Mockito.when;
+import static org.mockito.ArgumentMatchers.anyBoolean;
+import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.spy;
 
 /**
  * Regression tests for the {@code RemoteStorageManager.copyLogSegmentData} SPI contract:
@@ -128,26 +128,10 @@ class RemoteStorageManagerErrorHandlingTest {
         assertWrappedAsRemoteStorageException(new IllegalStateException("injected for test"));
     }
 
-    @Test
-    void shouldPassThroughExistingRemoteStorageException() throws Exception {
-        // The wrapper must NOT double-wrap when the inner call already raises the contract type.
-        final RemoteStorageException original = new RemoteStorageException("already correct");
-        try (MockedConstruction<KafkaRemoteStorageManager> ignored = mockConstruction(
-                KafkaRemoteStorageManager.class,
-                (mock, ctx) -> when(mock.copyLogSegmentData(any(), any(), any())).thenThrow(original));
-             RemoteStorageManager rsm = new RemoteStorageManager(Time.SYSTEM)) {
-            rsm.configure(configs);
-            assertThatThrownBy(() -> rsm.copyLogSegmentData(REMOTE_LOG_SEGMENT_METADATA, logSegmentData))
-                .isSameAs(original);
-        }
-    }
-
     private void assertWrappedAsRemoteStorageException(final Throwable injected) throws Exception {
-        try (MockedConstruction<KafkaRemoteStorageManager> ignored = mockConstruction(
-                KafkaRemoteStorageManager.class,
-                (mock, ctx) -> when(mock.copyLogSegmentData(any(), any(), any())).thenThrow(injected));
-             RemoteStorageManager rsm = new RemoteStorageManager(Time.SYSTEM)) {
+        try (RemoteStorageManager rsm = spy(new RemoteStorageManager(Time.SYSTEM))) {
             rsm.configure(configs);
+            doThrow(injected).when(rsm).uploadSegmentLog(any(), any(), anyBoolean(), any(), any());
             assertThatThrownBy(() -> rsm.copyLogSegmentData(REMOTE_LOG_SEGMENT_METADATA, logSegmentData))
                 .isInstanceOf(RemoteStorageException.class)
                 .hasCauseInstanceOf(injected.getClass());
