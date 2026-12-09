@@ -27,14 +27,14 @@ import org.apache.kafka.server.log.remote.storage.RemoteStorageManager;
 /**
  * Selects a {@link RemoteStorageManager} based on the segment format.
  */
-public class InternalRemoteStorageManagerSelector {
+public class RemoteStorageManagerSelector {
     private final SegmentFormat segmentFormat;
     private final RemoteStorageManager kafkaRsm;
     private final RemoteStorageManager icebergRsm;
 
-    public InternalRemoteStorageManagerSelector(final SegmentFormat segmentFormat,
-                                                final RemoteStorageManager kafkaRsm,
-                                                final RemoteStorageManager icebergRsm) {
+    public RemoteStorageManagerSelector(final SegmentFormat segmentFormat,
+                                        final RemoteStorageManager kafkaRsm,
+                                        final RemoteStorageManager icebergRsm) {
         this.segmentFormat = Objects.requireNonNull(segmentFormat, "segmentFormat cannot be null");
 
         if (segmentFormat == SegmentFormat.KAFKA
@@ -102,6 +102,6 @@ public class InternalRemoteStorageManagerSelector {
 
     @FunctionalInterface
     interface Call {
-        InputStream call(final RemoteStorageManager irsm) throws RemoteStorageException;
+        InputStream call(final RemoteStorageManager rsm) throws RemoteStorageException;
     }
 }

@@ -48,7 +48,7 @@ public class DualFormatRemoteStorageManager implements RemoteStorageManager {
     private SegmentFormat segmentFormat;
     private io.aiven.kafka.tieredstorage.RemoteStorageManager kafkaRsm;
     private IcebergRemoteStorageManager icebergRsm;
-    private InternalRemoteStorageManagerSelector irsmSelector;
+    private RemoteStorageManagerSelector selector;
 
     @Override
     public void configure(final Map<String, ?> configs) {
@@ -66,7 +66,7 @@ public class DualFormatRemoteStorageManager implements RemoteStorageManager {
             icebergRsm = new IcebergRemoteStorageManager(time, metrics);
             icebergRsm.configure(configs);
         }
-        irsmSelector = new InternalRemoteStorageManagerSelector(segmentFormat, kafkaRsm, icebergRsm);
+        selector = new RemoteStorageManagerSelector(segmentFormat, kafkaRsm, icebergRsm);
     }
 
     @Override
@@ -95,7 +95,7 @@ public class DualFormatRemoteStorageManager implements RemoteStorageManager {
         final int startPosition,
         final int endPosition
     ) throws RemoteStorageException {
-        return irsmSelector
+        return selector
             .call(rsm -> rsm.fetchLogSegment(remoteLogSegmentMetadata, startPosition, endPosition));
     }
 
@@ -104,7 +104,7 @@ public class DualFormatRemoteStorageManager implements RemoteStorageManager {
         final RemoteLogSegmentMetadata remoteLogSegmentMetadata,
         final IndexType indexType
     ) throws RemoteStorageException {
-        return irsmSelector.call(rsm -> rsm.fetchIndex(remoteLogSegmentMetadata, indexType));
+        return selector.call(rsm -> rsm.fetchIndex(remoteLogSegmentMetadata, indexType));
     }
 
     @Override
