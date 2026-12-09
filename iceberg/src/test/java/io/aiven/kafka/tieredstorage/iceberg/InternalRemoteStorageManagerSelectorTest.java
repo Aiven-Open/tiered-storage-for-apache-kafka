@@ -136,6 +136,22 @@ class InternalRemoteStorageManagerSelectorTest {
     }
 
     @Test
+    void bothNotFound() throws RemoteStorageException {
+        final var icebergException = new RemoteResourceNotFoundException("iceberg missing");
+        final var kafkaException = new RemoteResourceNotFoundException("kafka missing");
+        when(icebergRsm.fetchIndex(any(), any())).thenThrow(icebergException);
+        when(kafkaRsm.fetchIndex(any(), any())).thenThrow(kafkaException);
+        final var selector = new InternalRemoteStorageManagerSelector(SegmentFormat.ICEBERG, kafkaRsm, icebergRsm);
+        assertThatThrownBy(() -> selector.call(irsm -> irsm.fetchIndex(null, null)))
+            .isInstanceOf(RemoteResourceNotFoundException.class)
+            .hasMessageContaining("either format")
+            .hasMessageContaining("iceberg missing")
+            .hasMessageContaining("kafka missing")
+            .hasCause(icebergException)
+            .hasSuppressedException(kafkaException);
+    }
+
+    @Test
     void kafkaMustNotBeNull() {
         assertThatThrownBy(
             () -> new InternalRemoteStorageManagerSelector(SegmentFormat.KAFKA, null, icebergRsm)
