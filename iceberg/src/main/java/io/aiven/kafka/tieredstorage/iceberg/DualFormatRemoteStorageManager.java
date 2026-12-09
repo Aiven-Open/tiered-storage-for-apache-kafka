@@ -38,7 +38,7 @@ import io.aiven.kafka.tieredstorage.metrics.Metrics;
  * and the {@link IcebergRemoteStorageManager} (Iceberg segment format), sharing one set of metrics.
  *
  * <p>With {@code segment.format=iceberg}, segments are written as Iceberg and reads fall back
- * to the Kafka format when the Iceberg segment manifest is absent.
+ * to the Kafka format when the Iceberg table, namespace, or segment manifest is absent.
  * With {@code segment.format=kafka}, only the core RSM is used.
  */
 public class DualFormatRemoteStorageManager implements RemoteStorageManager {

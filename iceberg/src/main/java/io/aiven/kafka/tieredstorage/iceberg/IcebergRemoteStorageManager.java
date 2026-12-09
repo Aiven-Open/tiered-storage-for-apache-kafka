@@ -37,6 +37,7 @@ import org.apache.kafka.common.metrics.Sensor;
 import org.apache.kafka.common.utils.Time;
 import org.apache.kafka.server.log.remote.storage.LogSegmentData;
 import org.apache.kafka.server.log.remote.storage.RemoteLogSegmentMetadata;
+import org.apache.kafka.server.log.remote.storage.RemoteResourceNotFoundException;
 import org.apache.kafka.server.log.remote.storage.RemoteStorageException;
 import org.apache.kafka.server.log.remote.storage.RemoteStorageManager;
 import org.apache.kafka.storage.internals.log.OffsetIndex;
@@ -57,7 +58,6 @@ import io.aiven.kafka.tieredstorage.metadata.SegmentCustomMetadataField;
 import io.aiven.kafka.tieredstorage.metadata.SegmentCustomMetadataSerde;
 import io.aiven.kafka.tieredstorage.metrics.Metrics;
 import io.aiven.kafka.tieredstorage.storage.BytesRange;
-import io.aiven.kafka.tieredstorage.storage.ObjectKey;
 
 import io.confluent.kafka.schemaregistry.ParsedSchema;
 import io.confluent.kafka.schemaregistry.client.rest.exceptions.RestClientException;
@@ -73,8 +73,12 @@ import org.apache.iceberg.Transaction;
 import org.apache.iceberg.catalog.Catalog;
 import org.apache.iceberg.catalog.Namespace;
 import org.apache.iceberg.catalog.TableIdentifier;
+import org.apache.iceberg.exceptions.NoSuchNamespaceException;
+import org.apache.iceberg.exceptions.NoSuchTableException;
+import org.apache.iceberg.exceptions.NotFoundException;
 import org.apache.iceberg.expressions.Expressions;
 import org.apache.iceberg.io.FileIO;
+import org.apache.iceberg.io.InputFile;
 import org.apache.iceberg.io.OutputFile;
 import org.apache.iceberg.parquet.Parquet;
 import org.slf4j.Logger;
@@ -409,7 +413,6 @@ public class IcebergRemoteStorageManager implements RemoteStorageManager {
             startPosition,
             Math.min(endPosition, remoteLogSegmentMetadata.segmentSizeInBytes() - 1)
         );
-        metrics.recordSegmentFetch(remoteLogSegmentMetadata.topicIdPartition().topicPartition(), range.size());
         return fetchLogSegment(remoteLogSegmentMetadata, range);
     }
 
@@ -419,14 +422,15 @@ public class IcebergRemoteStorageManager implements RemoteStorageManager {
         final int startPosition = range.firstPosition();
         LOG.info("fetchLogSegment from position {}", startPosition);
         final String topic = remoteLogSegmentMetadata.topicIdPartition().topic();
-        final Table table = catalog.loadTable(TableIdentifier.of(icebergNamespace, topic));
 
         try {
-            final ObjectKey key =
-                () -> table.location() + "/metadata/" + remoteLogSegmentMetadata.remoteLogSegmentId().id() + ".puffin";
-
+            final Table table = loadTable(topic);
             // TODO read only files that contain startPosition
-            final List<DataFileMetadata> remoteFilePaths = getRemoteFilePaths(remoteLogSegmentMetadata, key);
+            final List<DataFileMetadata> remoteFilePaths;
+            try (final SegmentManifestReader manifestReader = openManifest(table, remoteLogSegmentMetadata)) {
+                remoteFilePaths = manifestReader.readFileList();
+            }
+            metrics.recordSegmentFetch(remoteLogSegmentMetadata.topicIdPartition().topicPartition(), range.size());
             final RecordBatchGrouper recordBatchGrouper =
                 new RecordBatchGrouper(new MultiFileReader(remoteFilePaths, dataFileMetadata -> {
                     final FileIO io = table.io();
@@ -452,6 +456,8 @@ public class IcebergRemoteStorageManager implements RemoteStorageManager {
                         .build();
                 }));
             return new LazySequenceInputStream(new BatchEnumeration(recordBatchGrouper, this.structureProvider, topic));
+        } catch (final RemoteStorageException e) {
+            throw e;
         } catch (final IOException e) {
             LOG.error("Failed to read remote data", e);
             throw new RemoteStorageException(e);
@@ -460,15 +466,30 @@ public class IcebergRemoteStorageManager implements RemoteStorageManager {
         }
     }
 
-    private List<DataFileMetadata> getRemoteFilePaths(
-        final RemoteLogSegmentMetadata remoteLogSegmentMetadata,
-        final ObjectKey key
-    ) throws IOException {
-        final String topicName = remoteLogSegmentMetadata.topicIdPartition().topic();
-        final Table table = catalog.loadTable(TableIdentifier.of(icebergNamespace, topicName));
-        final FileIO io = table.io();
-        try (final SegmentManifestReader manifestReader = new SegmentManifestReader(io.newInputFile(key.value()))) {
-            return manifestReader.readFileList();
+    private static SegmentManifestReader openManifest(
+        final Table table,
+        final RemoteLogSegmentMetadata metadata
+    ) throws RemoteResourceNotFoundException {
+        final String location =
+            table.location() + "/metadata/" + metadata.remoteLogSegmentId().id() + ".puffin";
+        final String notFoundMessage = "Segment manifest " + location + " not found";
+        try {
+            // Depending on the FileIO, a missing file shows up here or in exists().
+            final InputFile file = table.io().newInputFile(location);
+            if (!file.exists()) {
+                throw new RemoteResourceNotFoundException(notFoundMessage);
+            }
+            return new SegmentManifestReader(file);
+        } catch (final NotFoundException e) {
+            throw new RemoteResourceNotFoundException(notFoundMessage, e);
+        }
+    }
+
+    private Table loadTable(final String topic) throws RemoteResourceNotFoundException {
+        try {
+            return catalog.loadTable(TableIdentifier.of(icebergNamespace, topic));
+        } catch (final NoSuchTableException | NoSuchNamespaceException e) {
+            throw new RemoteResourceNotFoundException(e);
         }
     }
 
@@ -492,13 +513,8 @@ public class IcebergRemoteStorageManager implements RemoteStorageManager {
         final IndexType indexType
     ) throws RemoteStorageException {
         final String topicName = remoteLogSegmentMetadata.topicIdPartition().topic();
-        final Table table = catalog.loadTable(TableIdentifier.of(icebergNamespace, topicName));
-        final ObjectKey manifestKey =
-            () -> table.location() + "/metadata/" + remoteLogSegmentMetadata.remoteLogSegmentId().id() + ".puffin";
-        final FileIO io = table.io();
-        try (
-            final SegmentManifestReader manifestReader = new SegmentManifestReader(
-                io.newInputFile(manifestKey.value()))) {
+        try (final SegmentManifestReader manifestReader =
+                 openManifest(loadTable(topicName), remoteLogSegmentMetadata)) {
 
             return switch (indexType) {
                 case OFFSET -> toInputStream(manifestReader.readOffsetIndex());
@@ -507,6 +523,8 @@ public class IcebergRemoteStorageManager implements RemoteStorageManager {
                 case TRANSACTION -> toInputStream(manifestReader.readTransactionIndex());
                 case LEADER_EPOCH -> toInputStream(manifestReader.readLeaderEpochIndex());
             };
+        } catch (final RemoteStorageException e) {
+            throw e;
         } catch (final Exception e) {
             throw new RemoteStorageException(e);
         }

@@ -61,7 +61,7 @@ public class InternalRemoteStorageManagerSelector {
      * @throws RemoteResourceNotFoundException when no manifest is found.
      * @throws RemoteStorageException generic error.
      */
-    public InputStream call(final Call call) throws RemoteResourceNotFoundException, RemoteStorageException {
+    public InputStream call(final Call call) throws RemoteStorageException {
         // TODO expose segment format in custom metadata to avoid double looking
         final RemoteStorageManager firstRsm;
         final RemoteStorageManager secondRsm;
@@ -85,8 +85,13 @@ public class InternalRemoteStorageManagerSelector {
             if (secondRsm != null) {
                 try {
                     return call.call(secondRsm);
-                } catch (final RemoteResourceNotFoundException e) {
-                    throw firstException;
+                } catch (final RemoteResourceNotFoundException secondException) {
+                    final var notFound = new RemoteResourceNotFoundException(
+                        "Remote resource not found in either format (primary: " + firstException.getMessage()
+                            + "; fallback: " + secondException.getMessage() + ")",
+                        firstException);
+                    notFound.addSuppressed(secondException);
+                    throw notFound;
                 }
             } else {
                 throw firstException;
