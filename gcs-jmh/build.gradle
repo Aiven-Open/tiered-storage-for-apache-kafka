@@ -1,0 +1,548 @@
+/*
+ * Copyright 2026 Aiven Oy
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+import groovy.json.JsonSlurper
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
+
+plugins {
+    id "me.champeau.jmh" version "0.7.4"
+}
+
+// The root build adds a distribution to every project. This one has nothing to distribute.
+tasks.matching { it.name in ["distTar", "distZip", "installDist"] }.configureEach { enabled = false }
+
+def asyncProfilerVersion = "4.6"
+def isMac = System.getProperty("os.name").toLowerCase(Locale.ROOT).contains("mac")
+def localPlatform = isMac ? "macos" : System.getProperty("os.arch") == "aarch64" ? "linux-arm64" : "linux-x64"
+
+configurations {
+    asyncProfiler { transitive = false }
+    asyncProfilerLinux { transitive = false }
+    jfrConverter { transitive = false }
+}
+
+dependencies {
+    jmhImplementation project(":core")
+    jmhImplementation project(":storage:core")
+    jmhImplementation project(":storage:gcs")
+    jmhImplementation "org.apache.kafka:kafka-clients:$kafkaVersion"
+    jmhImplementation "org.apache.kafka:kafka-storage-api:$kafkaVersion"
+    jmhImplementation "com.google.cloud:google-cloud-storage:$gcpSdkVersion"
+
+    asyncProfiler "tools.profiler:async-profiler:$asyncProfilerVersion:$localPlatform"
+    asyncProfilerLinux "tools.profiler:async-profiler:$asyncProfilerVersion:linux-arm64"
+    asyncProfilerLinux "tools.profiler:async-profiler:$asyncProfilerVersion:linux-x64"
+    jfrConverter "tools.profiler:jfr-converter:$asyncProfilerVersion"
+}
+
+// Benchmark settings.
+
+def userHome = System.getProperty("user.home")
+def benchmarkInclude = findProperty("jmhInclude") ?: ".*Benchmark"
+def benchmarkThreads = (findProperty("jmhThreads") ?: "1") as int
+def benchmarkShort = project.hasProperty("jmhShort")
+def heap = findProperty("jmhHeap") ?: "4g"
+
+def benchmarkParams = [:]
+["segmentSize", "object", "encryption", "rateLimit", "fetchSize"].each { name ->
+    def values = findProperty("jmh${name.capitalize()}")
+    if (values) {
+        benchmarkParams[name] = values.split(",") as List
+    }
+}
+
+// The same G1 settings as an Aiven Kafka broker. The JVM picks the region size from the heap.
+def benchmarkJvmArgs = [
+    "-Xms$heap", "-Xmx$heap", "-XX:+UseG1GC", "-XX:MaxGCPauseMillis=20", "-XX:InitiatingHeapOccupancyPercent=35",
+    "-XX:+UnlockDiagnosticVMOptions", "-XX:+DebugNonSafepoints",
+]*.toString()
+
+def gcsCredentials = findProperty("gcsCredentialsPath") ?: System.getenv("GOOGLE_APPLICATION_CREDENTIALS") ?: ""
+def gcsBucket = findProperty("gcsBucketName") ?: ""
+def gcsBasePath = findProperty("gcsBasePath") ?: "jmh-kafka"
+def benchmarkSystemProperties = [
+    "bench.gcs.bucket"     : gcsBucket,
+    "bench.gcs.credentials": gcsCredentials,
+    "bench.gcs.base_path"  : gcsBasePath,
+]
+def asJvmOptions = { Map properties -> properties.collect { key, value -> "-D$key=$value".toString() } }
+
+// gc+region=trace logs one ALLOC(HUMS) line per humongous object, jmhHumongous counts them.
+def gcLogOptions = { String runDir ->
+    def decorators = "time,timemillis,uptimemillis,pid,level,tags"
+    [
+        "-Xlog:gc*,gc+humongous=debug,gc+alloc+stats=debug:file=$runDir/gc/gc-%p.log:$decorators",
+        "-Xlog:gc+region=trace:file=$runDir/gc/region-%p.log:$decorators",
+    ]*.toString()
+}
+
+def resultsFileName = "results-heap-$heap-threads-${benchmarkThreads}.json"
+def linuxEvents = ["cpu", "wall", "alloc", "lock"]
+// async-profiler can't record wall clock together with cpu on macOS.
+def localEvents = isMac ? ["cpu", "alloc", "lock"] : linuxEvents
+def profilerOption = { libPath, outputDir, events ->
+    def wall = events.contains("wall") ? ";rawCommand=wall=20ms" : ""
+    "async:libPath=$libPath;output=jfr;event=cpu;alloc=1m;lock=10us$wall;dir=$outputDir".toString()
+}
+
+// Local run: ./gradlew :gcs-jmh:jmh
+
+def asyncProfilerDir = layout.buildDirectory.dir("async-profiler")
+def localRuns = layout.buildDirectory.dir("jmh-local")
+def remoteRuns = layout.buildDirectory.dir("jmh-remote/runs")
+def localRunDir = localRuns.get().dir(LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"))).asFile
+
+def extractAsyncProfiler = tasks.register("extractAsyncProfiler", Copy) {
+    from({ zipTree(configurations.asyncProfiler.singleFile) }) {
+        include "**/libasyncProfiler.*"
+        eachFile { path = name }
+    }
+    into asyncProfilerDir
+    includeEmptyDirs = false
+}
+
+jmh {
+    jmhVersion = "1.37"
+    includes = [benchmarkInclude]
+    benchmarkParams.each { name, values -> benchmarkParameters.put(name, objects.listProperty(String).value(values)) }
+    threads = benchmarkThreads
+    if (benchmarkShort) {
+        fork = 1
+        warmupIterations = 1
+        warmup = "1s"
+        iterations = 1
+        timeOnIteration = "5s"
+    }
+    jvmArgsAppend = benchmarkJvmArgs + asJvmOptions(benchmarkSystemProperties) + gcLogOptions(localRunDir.path) +
+        "-Dbench.trial_log=$localRunDir/metrics/trials.log".toString()
+    def libPath = findProperty("asyncProfilerLib") ?: asyncProfilerDir.get().file("libasyncProfiler.so").asFile
+    profilers = [profilerOption(libPath, "$localRunDir/async", localEvents), "gc"]
+    resultFormat = "JSON"
+    resultsFile = file("$localRunDir/results/$resultsFileName")
+}
+
+// Signature files of bcprov don't match a merged jar.
+tasks.named("jmhJar") {
+    exclude "META-INF/*.SF", "META-INF/*.DSA", "META-INF/*.RSA"
+}
+
+tasks.named("jmh") {
+    dependsOn extractAsyncProfiler
+    doFirst {
+        ["gc", "metrics", "results", "async"].each { new File(localRunDir, it).mkdirs() }
+    }
+}
+
+// Heatmaps, humongous allocation counts and GCS cleanup.
+
+interface InjectedExecOperations {
+    @javax.inject.Inject
+    ExecOperations getExecOperations()
+}
+
+def execOperations = objects.newInstance(InjectedExecOperations).execOperations
+
+def runDirectories = {
+    [localRuns, remoteRuns].collectMany { dir -> dir.get().asFile.listFiles()?.findAll { it.isDirectory() } ?: [] }
+        .sort { it.name }
+}
+
+tasks.register("jmhHeatmaps") {
+    description = "Converts the local and fetched remote profiles to cpu, wall (Linux only), alloc and lock heatmaps."
+    group = "benchmark"
+    def converter = configurations.jfrConverter
+    doLast {
+        def writeHeatmaps = { File jfr, List events ->
+            events.each { event ->
+                execOperations.javaexec {
+                    classpath = converter
+                    mainClass = "one.convert.Main"
+                    args "--$event", "-o", "heatmap", jfr, new File(jfr.parentFile, "heatmap-${event}.html")
+                }
+            }
+        }
+        fileTree(localRuns).matching { include "**/*.jfr" }.each { writeHeatmaps(it, localEvents) }
+        fileTree(remoteRuns).matching { include "**/*.jfr" }.each { writeHeatmaps(it, linuxEvents) }
+    }
+}
+
+def logTime = { String line ->
+    def match = line =~ /\[(\d{13})ms\]/
+    match.find() ? match.group(1) as long : null
+}
+
+def humongousReport = { File run ->
+    def trialLog = new File(run, "metrics/trials.log")
+    if (!trialLog.exists()) {
+        return null
+    }
+
+    // Per fork: times of humongous objects, extra humongous regions and humongous-cause pauses, and the region size.
+    def forks = [:].withDefault { pid ->
+        def fork = [hums: [], humc: [], pauses: [], regionBytes: 0L]
+        def regionLog = new File(run, "gc/region-${pid}.log")
+        if (regionLog.exists()) {
+            regionLog.eachLine { line ->
+                if (line.contains("ALLOC(HUMS)")) {
+                    fork.hums << logTime(line)
+                } else if (line.contains("ALLOC(HUMC)")) {
+                    fork.humc << logTime(line)
+                }
+            }
+        }
+        def gcLog = new File(run, "gc/gc-${pid}.log")
+        if (gcLog.exists()) {
+            gcLog.eachLine { line ->
+                def region = line =~ /Heap Region Size: (\d+)([KMG])/
+                if (region.find()) {
+                    fork.regionBytes = (region.group(1) as long) << ["K": 10, "M": 20, "G": 30][region.group(2)]
+                }
+                if (line =~ /\[gc,start\s*\].*\(G1 Humongous Allocation\)/) {
+                    fork.pauses << logTime(line)
+                }
+            }
+        }
+        fork
+    }
+
+    def trials = [:].withDefault { [ops: 0L, hums: 0L, humc: 0L, pauses: 0L, millis: 0L, regionMiB: [] as Set] }
+    def starts = [:]
+    trialLog.eachLine { line ->
+        def fields = line.split(" ")
+        if (fields.length < 6 || fields[3] != "MEASUREMENT") {
+            return
+        }
+        def (time, pid, event) = [fields[0] as long, fields[1], fields[2]]
+        def key = fields[4] + " " + fields[5]
+        def forkKey = pid + " " + key
+        if (event == "start") {
+            starts[forkKey] = time
+            return
+        }
+        def start = starts.remove(forkKey)
+        if (start == null) {
+            return
+        }
+        def fork = forks[pid]
+        def inWindow = { List times -> times.count { it != null && it >= start && it <= time } }
+        def trial = trials[key]
+        trial.ops += fields[6].substring("ops=".length()) as long
+        trial.hums += inWindow(fork.hums)
+        trial.humc += inWindow(fork.humc)
+        trial.pauses += inWindow(fork.pauses)
+        trial.millis += time - start
+        trial.regionMiB << fork.regionBytes / (1 << 20)
+    }
+
+    def scores = [:]
+    fileTree(new File(run, "results")).matching { include "*.json" }.each { json ->
+        new JsonSlurper().parse(json).each { entry ->
+            def params = (entry.params ?: [:]).sort().collect { name, value -> "$name=$value" } +
+                ["threads=$entry.threads"]
+            def alloc = entry.secondaryMetrics.find { name, metric -> name.endsWith("gc.alloc.rate.norm") }?.value
+            scores[entry.benchmark + " " + params.join(",")] = [score: entry.primaryMetric.score, alloc: alloc?.score]
+        }
+    }
+
+    def header = String.format(Locale.ROOT, "%-70s %8s %12s %16s %10s %12s %14s %8s%n", "benchmark params", "ops",
+        "humongous/op", "humongous MiB/op", "pauses/min", "ms/op", "alloc B/op", "region")
+    header + trials.collect { key, trial ->
+        def score = scores[key] ?: [:]
+        def perOp = { long value -> trial.ops ? value / (double) trial.ops : 0.0d }
+        def regionMiB = trial.regionMiB.size() == 1 ? trial.regionMiB.first() : 0
+        def name = key.replaceFirst(/^\S*\.(\w+\.\w+) /, '$1 ')
+        String.format(Locale.ROOT, "%-70s %8d %12.2f %16.2f %10.2f %12.2f %14.0f %7sM", name, trial.ops,
+            perOp(trial.hums),
+            perOp(trial.hums + trial.humc) * regionMiB, trial.millis ? trial.pauses * 60000.0d / trial.millis : 0.0d,
+            (score.score ?: 0.0d) as double, (score.alloc ?: 0.0d) as double, regionMiB)
+    }.join("\n")
+}
+
+tasks.register("jmhHumongous") {
+    description = "Counts humongous allocations per operation in the GC logs of the local and fetched remote runs."
+    group = "benchmark"
+    doLast {
+        runDirectories().each { File run ->
+            def report = humongousReport(run)
+            if (report != null) {
+                new File(run, "humongous.txt").text = report + "\n"
+                println "== $run\n$report\n"
+            }
+        }
+    }
+}
+
+def gcloudConfig = "$userHome/.config/aiven-jmh/gcloud"
+def gcloudStorage = { List args, boolean ignoreFailure = false ->
+    execOperations.exec {
+        commandLine(["gcloud"] + args)
+        environment "CLOUDSDK_CONFIG", gcloudConfig
+        ignoreExitValue = ignoreFailure
+    }.exitValue == 0
+}
+
+tasks.register("jmhCleanGcs") {
+    description = "Deletes the benchmark data under gcsBasePath in gcsBucketName."
+    group = "benchmark"
+    doLast {
+        if (!gcsBucket) {
+            throw new GradleException("Pass the bucket with -PgcsBucketName=<bucket>")
+        }
+        if (gcsCredentials) {
+            gcloudStorage(["--quiet", "auth", "activate-service-account", "--key-file=$gcsCredentials"])
+        }
+        def base = "gs://$gcsBucket/$gcsBasePath"
+        if (!gcloudStorage(["storage", "ls", "$base/jmh-benchmark-data"], true)) {
+            throw new GradleException("No jmh-benchmark-data object in $base/, nothing deleted")
+        }
+        gcloudStorage(["--quiet", "storage", "rm", "--recursive", "$base/"])
+        println "Deleted $base/"
+    }
+}
+
+// Remote runs on a Linux machine with passwordless sudo, over SSH.
+
+class Runner {
+    ExecOperations exec
+    List<String> ssh
+    String target
+
+    String run(String command, InputStream input = null) {
+        def output = new ByteArrayOutputStream()
+        exec.exec {
+            commandLine(ssh + [target, command])
+            standardOutput = output
+            if (input != null) {
+                standardInput = input
+            }
+        }
+        output.toString().trim()
+    }
+
+    boolean reachable() {
+        exec.exec {
+            commandLine(ssh + ["-o", "ConnectTimeout=5", target, "true"])
+            ignoreExitValue = true
+            errorOutput = OutputStream.nullOutputStream()
+        }.exitValue == 0
+    }
+
+    void upload(String localDir, String remoteDir) {
+        rsync("$localDir/", "$target:$remoteDir/")
+    }
+
+    void download(String remoteDir, String localDir, List<String> excludes) {
+        rsync("$target:$remoteDir/", localDir, excludes.collect { "--exclude=$it" })
+    }
+
+    private void rsync(String source, String destination, List<String> options = []) {
+        exec.exec { commandLine(["rsync", "-az", "-e", ssh.join(" ")] + options + [source, destination]) }
+    }
+}
+
+def runnerHost = findProperty("runnerHost")
+def runnerUser = findProperty("runnerUser") ?: "jmh"
+def runnerSshKey = file(findProperty("runnerSshKey") ?: "$userHome/.config/aiven-jmh/runner-key")
+def runnerKnownHosts = file("$userHome/.config/aiven-jmh/known_hosts")
+def sshCommand = [
+    "ssh", "-i", runnerSshKey, "-p", findProperty("runnerPort") ?: "22",
+    "-o", "BatchMode=yes", "-o", "IdentitiesOnly=yes",
+    "-o", "StrictHostKeyChecking=accept-new", "-o", "UserKnownHostsFile=$runnerKnownHosts",
+    "-o", "ControlMaster=auto", "-o", "ControlPath=/tmp/aiven-jmh-ssh-%C", "-o", "ControlPersist=60",
+]*.toString()
+
+def connectRunner = { String host = runnerHost ->
+    if (!host) {
+        throw new GradleException("Pass the runner address with -PrunnerHost=<ip>")
+    }
+    new Runner(exec: execOperations, ssh: sshCommand, target: "$runnerUser@$host")
+}
+
+def requestedRun = findProperty("runnerRun")
+def findRun = { Runner runner ->
+    def runId = requestedRun ?: runner.run("ls -1 aiven-jmh/runs 2>/dev/null | tail -n 1")
+    if (!runId) {
+        throw new GradleException("No benchmark runs on $runnerHost")
+    }
+    runId
+}
+
+def shellQuote = { String value -> "'" + value.replace("'", "'\\''") + "'" }
+
+// run-benchmarks.sh replaces @RUN_DIR@ and @PROFILER_LIB@ with paths on the runner.
+def remoteSystemProperties = benchmarkSystemProperties + [
+    "bench.gcs.credentials": "@RUN_DIR@/secrets/gcs-credentials.json",
+    "bench.trial_log"      : "@RUN_DIR@/metrics/trials.log",
+]
+def remoteJvmArgs = benchmarkJvmArgs + asJvmOptions(remoteSystemProperties) + gcLogOptions("@RUN_DIR@")
+def remoteJmhArgs = [benchmarkInclude, "-t", "$benchmarkThreads"]
+benchmarkParams.each { name, values -> remoteJmhArgs += ["-p", "$name=${values.join(",")}"] }
+if (benchmarkShort) {
+    remoteJmhArgs += ["-f", "1", "-wi", "1", "-w", "1s", "-i", "1", "-r", "5s"]
+}
+remoteJmhArgs += [
+    "-jvmArgsAppend", remoteJvmArgs.join(" "),
+    "-prof", profilerOption("@PROFILER_LIB@", "@RUN_DIR@/async", linuxEvents), "-prof", "gc",
+    "-rf", "json", "-rff", "@RUN_DIR@/results/$resultsFileName",
+]
+def unitLimits = [AllowedCPUs: findProperty("runnerCpus"), MemoryMax: findProperty("runnerMemory")]
+    .findAll { it.value }
+    .collect { name, value -> "--property=$name=$value" }
+
+def uploadDir = layout.buildDirectory.dir("jmh-remote/upload")
+
+def jmhRemoteStage = tasks.register("jmhRemoteStage", Copy) {
+    from(tasks.named("jmhJar")) { rename { "jmh.jar" } }
+    from("src/jmh/remote/run-benchmarks.sh")
+    from({ configurations.asyncProfilerLinux.collect { zipTree(it) } }) { include "linux-*/libasyncProfiler.so" }
+    into uploadDir
+}
+
+tasks.register("jmhRemote") {
+    description = "Starts the benchmarks on -PrunnerHost as a systemd unit that also samples Linux metrics."
+    group = "benchmark"
+    dependsOn jmhRemoteStage
+    def gcsCredentialsFile = gcsCredentials ? file(gcsCredentials) : null
+    doLast {
+        if (!gcsBucket) {
+            throw new GradleException("Pass the bucket with -PgcsBucketName=<bucket>")
+        }
+        if (!gcsCredentialsFile || new JsonSlurper().parse(gcsCredentialsFile).type != "service_account") {
+            throw new GradleException("The runner needs -PgcsCredentialsPath with a service account key")
+        }
+
+        def runner = connectRunner()
+        def runId = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"))
+        def runDir = "aiven-jmh/runs/$runId"
+        runner.run("""
+            set -e
+            sudo -n true || { echo 'systemd-run needs passwordless sudo' >&2; exit 1; }
+            active=\$(sudo -n systemctl list-units --no-legend --plain --state=active,activating 'aiven-jmh-*.service')
+            if [ -n "\$active" ]; then echo "Another benchmark run is active: \$active" >&2; exit 1; fi
+            mkdir -p aiven-jmh/upload $runDir/lib $runDir/secrets && chmod 700 $runDir/secrets
+        """.stripIndent())
+        runner.upload(uploadDir.get().asFile.path, "aiven-jmh/upload")
+        gcsCredentialsFile.withInputStream {
+            runner.run("umask 077 && cat > $runDir/secrets/gcs-credentials.json", it)
+        }
+        runner.run("cp -R aiven-jmh/upload/. $runDir/lib/ && " +
+            "sudo -n systemd-run --quiet --collect --unit=aiven-jmh-$runId --uid=\$(id -u) --gid=\$(id -g) ${unitLimits.join(" ")} " +
+            "/bin/bash \$HOME/$runDir/lib/run-benchmarks.sh \$HOME/$runDir " +
+            remoteJmhArgs.collect { shellQuote(it.toString()) }.join(" "))
+        println "Started $runId on $runnerHost. Fetch it with ./gradlew :gcs-jmh:jmhRemoteFetch -PrunnerHost=$runnerHost"
+    }
+}
+
+tasks.register("jmhRemoteFetch") {
+    description = "Copies the latest run, or -PrunnerRun, from -PrunnerHost into build/jmh-remote/runs."
+    group = "benchmark"
+    doLast {
+        def runner = connectRunner()
+        def runId = findRun(runner)
+        def runDir = "aiven-jmh/runs/$runId"
+        def state = runner.run("sudo -n systemctl is-active aiven-jmh-${runId}.service || true")
+        if (state != "active" && state != "activating") {
+            runner.run("rm -f $runDir/secrets/*")
+        }
+        def exitStatus = runner.run("cat $runDir/status 2>/dev/null || true")
+        def localDir = remoteRuns.get().dir(runId).asFile
+        localDir.mkdirs()
+        runner.download(runDir, localDir.path, ["/lib", "/secrets"])
+        println "$runId is $state${exitStatus ? ", exit status $exitStatus" : ""}. Copied to $localDir"
+    }
+}
+
+tasks.register("jmhRemoteStop") {
+    description = "Stops the latest run, or -PrunnerRun, on -PrunnerHost."
+    group = "benchmark"
+    doLast {
+        def runner = connectRunner()
+        def runId = findRun(runner)
+        runner.run("sudo -n systemctl stop aiven-jmh-${runId}.service")
+        println "Stopped $runId"
+    }
+}
+
+// GCE machine for remote runs.
+
+def gcpProject = findProperty("gcpProject")
+def runnerName = findProperty("runnerName") ?:
+    "aiven-jmh-kafka-" + System.getProperty("user.name").toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+", "-")
+def runnerZone = findProperty("runnerZone") ?: "europe-west1-c"
+def runnerMachineType = findProperty("runnerMachineType") ?: "n2d-standard-8"
+
+def gcloud = { List args, boolean ignoreFailure = false ->
+    def output = new ByteArrayOutputStream()
+    def result = execOperations.exec {
+        commandLine(["gcloud"] + args + (gcpProject ? ["--project=$gcpProject"] : []))
+        standardOutput = output
+        ignoreExitValue = ignoreFailure
+    }
+    result.exitValue == 0 ? output.toString().trim() : null
+}
+
+tasks.register("jmhRunnerCreate") {
+    description = "Creates the GCE machine -PrunnerName with SSH open to this machine's public address."
+    group = "benchmark"
+    def armMachine = runnerMachineType ==~ /(c4a|t2a)-.*/
+    def hyperdiskOnly = runnerMachineType ==~ /(c4|c4a|c4d|n4|n4d)-.*/
+    def sshSource = findProperty("runnerSshSource")
+    doLast {
+        if (!runnerSshKey.exists()) {
+            runnerSshKey.parentFile.mkdirs()
+            execOperations.exec { commandLine "ssh-keygen", "-q", "-t", "ed25519", "-N", "", "-C", "aiven-jmh", "-f", runnerSshKey }
+        }
+        def publicKey = new File("${runnerSshKey}.pub").text.trim()
+        def source = sshSource ?: new URL("https://checkip.amazonaws.com").text.trim() + "/32"
+
+        gcloud(["compute", "firewall-rules", "create", "$runnerName-ssh",
+                "--network=default", "--allow=tcp:22", "--target-tags=$runnerName", "--source-ranges=$source"])
+        gcloud(["compute", "instances", "create", runnerName,
+                "--zone=$runnerZone", "--machine-type=$runnerMachineType",
+                "--image-project=debian-cloud", "--image-family=${armMachine ? "debian-13-arm64" : "debian-13"}",
+                "--boot-disk-size=50GB", "--boot-disk-type=${hyperdiskOnly ? "hyperdisk-balanced" : "pd-balanced"}",
+                "--network=default", "--tags=$runnerName", "--labels=purpose=aiven-jmh",
+                "--no-service-account", "--no-scopes",
+                "--metadata=enable-oslogin=FALSE,ssh-keys=$runnerUser:$publicKey"])
+        def host = gcloud(["compute", "instances", "describe", runnerName, "--zone=$runnerZone",
+                           "--format=get(networkInterfaces[0].accessConfigs[0].natIP)"])
+
+        if (runnerKnownHosts.exists()) {
+            execOperations.exec { commandLine "ssh-keygen", "-q", "-R", host, "-f", runnerKnownHosts; ignoreExitValue = true }
+        }
+        def runner = connectRunner(host)
+        def attempts = 0
+        while (!runner.reachable()) {
+            if (++attempts == 36) {
+                throw new GradleException("$runnerName at $host doesn't accept SSH as $runnerUser after 3 minutes")
+            }
+            sleep(5000)
+        }
+        println "$runnerName ($runnerMachineType, $runnerZone) is at $host. Run the benchmarks with\n" +
+            "./gradlew :gcs-jmh:jmhRemote -PrunnerHost=$host -PgcsBucketName=<bucket> -PgcsCredentialsPath=<key.json>"
+    }
+}
+
+tasks.register("jmhRunnerDelete") {
+    description = "Deletes the GCE machine -PrunnerName and its SSH firewall rule."
+    group = "benchmark"
+    doLast {
+        gcloud(["compute", "instances", "delete", runnerName, "--zone=$runnerZone", "--quiet"])
+        gcloud(["compute", "firewall-rules", "delete", "$runnerName-ssh", "--quiet"], true)
+        println "Deleted $runnerName"
+    }
+}

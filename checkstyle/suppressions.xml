@@ -51,6 +51,8 @@
     <suppress checks="ClassDataAbstractionCoupling" files="AzureBlobStorage.java"/>
     <suppress checks="ClassDataAbstractionCoupling" files="ParquetAvroValueReaders.java"/>
     <suppress checks="ClassDataAbstractionCoupling" files=".*Bench\.java"/>
+    <suppress checks="ClassDataAbstractionCoupling" files=".*Benchmark\.java"/>
+    <suppress checks="ClassFanOutComplexity" files=".*Benchmark\.java"/>
     <suppress checks="CyclomaticComplexity" files="MetricCollector.java"/>
     <suppress checks="CyclomaticComplexity" files="SegmentIndexesV1Builder.java"/>
     <suppress checks="CyclomaticComplexity" files="SingleBrokerTest.java"/>

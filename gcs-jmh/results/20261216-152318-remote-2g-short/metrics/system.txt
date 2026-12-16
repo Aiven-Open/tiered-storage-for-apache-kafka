@@ -1,0 +1,98 @@
+# uname
+Linux aiven-jmh-kafka-maxim-muzafarov 6.12.121+deb13-cloud-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.121-1 (2026-12-06) x86_64 GNU/Linux
+# cmdline
+BOOT_IMAGE=/boot/vmlinuz-6.12.121+deb13-cloud-amd64 root=PARTUUID=a3789ab0-0812-4cd9-93c9-2f81c16f5700 ro console=tty0 console=ttyS0,115200 earlyprintk=ttyS0,115200 consoleblank=0 intel_iommu=off
+# machine type
+projects/576846178226/machineTypes/n2d-standard-8
+# lscpu
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           48 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  8
+On-line CPU(s) list:                     0-7
+Vendor ID:                               AuthenticAMD
+Model name:                              AMD EPYC 7B13
+CPU family:                              25
+Model:                                   1
+Thread(s) per core:                      2
+Core(s) per socket:                      4
+Socket(s):                               1
+Stepping:                                0
+BogoMIPS:                                4899.99
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext ssbd ibrs ibpb stibp vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 clzero xsaveerptr arat umip vaes vpclmulqdq rdpid fsrm
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+L1d cache:                               128 KiB (4 instances)
+L1i cache:                               128 KiB (4 instances)
+L2 cache:                                2 MiB (4 instances)
+L3 cache:                                32 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-7
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Mitigation; Safe RET
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Retpolines; IBPB conditional; IBRS_FW; STIBP conditional; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Mitigation; Clear CPU buffers
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+# free
+               total        used        free      shared  buff/cache   available
+Mem:           32099        1015       30334           0        1126       31084
+Swap:              0           0           0
+# lru_gen
+0x0007
+# transparent hugepages
+[always] madvise never
+always defer defer+madvise [madvise] never
+# cgroup
+/sys/fs/cgroup/system.slice/aiven-jmh-20261216-152318.service
+max
+# java
+openjdk version "21.0.13.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)
+# G1 flags for the benchmark heap
+   size_t G1HeapRegionSize                         = 1048576                                   {product} {ergonomic}
+    uintx InitiatingHeapOccupancyPercent           = 35                                        {product} {command line}
+    uintx MaxGCPauseMillis                         = 20                                        {product} {command line}
+   size_t MaxHeapSize                              = 2147483648                                {product} {command line}
+   size_t SoftMaxHeapSize                          = 2147483648                             {manageable} {ergonomic}
+# jmh arguments
+.*Benchmark
+-t
+1
+-p
+segmentSize=16mb
+-p
+fetchSize=1mb
+-f
+1
+-wi
+1
+-w
+1s
+-i
+1
+-r
+5s
+-jvmArgsAppend
+-Xms2g -Xmx2g -XX:+UseG1GC -XX:MaxGCPauseMillis=20 -XX:InitiatingHeapOccupancyPercent=35 -XX:+UnlockDiagnosticVMOptions -XX:+DebugNonSafepoints -Dbench.gcs.bucket=maxim-muzafaro-test-p-f672eccdbbcee9ea0fe7b1dcb1fa4f9b5dc3771be -Dbench.gcs.credentials=@RUN_DIR@/secrets/gcs-credentials.json -Dbench.gcs.base_path=jmh-kafka -Dbench.trial_log=@RUN_DIR@/metrics/trials.log -Xlog:gc*,gc+humongous=debug,gc+alloc+stats=debug:file=@RUN_DIR@/gc/gc-%p.log:time,timemillis,uptimemillis,pid,level,tags -Xlog:gc+region=trace:file=@RUN_DIR@/gc/region-%p.log:time,timemillis,uptimemillis,pid,level,tags
+-prof
+async:libPath=@PROFILER_LIB@;output=jfr;event=cpu;alloc=1m;lock=10us;rawCommand=wall=20ms;dir=@RUN_DIR@/async
+-prof
+gc
+-rf
+json
+-rff
+@RUN_DIR@/results/results-heap-2g-threads-1.json

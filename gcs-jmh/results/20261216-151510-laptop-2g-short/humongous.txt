@@ -1,0 +1,2 @@
+benchmark params                                                            ops humongous/op humongous MiB/op pauses/min        ms/op     alloc B/op   region
+GcsUploadBenchmark.upload encryption=true,object=manifest,segmentSize=1mb,threads=1       24         2.00            18.00       0.00       213.26       17148554       1M

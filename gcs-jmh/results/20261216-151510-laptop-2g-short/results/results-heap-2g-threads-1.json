@@ -1,0 +1,178 @@
+[
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/Users/maxim.muzafarov/.sdkman/candidates/java/17.0.21.0+9-tem/bin/java",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF-8",
+            "-Djava.io.tmpdir=/Users/maxim.muzafarov/IdeaProjects/tiered-storage-for-apache-kafka/gcs-jmh/build/tmp/jmh",
+            "-Duser.country=DE",
+            "-Duser.language=en",
+            "-Duser.variant",
+            "-Xms2g",
+            "-Xmx2g",
+            "-XX:+UseG1GC",
+            "-XX:MaxGCPauseMillis=20",
+            "-XX:InitiatingHeapOccupancyPercent=35",
+            "-XX:+UnlockDiagnosticVMOptions",
+            "-XX:+DebugNonSafepoints",
+            "-Dbench.gcs.bucket=maxim-muzafaro-test-p-f672eccdbbcee9ea0fe7b1dcb1fa4f9b5dc3771be",
+            "-Dbench.gcs.credentials=/Users/maxim.muzafarov/.config/aiven-jmh/gcs-credentials.json",
+            "-Dbench.gcs.base_path=jmh-kafka",
+            "-Xlog:gc*,gc+humongous=debug,gc+alloc+stats=debug:file=/Users/maxim.muzafarov/IdeaProjects/tiered-storage-for-apache-kafka/gcs-jmh/build/jmh-local/20261216-151510/gc/gc-%p.log:time,timemillis,uptimemillis,pid,level,tags",
+            "-Xlog:gc+region=trace:file=/Users/maxim.muzafarov/IdeaProjects/tiered-storage-for-apache-kafka/gcs-jmh/build/jmh-local/20261216-151510/gc/region-%p.log:time,timemillis,uptimemillis,pid,level,tags",
+            "-Dbench.trial_log=/Users/maxim.muzafarov/IdeaProjects/tiered-storage-for-apache-kafka/gcs-jmh/build/jmh-local/20261216-151510/metrics/trials.log"
+        ],
+        "jdkVersion" : "17.0.21",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "17.0.21+9",
+        "warmupIterations" : 1,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 1,
+        "measurementTime" : "5 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "encryption" : "true",
+            "object" : "manifest",
+            "segmentSize" : "1mb"
+        },
+        "primaryMetric" : {
+            "score" : 213.25623958333333,
+            "scoreError" : "NaN",
+            "scoreConfidence" : [
+                "NaN",
+                "NaN"
+            ],
+            "scorePercentiles" : {
+                "0.0" : 213.25623958333333,
+                "50.0" : 213.25623958333333,
+                "90.0" : 213.25623958333333,
+                "95.0" : 213.25623958333333,
+                "99.0" : 213.25623958333333,
+                "99.9" : 213.25623958333333,
+                "99.99" : 213.25623958333333,
+                "99.999" : 213.25623958333333,
+                "99.9999" : 213.25623958333333,
+                "100.0" : 213.25623958333333
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    213.25623958333333
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+            "async" : {
+                "score" : "NaN",
+                "scoreError" : "NaN",
+                "scoreConfidence" : [
+                    "NaN",
+                    "NaN"
+                ],
+                "scorePercentiles" : {
+                    "0.0" : "NaN",
+                    "50.0" : "NaN",
+                    "90.0" : "NaN",
+                    "95.0" : "NaN",
+                    "99.0" : "NaN",
+                    "99.9" : "NaN",
+                    "99.99" : "NaN",
+                    "99.999" : "NaN",
+                    "99.9999" : "NaN",
+                    "100.0" : "NaN"
+                },
+                "scoreUnit" : "---",
+                "rawData" : [
+                    [
+                        "NaN"
+                    ]
+                ]
+            },
+            "gc.alloc.rate" : {
+                "score" : 68.41064128167062,
+                "scoreError" : "NaN",
+                "scoreConfidence" : [
+                    "NaN",
+                    "NaN"
+                ],
+                "scorePercentiles" : {
+                    "0.0" : 68.41064128167062,
+                    "50.0" : 68.41064128167062,
+                    "90.0" : 68.41064128167062,
+                    "95.0" : 68.41064128167062,
+                    "99.0" : 68.41064128167062,
+                    "99.9" : 68.41064128167062,
+                    "99.99" : 68.41064128167062,
+                    "99.999" : 68.41064128167062,
+                    "99.9999" : 68.41064128167062,
+                    "100.0" : 68.41064128167062
+                },
+                "scoreUnit" : "MB/sec",
+                "rawData" : [
+                    [
+                        68.41064128167062
+                    ]
+                ]
+            },
+            "gc.alloc.rate.norm" : {
+                "score" : 1.7148553666666668E7,
+                "scoreError" : "NaN",
+                "scoreConfidence" : [
+                    "NaN",
+                    "NaN"
+                ],
+                "scorePercentiles" : {
+                    "0.0" : 1.7148553666666668E7,
+                    "50.0" : 1.7148553666666668E7,
+                    "90.0" : 1.7148553666666668E7,
+                    "95.0" : 1.7148553666666668E7,
+                    "99.0" : 1.7148553666666668E7,
+                    "99.9" : 1.7148553666666668E7,
+                    "99.99" : 1.7148553666666668E7,
+                    "99.999" : 1.7148553666666668E7,
+                    "99.9999" : 1.7148553666666668E7,
+                    "100.0" : 1.7148553666666668E7
+                },
+                "scoreUnit" : "B/op",
+                "rawData" : [
+                    [
+                        1.7148553666666668E7
+                    ]
+                ]
+            },
+            "gc.count" : {
+                "score" : 0.0,
+                "scoreError" : "NaN",
+                "scoreConfidence" : [
+                    0.0,
+                    0.0
+                ],
+                "scorePercentiles" : {
+                    "0.0" : 0.0,
+                    "50.0" : 0.0,
+                    "90.0" : 0.0,
+                    "95.0" : 0.0,
+                    "99.0" : 0.0,
+                    "99.9" : 0.0,
+                    "99.99" : 0.0,
+                    "99.999" : 0.0,
+                    "99.9999" : 0.0,
+                    "100.0" : 0.0
+                },
+                "scoreUnit" : "counts",
+                "rawData" : [
+                    [
+                        0.0
+                    ]
+                ]
+            }
+        }
+    }
+]
+
+

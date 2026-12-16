@@ -1,0 +1,66 @@
+[2026-12-16T14:23:44.031+0000][1797431024031ms][3ms][2475][info][gc,init] CardTable entry size: 512
+[2026-12-16T14:23:44.031+0000][1797431024031ms][3ms][2475][info][gc     ] Using G1
+[2026-12-16T14:23:44.067+0000][1797431024067ms][38ms][2475][info][gc,init] Version: 21.0.13.1+2-LTS (release)
+[2026-12-16T14:23:44.067+0000][1797431024067ms][38ms][2475][info][gc,init] CPUs: 8 total, 8 available
+[2026-12-16T14:23:44.067+0000][1797431024067ms][38ms][2475][info][gc,init] Memory: 32099M
+[2026-12-16T14:23:44.067+0000][1797431024067ms][38ms][2475][info][gc,init] Large Page Support: Disabled
+[2026-12-16T14:23:44.067+0000][1797431024067ms][38ms][2475][info][gc,init] NUMA Support: Disabled
+[2026-12-16T14:23:44.067+0000][1797431024067ms][38ms][2475][info][gc,init] Compressed Oops: Enabled (32-bit)
+[2026-12-16T14:23:44.067+0000][1797431024067ms][38ms][2475][info][gc,init] Heap Region Size: 1M
+[2026-12-16T14:23:44.067+0000][1797431024067ms][38ms][2475][info][gc,init] Heap Min Capacity: 2G
+[2026-12-16T14:23:44.067+0000][1797431024067ms][38ms][2475][info][gc,init] Heap Initial Capacity: 2G
+[2026-12-16T14:23:44.067+0000][1797431024067ms][38ms][2475][info][gc,init] Heap Max Capacity: 2G
+[2026-12-16T14:23:44.067+0000][1797431024067ms][38ms][2475][info][gc,init] Pre-touch: Disabled
+[2026-12-16T14:23:44.067+0000][1797431024067ms][38ms][2475][info][gc,init] Parallel Workers: 8
+[2026-12-16T14:23:44.067+0000][1797431024067ms][38ms][2475][info][gc,init] Concurrent Workers: 2
+[2026-12-16T14:23:44.067+0000][1797431024067ms][39ms][2475][info][gc,init] Concurrent Refinement Workers: 8
+[2026-12-16T14:23:44.067+0000][1797431024067ms][39ms][2475][info][gc,init] Periodic GC: Disabled
+[2026-12-16T14:23:44.075+0000][1797431024075ms][47ms][2475][info][gc,metaspace] CDS archive(s) mapped at: [0x00007f11f3000000-0x00007f11f3c9c000-0x00007f11f3c9c000), size 13221888, SharedBaseAddress: 0x00007f11f3000000, ArchiveRelocationMode: 1.
+[2026-12-16T14:23:44.075+0000][1797431024075ms][47ms][2475][info][gc,metaspace] Compressed class space mapped at: 0x00007f11f4000000-0x00007f1234000000, reserved size: 1073741824
+[2026-12-16T14:23:44.075+0000][1797431024075ms][47ms][2475][info][gc,metaspace] Narrow klass base: 0x00007f11f3000000, Narrow klass shift: 0, Narrow klass range: 0x100000000
+[2026-12-16T14:23:46.066+0000][1797431026066ms][2037ms][2475][info][gc,start    ] GC(0) Pause Young (Concurrent Start) (Metadata GC Threshold)
+[2026-12-16T14:23:46.067+0000][1797431026067ms][2039ms][2475][info][gc,task     ] GC(0) Using 8 workers of 8 for evacuation
+[2026-12-16T14:23:46.068+0000][1797431026068ms][2039ms][2475][debug][gc,humongous] GC(0) Humongous region 0 (object size 5152840 @ 0x0000000080000000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:23:46.068+0000][1797431026068ms][2039ms][2475][debug][gc,humongous] GC(0) Humongous region 5 (object size 565336 @ 0x0000000080500000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:23:46.068+0000][1797431026068ms][2039ms][2475][debug][gc,humongous] GC(0) Humongous region 6 (object size 16777232 @ 0x0000000080600000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:23:46.075+0000][1797431026075ms][2047ms][2475][debug][gc,alloc,stats] Old generation allocation in the last mutator period, old gen allocated: 0B, humongous allocated: 24117248B, old gen growth: 24117248B.
+[2026-12-16T14:23:46.075+0000][1797431026075ms][2047ms][2475][info ][gc,phases     ] GC(0)   Pre Evacuate Collection Set: 0.30ms
+[2026-12-16T14:23:46.075+0000][1797431026075ms][2047ms][2475][info ][gc,phases     ] GC(0)   Merge Heap Roots: 0.14ms
+[2026-12-16T14:23:46.075+0000][1797431026075ms][2047ms][2475][info ][gc,phases     ] GC(0)   Evacuate Collection Set: 5.77ms
+[2026-12-16T14:23:46.075+0000][1797431026075ms][2047ms][2475][info ][gc,phases     ] GC(0)   Post Evacuate Collection Set: 1.54ms
+[2026-12-16T14:23:46.075+0000][1797431026075ms][2047ms][2475][info ][gc,phases     ] GC(0)   Other: 1.43ms
+[2026-12-16T14:23:46.075+0000][1797431026075ms][2047ms][2475][info ][gc,heap       ] GC(0) Eden regions: 58->0(95)
+[2026-12-16T14:23:46.075+0000][1797431026075ms][2047ms][2475][info ][gc,heap       ] GC(0) Survivor regions: 0->7(13)
+[2026-12-16T14:23:46.075+0000][1797431026075ms][2047ms][2475][info ][gc,heap       ] GC(0) Old regions: 2->2
+[2026-12-16T14:23:46.075+0000][1797431026075ms][2047ms][2475][info ][gc,heap       ] GC(0) Humongous regions: 23->23
+[2026-12-16T14:23:46.075+0000][1797431026075ms][2047ms][2475][info ][gc,metaspace  ] GC(0) Metaspace: 21182K(21504K)->21182K(21504K) NonClass: 18866K(19008K)->18866K(19008K) Class: 2315K(2496K)->2315K(2496K)
+[2026-12-16T14:23:46.075+0000][1797431026075ms][2047ms][2475][info ][gc            ] GC(0) Pause Young (Concurrent Start) (Metadata GC Threshold) 81M->30M(2048M) 9.358ms
+[2026-12-16T14:23:46.075+0000][1797431026075ms][2047ms][2475][info ][gc,cpu        ] GC(0) User=0.05s Sys=0.00s Real=0.00s
+[2026-12-16T14:23:46.075+0000][1797431026075ms][2047ms][2475][info ][gc            ] GC(1) Concurrent Mark Cycle
+[2026-12-16T14:23:46.075+0000][1797431026075ms][2047ms][2475][info ][gc,marking    ] GC(1) Concurrent Scan Root Regions
+[2026-12-16T14:23:46.078+0000][1797431026078ms][2050ms][2475][info ][gc,marking    ] GC(1) Concurrent Scan Root Regions 2.702ms
+[2026-12-16T14:23:46.078+0000][1797431026078ms][2050ms][2475][info ][gc,marking    ] GC(1) Concurrent Mark
+[2026-12-16T14:23:46.078+0000][1797431026078ms][2050ms][2475][info ][gc,marking    ] GC(1) Concurrent Mark From Roots
+[2026-12-16T14:23:46.078+0000][1797431026078ms][2050ms][2475][info ][gc,task       ] GC(1) Using 2 workers of 2 for marking
+[2026-12-16T14:23:46.081+0000][1797431026081ms][2053ms][2475][info ][gc,marking    ] GC(1) Concurrent Mark From Roots 3.375ms
+[2026-12-16T14:23:46.082+0000][1797431026082ms][2053ms][2475][info ][gc,marking    ] GC(1) Concurrent Preclean
+[2026-12-16T14:23:46.082+0000][1797431026082ms][2053ms][2475][info ][gc,marking    ] GC(1) Concurrent Preclean 0.010ms
+[2026-12-16T14:23:46.082+0000][1797431026082ms][2053ms][2475][info ][gc,start      ] GC(1) Pause Remark
+[2026-12-16T14:23:46.084+0000][1797431026084ms][2055ms][2475][info ][gc            ] GC(1) Pause Remark 31M->31M(2048M) 2.092ms
+[2026-12-16T14:23:46.084+0000][1797431026084ms][2055ms][2475][info ][gc,cpu        ] GC(1) User=0.01s Sys=0.00s Real=0.00s
+[2026-12-16T14:23:46.084+0000][1797431026084ms][2055ms][2475][info ][gc,marking    ] GC(1) Concurrent Mark 5.720ms
+[2026-12-16T14:23:46.084+0000][1797431026084ms][2055ms][2475][info ][gc,marking    ] GC(1) Concurrent Rebuild Remembered Sets and Scrub Regions
+[2026-12-16T14:23:46.085+0000][1797431026085ms][2056ms][2475][info ][gc,marking    ] GC(1) Concurrent Rebuild Remembered Sets and Scrub Regions 0.668ms
+[2026-12-16T14:23:46.085+0000][1797431026085ms][2056ms][2475][info ][gc,start      ] GC(1) Pause Cleanup
+[2026-12-16T14:23:46.085+0000][1797431026085ms][2056ms][2475][info ][gc            ] GC(1) Pause Cleanup 31M->31M(2048M) 0.222ms
+[2026-12-16T14:23:46.085+0000][1797431026085ms][2056ms][2475][info ][gc,cpu        ] GC(1) User=0.00s Sys=0.00s Real=0.00s
+[2026-12-16T14:23:46.085+0000][1797431026085ms][2056ms][2475][info ][gc,marking    ] GC(1) Concurrent Clear Claimed Marks
+[2026-12-16T14:23:46.085+0000][1797431026085ms][2057ms][2475][info ][gc,marking    ] GC(1) Concurrent Clear Claimed Marks 0.041ms
+[2026-12-16T14:23:46.085+0000][1797431026085ms][2057ms][2475][info ][gc,marking    ] GC(1) Concurrent Cleanup for Next Mark
+[2026-12-16T14:23:46.097+0000][1797431026097ms][2068ms][2475][info ][gc,marking    ] GC(1) Concurrent Cleanup for Next Mark 11.612ms
+[2026-12-16T14:23:46.097+0000][1797431026097ms][2068ms][2475][info ][gc            ] GC(1) Concurrent Mark Cycle 21.345ms
+[2026-12-16T14:23:52.592+0000][1797431032592ms][8564ms][2475][info ][gc,heap,exit  ] Heap
+[2026-12-16T14:23:52.592+0000][1797431032592ms][8564ms][2475][info ][gc,heap,exit  ]  garbage-first heap   total 2097152K, used 425271K [0x0000000080000000, 0x0000000100000000)
+[2026-12-16T14:23:52.592+0000][1797431032592ms][8564ms][2475][info ][gc,heap,exit  ]   region size 1024K, 50 young (51200K), 7 survivors (7168K)
+[2026-12-16T14:23:52.592+0000][1797431032592ms][8564ms][2475][info ][gc,heap,exit  ]  Metaspace       used 26674K, committed 27008K, reserved 1114112K
+[2026-12-16T14:23:52.592+0000][1797431032592ms][8564ms][2475][info ][gc,heap,exit  ]   class space    used 2958K, committed 3136K, reserved 1048576K

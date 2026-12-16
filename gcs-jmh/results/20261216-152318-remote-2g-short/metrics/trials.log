@@ -1,0 +1,48 @@
+1797431017512 2299 start WARMUP io.aiven.kafka.tieredstorage.jmh.GcsFetchBenchmark.fetch object=manifest,threads=1
+1797431018587 2299 end WARMUP io.aiven.kafka.tieredstorage.jmh.GcsFetchBenchmark.fetch object=manifest,threads=1 ops=14
+1797431018621 2299 start MEASUREMENT io.aiven.kafka.tieredstorage.jmh.GcsFetchBenchmark.fetch object=manifest,threads=1
+1797431023623 2299 end MEASUREMENT io.aiven.kafka.tieredstorage.jmh.GcsFetchBenchmark.fetch object=manifest,threads=1 ops=88
+1797431026223 2475 start WARMUP io.aiven.kafka.tieredstorage.jmh.GcsFetchBenchmark.fetch object=index,threads=1
+1797431027247 2475 end WARMUP io.aiven.kafka.tieredstorage.jmh.GcsFetchBenchmark.fetch object=index,threads=1 ops=16
+1797431027279 2475 start MEASUREMENT io.aiven.kafka.tieredstorage.jmh.GcsFetchBenchmark.fetch object=index,threads=1
+1797431032302 2475 end MEASUREMENT io.aiven.kafka.tieredstorage.jmh.GcsFetchBenchmark.fetch object=index,threads=1 ops=98
+1797431034732 2658 start WARMUP io.aiven.kafka.tieredstorage.jmh.GcsFetchBenchmark.fetch object=chunk,threads=1
+1797431035737 2658 end WARMUP io.aiven.kafka.tieredstorage.jmh.GcsFetchBenchmark.fetch object=chunk,threads=1 ops=13
+1797431035766 2658 start MEASUREMENT io.aiven.kafka.tieredstorage.jmh.GcsFetchBenchmark.fetch object=chunk,threads=1
+1797431040800 2658 end MEASUREMENT io.aiven.kafka.tieredstorage.jmh.GcsFetchBenchmark.fetch object=chunk,threads=1 ops=79
+1797431042757 2848 start WARMUP io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload encryption=true,object=manifest,segmentSize=16mb,threads=1
+1797431043807 2848 end WARMUP io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload encryption=true,object=manifest,segmentSize=16mb,threads=1 ops=8
+1797431043837 2848 start MEASUREMENT io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload encryption=true,object=manifest,segmentSize=16mb,threads=1
+1797431048930 2848 end MEASUREMENT io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload encryption=true,object=manifest,segmentSize=16mb,threads=1 ops=44
+1797431050938 3028 start WARMUP io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload encryption=true,object=indexes,segmentSize=16mb,threads=1
+1797431051967 3028 end WARMUP io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload encryption=true,object=indexes,segmentSize=16mb,threads=1 ops=8
+1797431051995 3028 start MEASUREMENT io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload encryption=true,object=indexes,segmentSize=16mb,threads=1
+1797431057014 3028 end MEASUREMENT io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload encryption=true,object=indexes,segmentSize=16mb,threads=1 ops=44
+1797431059072 3224 start WARMUP io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload encryption=true,object=log,segmentSize=16mb,threads=1
+1797431060273 3224 end WARMUP io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload encryption=true,object=log,segmentSize=16mb,threads=1 ops=2
+1797431060303 3224 start MEASUREMENT io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload encryption=true,object=log,segmentSize=16mb,threads=1
+1797431065667 3224 end MEASUREMENT io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload encryption=true,object=log,segmentSize=16mb,threads=1 ops=10
+1797431067691 3408 start WARMUP io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload encryption=false,object=manifest,segmentSize=16mb,threads=1
+1797431068721 3408 end WARMUP io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload encryption=false,object=manifest,segmentSize=16mb,threads=1 ops=9
+1797431068751 3408 start MEASUREMENT io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload encryption=false,object=manifest,segmentSize=16mb,threads=1
+1797431073759 3408 end MEASUREMENT io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload encryption=false,object=manifest,segmentSize=16mb,threads=1 ops=46
+1797431075762 3580 start WARMUP io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload encryption=false,object=indexes,segmentSize=16mb,threads=1
+1797431076805 3580 end WARMUP io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload encryption=false,object=indexes,segmentSize=16mb,threads=1 ops=9
+1797431076862 3580 start MEASUREMENT io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload encryption=false,object=indexes,segmentSize=16mb,threads=1
+1797431081869 3580 end MEASUREMENT io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload encryption=false,object=indexes,segmentSize=16mb,threads=1 ops=47
+1797431083789 3752 start WARMUP io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload encryption=false,object=log,segmentSize=16mb,threads=1
+1797431085023 3752 end WARMUP io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload encryption=false,object=log,segmentSize=16mb,threads=1 ops=4
+1797431085050 3752 start MEASUREMENT io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload encryption=false,object=log,segmentSize=16mb,threads=1
+1797431090142 3752 end MEASUREMENT io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload encryption=false,object=log,segmentSize=16mb,threads=1 ops=19
+1797431092449 3920 start WARMUP io.aiven.kafka.tieredstorage.jmh.SegmentCopyBenchmark.copySegment rateLimit=off,segmentSize=16mb,threads=1
+1797431093529 3920 end WARMUP io.aiven.kafka.tieredstorage.jmh.SegmentCopyBenchmark.copySegment rateLimit=off,segmentSize=16mb,threads=1 ops=1
+1797431093560 3920 start MEASUREMENT io.aiven.kafka.tieredstorage.jmh.SegmentCopyBenchmark.copySegment rateLimit=off,segmentSize=16mb,threads=1
+1797431099061 3920 end MEASUREMENT io.aiven.kafka.tieredstorage.jmh.SegmentCopyBenchmark.copySegment rateLimit=off,segmentSize=16mb,threads=1 ops=7
+1797431101460 4109 start WARMUP io.aiven.kafka.tieredstorage.jmh.SegmentCopyBenchmark.copySegment rateLimit=aiven,segmentSize=16mb,threads=1
+1797431102484 4109 end WARMUP io.aiven.kafka.tieredstorage.jmh.SegmentCopyBenchmark.copySegment rateLimit=aiven,segmentSize=16mb,threads=1 ops=1
+1797431102514 4109 start MEASUREMENT io.aiven.kafka.tieredstorage.jmh.SegmentCopyBenchmark.copySegment rateLimit=aiven,segmentSize=16mb,threads=1
+1797431107804 4109 end MEASUREMENT io.aiven.kafka.tieredstorage.jmh.SegmentCopyBenchmark.copySegment rateLimit=aiven,segmentSize=16mb,threads=1 ops=7
+1797431111272 4295 start WARMUP io.aiven.kafka.tieredstorage.jmh.SegmentFetchBenchmark.fetch fetchSize=1mb,segmentSize=16mb,threads=1
+1797431112318 4295 end WARMUP io.aiven.kafka.tieredstorage.jmh.SegmentFetchBenchmark.fetch fetchSize=1mb,segmentSize=16mb,threads=1 ops=4
+1797431112348 4295 start MEASUREMENT io.aiven.kafka.tieredstorage.jmh.SegmentFetchBenchmark.fetch fetchSize=1mb,segmentSize=16mb,threads=1
+1797431117513 4295 end MEASUREMENT io.aiven.kafka.tieredstorage.jmh.SegmentFetchBenchmark.fetch fetchSize=1mb,segmentSize=16mb,threads=1 ops=30

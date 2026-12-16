@@ -1,0 +1,505 @@
+# 1797431014.867735608
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:    6720      80    0    0    0     0          0         0     6720      80    0    0    0     0       0          0
+  ens4: 306714694   23416    0    0    0     0          0         0   940517   12761    0    0    0     0       0          0
+# 1797431015.920364146
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:   20997      95    0    0    0     0          0         0    20997      95    0    0    0     0       0          0
+  ens4: 306714694   23416    0    0    0     0          0         0   940517   12761    0    0    0     0       0          0
+# 1797431016.941644529
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:   20997      95    0    0    0     0          0         0    20997      95    0    0    0     0       0          0
+  ens4: 306839766   24974    0    0    0     0          0         0  9462991   14311    0    0    0     0       0          0
+# 1797431017.963779302
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:   22183     107    0    0    0     0          0         0    22183     107    0    0    0     0       0          0
+  ens4: 307003811   26573    0    0    0     0          0         0 18081067   15868    0    0    0     0       0          0
+# 1797431018.985714920
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:   24122     111    0    0    0     0          0         0    24122     111    0    0    0     0       0          0
+  ens4: 307128901   26714    0    0    0     0          0         0 18131279   15937    0    0    0     0       0          0
+# 1797431020.008207035
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:   24122     111    0    0    0     0          0         0    24122     111    0    0    0     0       0          0
+  ens4: 307281021   26901    0    0    0     0          0         0 18195882   16036    0    0    0     0       0          0
+# 1797431021.031066697
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:   24122     111    0    0    0     0          0         0    24122     111    0    0    0     0       0          0
+  ens4: 307438814   27080    0    0    0     0          0         0 18258970   16127    0    0    0     0       0          0
+# 1797431022.052067620
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:   24122     111    0    0    0     0          0         0    24122     111    0    0    0     0       0          0
+  ens4: 307584839   27244    0    0    0     0          0         0 18318206   16209    0    0    0     0       0          0
+# 1797431023.074342562
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:   24122     111    0    0    0     0          0         0    24122     111    0    0    0     0       0          0
+  ens4: 307769257   27450    0    0    0     0          0         0 18391911   16312    0    0    0     0       0          0
+# 1797431024.097754072
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:   25902     124    0    0    0     0          0         0    25902     124    0    0    0     0       0          0
+  ens4: 307889381   27588    0    0    0     0          0         0 18440228   16395    0    0    0     0       0          0
+# 1797431025.120213402
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:   40173     139    0    0    0     0          0         0    40173     139    0    0    0     0       0          0
+  ens4: 307894170   27593    0    0    0     0          0         0 18441066   16401    0    0    0     0       0          0
+# 1797431026.175201783
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:   41359     151    0    0    0     0          0         0    41359     151    0    0    0     0       0          0
+  ens4: 308370932   34480    0    0    0     0          0         0 35551569   19402    0    0    0     0       0          0
+# 1797431027.196673359
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:   41359     151    0    0    0     0          0         0    41359     151    0    0    0     0       0          0
+  ens4: 312498631   35571    0    0    0     0          0         0 35625056   19706    0    0    0     0       0          0
+# 1797431028.219184816
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:   43298     155    0    0    0     0          0         0    43298     155    0    0    0     0       0          0
+  ens4: 317428224   36133    0    0    0     0          0         0 35696893   19878    0    0    0     0       0          0
+# 1797431029.238296067
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:   43298     155    0    0    0     0          0         0    43298     155    0    0    0     0       0          0
+  ens4: 322524726   36708    0    0    0     0          0         0 35774891   20119    0    0    0     0       0          0
+# 1797431030.259850663
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:   43298     155    0    0    0     0          0         0    43298     155    0    0    0     0       0          0
+  ens4: 327936237   37322    0    0    0     0          0         0 35854364   20358    0    0    0     0       0          0
+# 1797431031.281214230
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:   43298     155    0    0    0     0          0         0    43298     155    0    0    0     0       0          0
+  ens4: 333625081   37986    0    0    0     0          0         0 35935574   20549    0    0    0     0       0          0
+# 1797431032.303218341
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:   43298     155    0    0    0     0          0         0    43298     155    0    0    0     0       0          0
+  ens4: 339312899   38635    0    0    0     0          0         0 36017577   20776    0    0    0     0       0          0
+# 1797431033.325549036
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:   59346     183    0    0    0     0          0         0    59346     183    0    0    0     0       0          0
+  ens4: 339331471   38658    0    0    0     0          0         0 36026305   20803    0    0    0     0       0          0
+# 1797431034.345908605
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:   59346     183    0    0    0     0          0         0    59346     183    0    0    0     0       0          0
+  ens4: 339714097   44131    0    0    0     0          0         0 49643120   23173    0    0    0     0       0          0
+# 1797431035.367721493
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:   60532     195    0    0    0     0          0         0    60532     195    0    0    0     0       0          0
+  ens4: 369483596   48057    0    0    0     0          0         0 53244516   25015    0    0    0     0       0          0
+# 1797431036.415391431
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:   62471     199    0    0    0     0          0         0    62471     199    0    0    0     0       0          0
+  ens4: 437358563   55461    0    0    0     0          0         0 53565835   29090    0    0    0     0       0          0
+# 1797431037.436988320
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:   62471     199    0    0    0     0          0         0    62471     199    0    0    0     0       0          0
+  ens4: 501027786   62865    0    0    0     0          0         0 53898197   33357    0    0    0     0       0          0
+# 1797431038.458006793
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:   62471     199    0    0    0     0          0         0    62471     199    0    0    0     0       0          0
+  ens4: 568945489   70988    0    0    0     0          0         0 54284586   38443    0    0    0     0       0          0
+# 1797431039.478507077
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:   62471     199    0    0    0     0          0         0    62471     199    0    0    0     0       0          0
+  ens4: 641102456   79463    0    0    0     0          0         0 54664174   43351    0    0    0     0       0          0
+# 1797431040.498699675
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:   62471     199    0    0    0     0          0         0    62471     199    0    0    0     0       0          0
+  ens4: 709020584   87524    0    0    0     0          0         0 55016714   47899    0    0    0     0       0          0
+# 1797431041.521247529
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:   78603     226    0    0    0     0          0         0    78603     226    0    0    0     0       0          0
+  ens4: 730268320   90060    0    0    0     0          0         0 55147350   49307    0    0    0     0       0          0
+# 1797431042.540765297
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:   79841     239    0    0    0     0          0         0    79841     239    0    0    0     0       0          0
+  ens4: 730285657   90080    0    0    0     0          0         0 55153453   49325    0    0    0     0       0          0
+# 1797431043.563999077
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:   79841     239    0    0    0     0          0         0    79841     239    0    0    0     0       0          0
+  ens4: 730308261   90127    0    0    0     0          0         0 55193813   49362    0    0    0     0       0          0
+# 1797431044.585605515
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:   81781     243    0    0    0     0          0         0    81781     243    0    0    0     0       0          0
+  ens4: 730333583   90190    0    0    0     0          0         0 55245522   49407    0    0    0     0       0          0
+# 1797431045.607395347
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:   81781     243    0    0    0     0          0         0    81781     243    0    0    0     0       0          0
+  ens4: 730359747   90254    0    0    0     0          0         0 55301233   49453    0    0    0     0       0          0
+# 1797431046.655617507
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:   81781     243    0    0    0     0          0         0    81781     243    0    0    0     0       0          0
+  ens4: 730385880   90317    0    0    0     0          0         0 55356905   49498    0    0    0     0       0          0
+# 1797431047.678030700
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:   81781     243    0    0    0     0          0         0    81781     243    0    0    0     0       0          0
+  ens4: 730416963   90408    0    0    0     0          0         0 55419408   49568    0    0    0     0       0          0
+# 1797431048.700486384
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:   81781     243    0    0    0     0          0         0    81781     243    0    0    0     0       0          0
+  ens4: 730443280   90474    0    0    0     0          0         0 55475259   49616    0    0    0     0       0          0
+# 1797431049.722729263
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:   97949     270    0    0    0     0          0         0    97949     270    0    0    0     0       0          0
+  ens4: 730542741   90547    0    0    0     0          0         0 55522844   49698    0    0    0     0       0          0
+# 1797431050.746639228
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:   99187     283    0    0    0     0          0         0    99187     283    0    0    0     0       0          0
+  ens4: 730560101   90566    0    0    0     0          0         0 55528905   49715    0    0    0     0       0          0
+# 1797431051.766435527
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:   99187     283    0    0    0     0          0         0    99187     283    0    0    0     0       0          0
+  ens4: 730599892   90835    0    0    0     0          0         0 56148276   49814    0    0    0     0       0          0
+# 1797431052.788363891
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  101127     287    0    0    0     0          0         0   101127     287    0    0    0     0       0          0
+  ens4: 730642060   91141    0    0    0     0          0         0 56853409   49905    0    0    0     0       0          0
+# 1797431053.811536995
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  101127     287    0    0    0     0          0         0   101127     287    0    0    0     0       0          0
+  ens4: 730683357   91471    0    0    0     0          0         0 57642531   50007    0    0    0     0       0          0
+# 1797431054.831975301
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  101127     287    0    0    0     0          0         0   101127     287    0    0    0     0       0          0
+  ens4: 730733343   91827    0    0    0     0          0         0 58439195   50122    0    0    0     0       0          0
+# 1797431055.853039630
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  101127     287    0    0    0     0          0         0   101127     287    0    0    0     0       0          0
+  ens4: 730783188   92183    0    0    0     0          0         0 59233915   50231    0    0    0     0       0          0
+# 1797431056.899366861
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  101127     287    0    0    0     0          0         0   101127     287    0    0    0     0       0          0
+  ens4: 730829926   92526    0    0    0     0          0         0 60027752   50330    0    0    0     0       0          0
+# 1797431057.919925778
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  117338     315    0    0    0     0          0         0   117338     315    0    0    0     0       0          0
+  ens4: 730926131   92614    0    0    0     0          0         0 60147998   50399    0    0    0     0       0          0
+# 1797431058.943232936
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  118524     327    0    0    0     0          0         0   118524     327    0    0    0     0       0          0
+  ens4: 730943548   92636    0    0    0     0          0         0 60154141   50417    0    0    0     0       0          0
+# 1797431059.966149986
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  118524     327    0    0    0     0          0         0   118524     327    0    0    0     0       0          0
+  ens4: 731025290   93713    0    0    0     0          0         0 85463991   51360    0    0    0     0       0          0
+# 1797431060.988589218
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  120464     331    0    0    0     0          0         0   120464     331    0    0    0     0       0          0
+  ens4: 731082452   94480    0    0    0     0          0         0 110750358   51959    0    0    0     0       0          0
+# 1797431062.010814623
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  120464     331    0    0    0     0          0         0   120464     331    0    0    0     0       0          0
+  ens4: 731177534   95756    0    0    0     0          0         0 144490231   53109    0    0    0     0       0          0
+# 1797431063.032496953
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  120464     331    0    0    0     0          0         0   120464     331    0    0    0     0       0          0
+  ens4: 731267119   97020    0    0    0     0          0         0 178253432   54297    0    0    0     0       0          0
+# 1797431064.056211424
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  120464     331    0    0    0     0          0         0   120464     331    0    0    0     0       0          0
+  ens4: 731345002   98125    0    0    0     0          0         0 212008663   55301    0    0    0     0       0          0
+# 1797431065.078437495
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  120464     331    0    0    0     0          0         0   120464     331    0    0    0     0       0          0
+  ens4: 731425424   99244    0    0    0     0          0         0 245738346   56359    0    0    0     0       0          0
+# 1797431066.101117943
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  122274     344    0    0    0     0          0         0   122274     344    0    0    0     0       0          0
+  ens4: 731543479   99932    0    0    0     0          0         0 262635705   57021    0    0    0     0       0          0
+# 1797431067.149843737
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  136683     359    0    0    0     0          0         0   136683     359    0    0    0     0       0          0
+  ens4: 731543595   99934    0    0    0     0          0         0 262635887   57024    0    0    0     0       0          0
+# 1797431068.174632784
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  137869     371    0    0    0     0          0         0   137869     371    0    0    0     0       0          0
+  ens4: 731577925   99990    0    0    0     0          0         0 262670130   57071    0    0    0     0       0          0
+# 1797431069.194229753
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  139809     375    0    0    0     0          0         0   139809     375    0    0    0     0       0          0
+  ens4: 731604029  100053    0    0    0     0          0         0 262725790   57116    0    0    0     0       0          0
+# 1797431070.217164843
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  139809     375    0    0    0     0          0         0   139809     375    0    0    0     0       0          0
+  ens4: 731632083  100120    0    0    0     0          0         0 262783572   57164    0    0    0     0       0          0
+# 1797431071.238986662
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  139809     375    0    0    0     0          0         0   139809     375    0    0    0     0       0          0
+  ens4: 731692349  100198    0    0    0     0          0         0 262844646   57219    0    0    0     0       0          0
+# 1797431072.258197174
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  139809     375    0    0    0     0          0         0   139809     375    0    0    0     0       0          0
+  ens4: 731721431  100269    0    0    0     0          0         0 262906569   57270    0    0    0     0       0          0
+# 1797431073.280643951
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  139809     375    0    0    0     0          0         0   139809     375    0    0    0     0       0          0
+  ens4: 731747597  100333    0    0    0     0          0         0 262962280   57316    0    0    0     0       0          0
+# 1797431074.302877158
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  141625     388    0    0    0     0          0         0   141625     388    0    0    0     0       0          0
+  ens4: 731866960  100482    0    0    0     0          0         0 263025044   57445    0    0    0     0       0          0
+# 1797431075.324438417
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  156032     403    0    0    0     0          0         0   156032     403    0    0    0     0       0          0
+  ens4: 731871904  100489    0    0    0     0          0         0 263027348   57453    0    0    0     0       0          0
+# 1797431076.345687508
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  157218     415    0    0    0     0          0         0   157218     415    0    0    0     0       0          0
+  ens4: 731905917  100572    0    0    0     0          0         0 263473306   57526    0    0    0     0       0          0
+# 1797431077.390060019
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  159158     419    0    0    0     0          0         0   159158     419    0    0    0     0       0          0
+  ens4: 731937921  100687    0    0    0     0          0         0 264264847   57621    0    0    0     0       0          0
+# 1797431078.412463430
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  159158     419    0    0    0     0          0         0   159158     419    0    0    0     0       0          0
+  ens4: 731967861  100808    0    0    0     0          0         0 265139498   57715    0    0    0     0       0          0
+# 1797431079.434315854
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  159158     419    0    0    0     0          0         0   159158     419    0    0    0     0       0          0
+  ens4: 731996937  100916    0    0    0     0          0         0 265928495   57801    0    0    0     0       0          0
+# 1797431080.456257263
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  159158     419    0    0    0     0          0         0   159158     419    0    0    0     0       0          0
+  ens4: 732031042  101038    0    0    0     0          0         0 266806988   57895    0    0    0     0       0          0
+# 1797431081.476159758
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  159158     419    0    0    0     0          0         0   159158     419    0    0    0     0       0          0
+  ens4: 732060908  101146    0    0    0     0          0         0 267680988   57979    0    0    0     0       0          0
+# 1797431082.497062781
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  169751     444    0    0    0     0          0         0   169751     444    0    0    0     0       0          0
+  ens4: 732166508  101275    0    0    0     0          0         0 267979690   58087    0    0    0     0       0          0
+# 1797431083.517539140
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  175372     447    0    0    0     0          0         0   175372     447    0    0    0     0       0          0
+  ens4: 732183871  101295    0    0    0     0          0         0 267985937   58107    0    0    0     0       0          0
+# 1797431084.538114536
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  176558     459    0    0    0     0          0         0   176558     459    0    0    0     0       0          0
+  ens4: 732907597  112062    0    0    0     0          0         0 301743869   59528    0    0    0     0       0          0
+# 1797431085.560396792
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  178498     463    0    0    0     0          0         0   178498     463    0    0    0     0       0          0
+  ens4: 734391707  134375    0    0    0     0          0         0 369214769   61860    0    0    0     0       0          0
+# 1797431086.581556044
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  178498     463    0    0    0     0          0         0   178498     463    0    0    0     0       0          0
+  ens4: 735931191  157504    0    0    0     0          0         0 436736510   64684    0    0    0     0       0          0
+# 1797431087.629146020
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  178498     463    0    0    0     0          0         0   178498     463    0    0    0     0       0          0
+  ens4: 737469479  180606    0    0    0     0          0         0 504402408   69913    0    0    0     0       0          0
+# 1797431088.650514999
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  178498     463    0    0    0     0          0         0   178498     463    0    0    0     0       0          0
+  ens4: 739022044  203937    0    0    0     0          0         0 571919252   72940    0    0    0     0       0          0
+# 1797431089.671656848
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  178498     463    0    0    0     0          0         0   178498     463    0    0    0     0       0          0
+  ens4: 740327096  223518    0    0    0     0          0         0 631027606   76007    0    0    0     0       0          0
+# 1797431090.692453070
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  180309     476    0    0    0     0          0         0   180309     476    0    0    0     0       0          0
+  ens4: 741022903  232636    0    0    0     0          0         0 656407948   77603    0    0    0     0       0          0
+# 1797431091.712785024
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  194690     491    0    0    0     0          0         0   194690     491    0    0    0     0       0          0
+  ens4: 741027649  232640    0    0    0     0          0         0 656408744   77608    0    0    0     0       0          0
+# 1797431092.734863798
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  195876     503    0    0    0     0          0         0   195876     503    0    0    0     0       0          0
+  ens4: 741048409  232667    0    0    0     0          0         0 656419853   77635    0    0    0     0       0          0
+# 1797431093.756066470
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  197821     507    0    0    0     0          0         0   197821     507    0    0    0     0       0          0
+  ens4: 741128161  233735    0    0    0     0          0         0 680581361   78553    0    0    0     0       0          0
+# 1797431094.776169077
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  197821     507    0    0    0     0          0         0   197821     507    0    0    0     0       0          0
+  ens4: 741197313  234636    0    0    0     0          0         0 707199043   79263    0    0    0     0       0          0
+# 1797431095.798242832
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  197821     507    0    0    0     0          0         0   197821     507    0    0    0     0       0          0
+  ens4: 741241722  235160    0    0    0     0          0         0 724387209   79647    0    0    0     0       0          0
+# 1797431096.820479547
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  197821     507    0    0    0     0          0         0   197821     507    0    0    0     0       0          0
+  ens4: 741292669  235676    0    0    0     0          0         0 741431179   80017    0    0    0     0       0          0
+# 1797431097.864036391
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  197821     507    0    0    0     0          0         0   197821     507    0    0    0     0       0          0
+  ens4: 741360419  236543    0    0    0     0          0         0 766818790   80770    0    0    0     0       0          0
+# 1797431098.885682545
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  197821     507    0    0    0     0          0         0   197821     507    0    0    0     0       0          0
+  ens4: 741440486  237567    0    0    0     0          0         0 792307534   81731    0    0    0     0       0          0
+# 1797431099.908141445
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  213958     534    0    0    0     0          0         0   213958     534    0    0    0     0       0          0
+  ens4: 741609076  237661    0    0    0     0          0         0 792363930   81814    0    0    0     0       0          0
+# 1797431100.929690502
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  214010     535    0    0    0     0          0         0   214010     535    0    0    0     0       0          0
+  ens4: 741626382  237682    0    0    0     0          0         0 792370057   81832    0    0    0     0       0          0
+# 1797431101.951022047
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  215196     547    0    0    0     0          0         0   215196     547    0    0    0     0       0          0
+  ens4: 741818308  240473    0    0    0     0          0         0 800835491   82552    0    0    0     0       0          0
+# 1797431102.972466263
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  217141     551    0    0    0     0          0         0   217141     551    0    0    0     0       0          0
+  ens4: 742376221  248787    0    0    0     0          0         0 826254847   83818    0    0    0     0       0          0
+# 1797431103.994800313
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  217141     551    0    0    0     0          0         0   217141     551    0    0    0     0       0          0
+  ens4: 742743888  254126    0    0    0     0          0         0 843340455   84851    0    0    0     0       0          0
+# 1797431105.016232445
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  217141     551    0    0    0     0          0         0   217141     551    0    0    0     0       0          0
+  ens4: 743230680  261319    0    0    0     0          0         0 868734062   85695    0    0    0     0       0          0
+# 1797431106.037837616
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  217141     551    0    0    0     0          0         0   217141     551    0    0    0     0       0          0
+  ens4: 743725405  268662    0    0    0     0          0         0 894115956   86361    0    0    0     0       0          0
+# 1797431107.060050637
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  217141     551    0    0    0     0          0         0   217141     551    0    0    0     0       0          0
+  ens4: 744092540  273969    0    0    0     0          0         0 911162806   86838    0    0    0     0       0          0
+# 1797431108.106771095
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  217141     551    0    0    0     0          0         0   217141     551    0    0    0     0       0          0
+  ens4: 744439633  279009    0    0    0     0          0         0 928124627   87381    0    0    0     0       0          0
+# 1797431109.129539106
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  233295     579    0    0    0     0          0         0   233295     579    0    0    0     0       0          0
+  ens4: 744596405  279076    0    0    0     0          0         0 928173337   87474    0    0    0     0       0          0
+# 1797431110.152104355
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  234481     591    0    0    0     0          0         0   234481     591    0    0    0     0       0          0
+  ens4: 744613770  279098    0    0    0     0          0         0 928179584   87494    0    0    0     0       0          0
+# 1797431111.176876920
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  234481     591    0    0    0     0          0         0   234481     591    0    0    0     0       0          0
+  ens4: 744673310  279804    0    0    0     0          0         0 945140684   88079    0    0    0     0       0          0
+# 1797431112.196045261
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  234481     591    0    0    0     0          0         0   234481     591    0    0    0     0       0          0
+  ens4: 765877662  281421    0    0    0     0          0         0 945222619   88938    0    0    0     0       0          0
+# 1797431113.218525871
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  236420     595    0    0    0     0          0         0   236420     595    0    0    0     0       0          0
+  ens4: 795567933  284570    0    0    0     0          0         0 945336187   90297    0    0    0     0       0          0
+# 1797431114.237584219
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  236420     595    0    0    0     0          0         0   236420     595    0    0    0     0       0          0
+  ens4: 829529571  288515    0    0    0     0          0         0 945508016   92512    0    0    0     0       0          0
+# 1797431115.259649774
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  236420     595    0    0    0     0          0         0   236420     595    0    0    0     0       0          0
+  ens4: 859240210  291880    0    0    0     0          0         0 945635896   94088    0    0    0     0       0          0
+# 1797431116.280441749
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  236420     595    0    0    0     0          0         0   236420     595    0    0    0     0       0          0
+  ens4: 888958144  295356    0    0    0     0          0         0 945781889   95938    0    0    0     0       0          0
+# 1797431117.301906144
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  236420     595    0    0    0     0          0         0   236420     595    0    0    0     0       0          0
+  ens4: 922732481  299327    0    0    0     0          0         0 945943292   97970    0    0    0     0       0          0

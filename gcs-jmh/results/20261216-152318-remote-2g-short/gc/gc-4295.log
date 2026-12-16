@@ -1,0 +1,323 @@
+[2026-12-16T14:25:08.352+0000][1797431108352ms][3ms][4295][info][gc,init] CardTable entry size: 512
+[2026-12-16T14:25:08.352+0000][1797431108352ms][3ms][4295][info][gc     ] Using G1
+[2026-12-16T14:25:08.387+0000][1797431108387ms][37ms][4295][info][gc,init] Version: 21.0.13.1+2-LTS (release)
+[2026-12-16T14:25:08.387+0000][1797431108387ms][37ms][4295][info][gc,init] CPUs: 8 total, 8 available
+[2026-12-16T14:25:08.387+0000][1797431108387ms][37ms][4295][info][gc,init] Memory: 32099M
+[2026-12-16T14:25:08.387+0000][1797431108387ms][37ms][4295][info][gc,init] Large Page Support: Disabled
+[2026-12-16T14:25:08.387+0000][1797431108387ms][37ms][4295][info][gc,init] NUMA Support: Disabled
+[2026-12-16T14:25:08.387+0000][1797431108387ms][37ms][4295][info][gc,init] Compressed Oops: Enabled (32-bit)
+[2026-12-16T14:25:08.387+0000][1797431108387ms][37ms][4295][info][gc,init] Heap Region Size: 1M
+[2026-12-16T14:25:08.387+0000][1797431108387ms][37ms][4295][info][gc,init] Heap Min Capacity: 2G
+[2026-12-16T14:25:08.387+0000][1797431108387ms][37ms][4295][info][gc,init] Heap Initial Capacity: 2G
+[2026-12-16T14:25:08.387+0000][1797431108387ms][37ms][4295][info][gc,init] Heap Max Capacity: 2G
+[2026-12-16T14:25:08.387+0000][1797431108387ms][37ms][4295][info][gc,init] Pre-touch: Disabled
+[2026-12-16T14:25:08.387+0000][1797431108387ms][37ms][4295][info][gc,init] Parallel Workers: 8
+[2026-12-16T14:25:08.387+0000][1797431108387ms][37ms][4295][info][gc,init] Concurrent Workers: 2
+[2026-12-16T14:25:08.387+0000][1797431108387ms][37ms][4295][info][gc,init] Concurrent Refinement Workers: 8
+[2026-12-16T14:25:08.387+0000][1797431108387ms][37ms][4295][info][gc,init] Periodic GC: Disabled
+[2026-12-16T14:25:08.396+0000][1797431108396ms][46ms][4295][info][gc,metaspace] CDS archive(s) mapped at: [0x00007f8f9f000000-0x00007f8f9fc9c000-0x00007f8f9fc9c000), size 13221888, SharedBaseAddress: 0x00007f8f9f000000, ArchiveRelocationMode: 1.
+[2026-12-16T14:25:08.396+0000][1797431108396ms][46ms][4295][info][gc,metaspace] Compressed class space mapped at: 0x00007f8fa0000000-0x00007f8fe0000000, reserved size: 1073741824
+[2026-12-16T14:25:08.396+0000][1797431108396ms][46ms][4295][info][gc,metaspace] Narrow klass base: 0x00007f8f9f000000, Narrow klass shift: 0, Narrow klass range: 0x100000000
+[2026-12-16T14:25:09.900+0000][1797431109900ms][1551ms][4295][info][gc,start    ] GC(0) Pause Young (Concurrent Start) (Metadata GC Threshold)
+[2026-12-16T14:25:09.901+0000][1797431109901ms][1552ms][4295][info][gc,task     ] GC(0) Using 8 workers of 8 for evacuation
+[2026-12-16T14:25:09.902+0000][1797431109902ms][1552ms][4295][debug][gc,humongous] GC(0) Humongous region 0 (object size 5152840 @ 0x0000000080000000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:09.902+0000][1797431109902ms][1552ms][4295][debug][gc,humongous] GC(0) Humongous region 5 (object size 565336 @ 0x0000000080500000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:09.910+0000][1797431109910ms][1561ms][4295][debug][gc,alloc,stats] Old generation allocation in the last mutator period, old gen allocated: 0B, humongous allocated: 6291456B, old gen growth: 6291456B.
+[2026-12-16T14:25:09.910+0000][1797431109910ms][1561ms][4295][info ][gc,phases     ] GC(0)   Pre Evacuate Collection Set: 0.35ms
+[2026-12-16T14:25:09.910+0000][1797431109910ms][1561ms][4295][info ][gc,phases     ] GC(0)   Merge Heap Roots: 0.17ms
+[2026-12-16T14:25:09.910+0000][1797431109910ms][1561ms][4295][info ][gc,phases     ] GC(0)   Evacuate Collection Set: 6.15ms
+[2026-12-16T14:25:09.910+0000][1797431109910ms][1561ms][4295][info ][gc,phases     ] GC(0)   Post Evacuate Collection Set: 1.72ms
+[2026-12-16T14:25:09.910+0000][1797431109910ms][1561ms][4295][info ][gc,phases     ] GC(0)   Other: 1.52ms
+[2026-12-16T14:25:09.910+0000][1797431109910ms][1561ms][4295][info ][gc,heap       ] GC(0) Eden regions: 66->0(94)
+[2026-12-16T14:25:09.910+0000][1797431109910ms][1561ms][4295][info ][gc,heap       ] GC(0) Survivor regions: 0->8(13)
+[2026-12-16T14:25:09.910+0000][1797431109910ms][1561ms][4295][info ][gc,heap       ] GC(0) Old regions: 2->2
+[2026-12-16T14:25:09.910+0000][1797431109910ms][1561ms][4295][info ][gc,heap       ] GC(0) Humongous regions: 6->6
+[2026-12-16T14:25:09.910+0000][1797431109910ms][1561ms][4295][info ][gc,metaspace  ] GC(0) Metaspace: 21220K(21504K)->21220K(21504K) NonClass: 18861K(19008K)->18861K(19008K) Class: 2358K(2496K)->2358K(2496K)
+[2026-12-16T14:25:09.910+0000][1797431109910ms][1561ms][4295][info ][gc            ] GC(0) Pause Young (Concurrent Start) (Metadata GC Threshold) 72M->14M(2048M) 10.088ms
+[2026-12-16T14:25:09.910+0000][1797431109910ms][1561ms][4295][info ][gc,cpu        ] GC(0) User=0.05s Sys=0.01s Real=0.01s
+[2026-12-16T14:25:09.910+0000][1797431109910ms][1561ms][4295][info ][gc            ] GC(1) Concurrent Mark Cycle
+[2026-12-16T14:25:09.910+0000][1797431109910ms][1561ms][4295][info ][gc,marking    ] GC(1) Concurrent Scan Root Regions
+[2026-12-16T14:25:09.913+0000][1797431109913ms][1564ms][4295][info ][gc,marking    ] GC(1) Concurrent Scan Root Regions 3.127ms
+[2026-12-16T14:25:09.913+0000][1797431109913ms][1564ms][4295][info ][gc,marking    ] GC(1) Concurrent Mark
+[2026-12-16T14:25:09.914+0000][1797431109914ms][1564ms][4295][info ][gc,marking    ] GC(1) Concurrent Mark From Roots
+[2026-12-16T14:25:09.914+0000][1797431109914ms][1564ms][4295][info ][gc,task       ] GC(1) Using 2 workers of 2 for marking
+[2026-12-16T14:25:09.916+0000][1797431109916ms][1566ms][4295][info ][gc,marking    ] GC(1) Concurrent Mark From Roots 2.526ms
+[2026-12-16T14:25:09.916+0000][1797431109916ms][1566ms][4295][info ][gc,marking    ] GC(1) Concurrent Preclean
+[2026-12-16T14:25:09.916+0000][1797431109916ms][1566ms][4295][info ][gc,marking    ] GC(1) Concurrent Preclean 0.009ms
+[2026-12-16T14:25:09.916+0000][1797431109916ms][1567ms][4295][info ][gc,start      ] GC(1) Pause Remark
+[2026-12-16T14:25:09.919+0000][1797431109919ms][1569ms][4295][info ][gc            ] GC(1) Pause Remark 15M->15M(2048M) 2.471ms
+[2026-12-16T14:25:09.919+0000][1797431109919ms][1569ms][4295][info ][gc,cpu        ] GC(1) User=0.01s Sys=0.00s Real=0.01s
+[2026-12-16T14:25:09.919+0000][1797431109919ms][1569ms][4295][info ][gc,marking    ] GC(1) Concurrent Mark 5.145ms
+[2026-12-16T14:25:09.919+0000][1797431109919ms][1569ms][4295][info ][gc,marking    ] GC(1) Concurrent Rebuild Remembered Sets and Scrub Regions
+[2026-12-16T14:25:09.919+0000][1797431109919ms][1570ms][4295][info ][gc,marking    ] GC(1) Concurrent Rebuild Remembered Sets and Scrub Regions 0.691ms
+[2026-12-16T14:25:09.919+0000][1797431109919ms][1570ms][4295][info ][gc,start      ] GC(1) Pause Cleanup
+[2026-12-16T14:25:09.920+0000][1797431109920ms][1570ms][4295][info ][gc            ] GC(1) Pause Cleanup 15M->15M(2048M) 0.252ms
+[2026-12-16T14:25:09.920+0000][1797431109920ms][1570ms][4295][info ][gc,cpu        ] GC(1) User=0.00s Sys=0.00s Real=0.00s
+[2026-12-16T14:25:09.920+0000][1797431109920ms][1570ms][4295][info ][gc,marking    ] GC(1) Concurrent Clear Claimed Marks
+[2026-12-16T14:25:09.920+0000][1797431109920ms][1570ms][4295][info ][gc,marking    ] GC(1) Concurrent Clear Claimed Marks 0.020ms
+[2026-12-16T14:25:09.920+0000][1797431109920ms][1570ms][4295][info ][gc,marking    ] GC(1) Concurrent Cleanup for Next Mark
+[2026-12-16T14:25:09.932+0000][1797431109932ms][1582ms][4295][info ][gc,marking    ] GC(1) Concurrent Cleanup for Next Mark 11.863ms
+[2026-12-16T14:25:09.932+0000][1797431109932ms][1582ms][4295][info ][gc            ] GC(1) Concurrent Mark Cycle 21.381ms
+[2026-12-16T14:25:13.132+0000][1797431113132ms][4782ms][4295][info ][gc,start      ] GC(2) Pause Young (Prepare Mixed) (G1 Evacuation Pause)
+[2026-12-16T14:25:13.132+0000][1797431113132ms][4782ms][4295][info ][gc,task       ] GC(2) Using 8 workers of 8 for evacuation
+[2026-12-16T14:25:13.132+0000][1797431113132ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 0 (object size 5152840 @ 0x0000000080000000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 5 (object size 565336 @ 0x0000000080500000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 6 (object size 4194320 @ 0x0000000080600000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 11 (object size 4194352 @ 0x0000000080b00000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 16 (object size 4194320 @ 0x0000000081000000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 21 (object size 8388624 @ 0x0000000081500000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 30 (object size 8388624 @ 0x0000000081e00000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 39 (object size 4194352 @ 0x0000000082700000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 44 (object size 4194320 @ 0x0000000082c00000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 49 (object size 4194352 @ 0x0000000083100000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 59 (object size 4194352 @ 0x0000000083b00000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 91 (object size 8388624 @ 0x0000000085b00000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 111 (object size 4194320 @ 0x0000000086f00000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 116 (object size 2097168 @ 0x0000000087400000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 119 (object size 4194352 @ 0x0000000087700000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 124 (object size 4194320 @ 0x0000000087c00000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 100 (object size 2097168 @ 0x0000000086400000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 129 (object size 2097168 @ 0x0000000088100000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 132 (object size 4194352 @ 0x0000000088400000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 82 (object size 8388624 @ 0x0000000085200000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 106 (object size 4194352 @ 0x0000000086a00000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 64 (object size 8388624 @ 0x0000000084000000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 155 (object size 2097168 @ 0x0000000089b00000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 158 (object size 4194352 @ 0x0000000089e00000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 103 (object size 2097168 @ 0x0000000086700000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 142 (object size 2097168 @ 0x0000000088e00000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 73 (object size 8388624 @ 0x0000000084900000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 176 (object size 4194320 @ 0x000000008b000000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 145 (object size 4194352 @ 0x0000000089100000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 184 (object size 4194352 @ 0x000000008b800000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 137 (object size 4194320 @ 0x0000000088900000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 163 (object size 4194320 @ 0x000000008a300000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 194 (object size 2097168 @ 0x000000008c200000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 168 (object size 2097168 @ 0x000000008a800000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 171 (object size 4194352 @ 0x000000008ab00000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 207 (object size 2097168 @ 0x000000008cf00000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 210 (object size 4194352 @ 0x000000008d200000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 215 (object size 4194320 @ 0x000000008d700000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 197 (object size 4194352 @ 0x000000008c500000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 228 (object size 4194320 @ 0x000000008e400000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 233 (object size 2097168 @ 0x000000008e900000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 236 (object size 4194352 @ 0x000000008ec00000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 181 (object size 2097168 @ 0x000000008b500000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 189 (object size 4194320 @ 0x000000008bd00000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 223 (object size 4194352 @ 0x000000008df00000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 54 (object size 4194320 @ 0x0000000083600000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 150 (object size 4194320 @ 0x0000000089600000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 202 (object size 4194320 @ 0x000000008ca00000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 241 (object size 4194320 @ 0x000000008f100000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 220 (object size 2097168 @ 0x000000008dc00000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.133+0000][1797431113133ms][4783ms][4295][debug][gc,humongous  ] GC(2) Humongous region 246 (object size 2097168 @ 0x000000008f600000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:13.141+0000][1797431113141ms][4791ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 6 (object size 4194320 @ 0x0000000080600000)
+[2026-12-16T14:25:13.141+0000][1797431113141ms][4792ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 11 (object size 4194352 @ 0x0000000080b00000)
+[2026-12-16T14:25:13.142+0000][1797431113142ms][4792ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 16 (object size 4194320 @ 0x0000000081000000)
+[2026-12-16T14:25:13.142+0000][1797431113142ms][4792ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 21 (object size 8388624 @ 0x0000000081500000)
+[2026-12-16T14:25:13.142+0000][1797431113142ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 30 (object size 8388624 @ 0x0000000081e00000)
+[2026-12-16T14:25:13.142+0000][1797431113142ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 39 (object size 4194352 @ 0x0000000082700000)
+[2026-12-16T14:25:13.142+0000][1797431113142ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 44 (object size 4194320 @ 0x0000000082c00000)
+[2026-12-16T14:25:13.142+0000][1797431113142ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 49 (object size 4194352 @ 0x0000000083100000)
+[2026-12-16T14:25:13.142+0000][1797431113142ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 54 (object size 4194320 @ 0x0000000083600000)
+[2026-12-16T14:25:13.142+0000][1797431113142ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 59 (object size 4194352 @ 0x0000000083b00000)
+[2026-12-16T14:25:13.142+0000][1797431113142ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 64 (object size 8388624 @ 0x0000000084000000)
+[2026-12-16T14:25:13.142+0000][1797431113142ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 73 (object size 8388624 @ 0x0000000084900000)
+[2026-12-16T14:25:13.142+0000][1797431113142ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 82 (object size 8388624 @ 0x0000000085200000)
+[2026-12-16T14:25:13.142+0000][1797431113142ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 91 (object size 8388624 @ 0x0000000085b00000)
+[2026-12-16T14:25:13.142+0000][1797431113142ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 100 (object size 2097168 @ 0x0000000086400000)
+[2026-12-16T14:25:13.142+0000][1797431113142ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 103 (object size 2097168 @ 0x0000000086700000)
+[2026-12-16T14:25:13.142+0000][1797431113142ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 106 (object size 4194352 @ 0x0000000086a00000)
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 111 (object size 4194320 @ 0x0000000086f00000)
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 116 (object size 2097168 @ 0x0000000087400000)
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 119 (object size 4194352 @ 0x0000000087700000)
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 124 (object size 4194320 @ 0x0000000087c00000)
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 129 (object size 2097168 @ 0x0000000088100000)
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 132 (object size 4194352 @ 0x0000000088400000)
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 137 (object size 4194320 @ 0x0000000088900000)
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 142 (object size 2097168 @ 0x0000000088e00000)
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 145 (object size 4194352 @ 0x0000000089100000)
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 150 (object size 4194320 @ 0x0000000089600000)
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 155 (object size 2097168 @ 0x0000000089b00000)
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 158 (object size 4194352 @ 0x0000000089e00000)
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 163 (object size 4194320 @ 0x000000008a300000)
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 168 (object size 2097168 @ 0x000000008a800000)
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 171 (object size 4194352 @ 0x000000008ab00000)
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 176 (object size 4194320 @ 0x000000008b000000)
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 181 (object size 2097168 @ 0x000000008b500000)
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 184 (object size 4194352 @ 0x000000008b800000)
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 189 (object size 4194320 @ 0x000000008bd00000)
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 194 (object size 2097168 @ 0x000000008c200000)
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 197 (object size 4194352 @ 0x000000008c500000)
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 202 (object size 4194320 @ 0x000000008ca00000)
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 207 (object size 2097168 @ 0x000000008cf00000)
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 210 (object size 4194352 @ 0x000000008d200000)
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 215 (object size 4194320 @ 0x000000008d700000)
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 220 (object size 2097168 @ 0x000000008dc00000)
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 223 (object size 4194352 @ 0x000000008df00000)
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 228 (object size 4194320 @ 0x000000008e400000)
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 233 (object size 2097168 @ 0x000000008e900000)
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4793ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 236 (object size 4194352 @ 0x000000008ec00000)
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4794ms][4295][debug][gc,humongous  ] GC(2) Reclaimed humongous region 241 (object size 4194320 @ 0x000000008f100000)
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4794ms][4295][debug][gc,alloc,stats] Old generation allocation in the last mutator period, old gen allocated: 6604328B, humongous allocated: 254803968B, old gen growth: 9750056B.
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4794ms][4295][info ][gc,phases     ] GC(2)   Pre Evacuate Collection Set: 0.77ms
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4794ms][4295][info ][gc,phases     ] GC(2)   Merge Heap Roots: 0.09ms
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4794ms][4295][info ][gc,phases     ] GC(2)   Evacuate Collection Set: 6.95ms
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4794ms][4295][info ][gc,phases     ] GC(2)   Post Evacuate Collection Set: 3.05ms
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4794ms][4295][info ][gc,phases     ] GC(2)   Other: 0.57ms
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4794ms][4295][info ][gc,heap       ] GC(2) Eden regions: 94->0(95)
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4794ms][4295][info ][gc,heap       ] GC(2) Survivor regions: 8->7(13)
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4794ms][4295][info ][gc,heap       ] GC(2) Old regions: 2->9
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4794ms][4295][info ][gc,heap       ] GC(2) Humongous regions: 249->9
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4794ms][4295][info ][gc,metaspace  ] GC(2) Metaspace: 32190K(32704K)->32190K(32704K) NonClass: 28350K(28608K)->28350K(28608K) Class: 3840K(4096K)->3840K(4096K)
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4794ms][4295][info ][gc            ] GC(2) Pause Young (Prepare Mixed) (G1 Evacuation Pause) 351M->23M(2048M) 11.535ms
+[2026-12-16T14:25:13.143+0000][1797431113143ms][4794ms][4295][info ][gc,cpu        ] GC(2) User=0.05s Sys=0.01s Real=0.01s
+[2026-12-16T14:25:16.095+0000][1797431116095ms][7746ms][4295][info ][gc,start      ] GC(3) Pause Young (Mixed) (G1 Evacuation Pause)
+[2026-12-16T14:25:16.095+0000][1797431116095ms][7746ms][4295][info ][gc,task       ] GC(3) Using 8 workers of 8 for evacuation
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7746ms][4295][debug][gc,humongous  ] GC(3) Humongous region 0 (object size 5152840 @ 0x0000000080000000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7746ms][4295][debug][gc,humongous  ] GC(3) Humongous region 256 (object size 4194320 @ 0x0000000090000000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7746ms][4295][debug][gc,humongous  ] GC(3) Humongous region 261 (object size 2097168 @ 0x0000000090500000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7746ms][4295][debug][gc,humongous  ] GC(3) Humongous region 264 (object size 4194352 @ 0x0000000090800000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7746ms][4295][debug][gc,humongous  ] GC(3) Humongous region 269 (object size 4194320 @ 0x0000000090d00000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7746ms][4295][debug][gc,humongous  ] GC(3) Humongous region 274 (object size 2097168 @ 0x0000000091200000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7746ms][4295][debug][gc,humongous  ] GC(3) Humongous region 277 (object size 4194352 @ 0x0000000091500000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7746ms][4295][debug][gc,humongous  ] GC(3) Humongous region 282 (object size 4194320 @ 0x0000000091a00000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7746ms][4295][debug][gc,humongous  ] GC(3) Humongous region 287 (object size 2097168 @ 0x0000000091f00000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7746ms][4295][debug][gc,humongous  ] GC(3) Humongous region 6 (object size 4194352 @ 0x0000000080600000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7746ms][4295][debug][gc,humongous  ] GC(3) Humongous region 29 (object size 2097168 @ 0x0000000081d00000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7746ms][4295][debug][gc,humongous  ] GC(3) Humongous region 42 (object size 2097168 @ 0x0000000082a00000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7746ms][4295][debug][gc,humongous  ] GC(3) Humongous region 45 (object size 4194352 @ 0x0000000082d00000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7746ms][4295][debug][gc,humongous  ] GC(3) Humongous region 32 (object size 4194352 @ 0x0000000082000000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7746ms][4295][debug][gc,humongous  ] GC(3) Humongous region 50 (object size 4194320 @ 0x0000000083200000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 55 (object size 2097168 @ 0x0000000083700000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 58 (object size 4194352 @ 0x0000000083a00000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 63 (object size 4194320 @ 0x0000000083f00000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7746ms][4295][debug][gc,humongous  ] GC(3) Humongous region 5 (object size 565336 @ 0x0000000080500000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 71 (object size 4194352 @ 0x0000000084700000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 76 (object size 4194320 @ 0x0000000084c00000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7746ms][4295][debug][gc,humongous  ] GC(3) Humongous region 11 (object size 4194320 @ 0x0000000080b00000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7746ms][4295][debug][gc,humongous  ] GC(3) Humongous region 37 (object size 4194320 @ 0x0000000082500000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 89 (object size 4194320 @ 0x0000000085900000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 97 (object size 4194352 @ 0x0000000086100000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7746ms][4295][debug][gc,humongous  ] GC(3) Humongous region 19 (object size 4194352 @ 0x0000000081300000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 84 (object size 4194352 @ 0x0000000085400000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 107 (object size 2097168 @ 0x0000000086b00000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 110 (object size 4194352 @ 0x0000000086e00000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 115 (object size 4194320 @ 0x0000000087300000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7746ms][4295][debug][gc,humongous  ] GC(3) Humongous region 16 (object size 2097168 @ 0x0000000081000000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 128 (object size 4194320 @ 0x0000000088000000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 133 (object size 2097168 @ 0x0000000088500000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 136 (object size 4194352 @ 0x0000000088800000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 102 (object size 4194320 @ 0x0000000086600000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 68 (object size 2097168 @ 0x0000000084400000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 146 (object size 2097168 @ 0x0000000089200000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 154 (object size 4194320 @ 0x0000000089a00000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 94 (object size 2097168 @ 0x0000000085e00000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 120 (object size 2097168 @ 0x0000000087800000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.097+0000][1797431116097ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 167 (object size 4194320 @ 0x000000008a700000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.097+0000][1797431116097ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 172 (object size 2097168 @ 0x000000008ac00000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.097+0000][1797431116097ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 175 (object size 4194352 @ 0x000000008af00000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7746ms][4295][debug][gc,humongous  ] GC(3) Humongous region 24 (object size 4194320 @ 0x0000000081800000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 81 (object size 2097168 @ 0x0000000085100000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.097+0000][1797431116097ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 185 (object size 2097168 @ 0x000000008b900000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 159 (object size 2097168 @ 0x0000000089f00000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 123 (object size 4194352 @ 0x0000000087b00000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.097+0000][1797431116097ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 162 (object size 4194352 @ 0x000000008a200000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.097+0000][1797431116097ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 201 (object size 4194352 @ 0x000000008c900000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.097+0000][1797431116097ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 180 (object size 4194320 @ 0x000000008b400000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.097+0000][1797431116097ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 211 (object size 2097168 @ 0x000000008d300000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.097+0000][1797431116097ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 193 (object size 4194320 @ 0x000000008c100000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 141 (object size 4194320 @ 0x0000000088d00000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.097+0000][1797431116097ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 224 (object size 2097168 @ 0x000000008e000000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.097+0000][1797431116097ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 232 (object size 4194320 @ 0x000000008e800000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.097+0000][1797431116097ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 237 (object size 2097168 @ 0x000000008ed00000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.097+0000][1797431116097ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 240 (object size 4194352 @ 0x000000008f000000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.097+0000][1797431116097ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 219 (object size 4194320 @ 0x000000008db00000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.097+0000][1797431116097ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 198 (object size 2097168 @ 0x000000008c600000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.097+0000][1797431116097ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 227 (object size 4194352 @ 0x000000008e300000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.096+0000][1797431116096ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 149 (object size 4194352 @ 0x0000000089500000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.097+0000][1797431116097ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 206 (object size 4194320 @ 0x000000008ce00000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.097+0000][1797431116097ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 188 (object size 4194352 @ 0x000000008bc00000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.097+0000][1797431116097ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 246 (object size 2097168 @ 0x000000008f600000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.097+0000][1797431116097ms][7747ms][4295][debug][gc,humongous  ] GC(3) Humongous region 214 (object size 4194352 @ 0x000000008d600000) remset 0 code roots 0 marked 0 reclaim candidate 1 type array 1
+[2026-12-16T14:25:16.100+0000][1797431116100ms][7751ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 6 (object size 4194352 @ 0x0000000080600000)
+[2026-12-16T14:25:16.101+0000][1797431116101ms][7751ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 11 (object size 4194320 @ 0x0000000080b00000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7752ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 16 (object size 2097168 @ 0x0000000081000000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7752ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 19 (object size 4194352 @ 0x0000000081300000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7752ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 24 (object size 4194320 @ 0x0000000081800000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7752ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 29 (object size 2097168 @ 0x0000000081d00000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7752ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 32 (object size 4194352 @ 0x0000000082000000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7752ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 37 (object size 4194320 @ 0x0000000082500000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7752ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 42 (object size 2097168 @ 0x0000000082a00000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7752ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 45 (object size 4194352 @ 0x0000000082d00000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7752ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 50 (object size 4194320 @ 0x0000000083200000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7752ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 55 (object size 2097168 @ 0x0000000083700000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7752ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 58 (object size 4194352 @ 0x0000000083a00000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7752ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 63 (object size 4194320 @ 0x0000000083f00000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7752ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 68 (object size 2097168 @ 0x0000000084400000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7752ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 71 (object size 4194352 @ 0x0000000084700000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7752ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 76 (object size 4194320 @ 0x0000000084c00000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7752ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 81 (object size 2097168 @ 0x0000000085100000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7752ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 84 (object size 4194352 @ 0x0000000085400000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7752ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 89 (object size 4194320 @ 0x0000000085900000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7752ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 94 (object size 2097168 @ 0x0000000085e00000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7752ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 97 (object size 4194352 @ 0x0000000086100000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7752ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 102 (object size 4194320 @ 0x0000000086600000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7752ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 107 (object size 2097168 @ 0x0000000086b00000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7752ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 110 (object size 4194352 @ 0x0000000086e00000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7753ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 115 (object size 4194320 @ 0x0000000087300000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7753ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 120 (object size 2097168 @ 0x0000000087800000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7753ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 123 (object size 4194352 @ 0x0000000087b00000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7753ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 128 (object size 4194320 @ 0x0000000088000000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7753ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 133 (object size 2097168 @ 0x0000000088500000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7753ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 136 (object size 4194352 @ 0x0000000088800000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7753ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 141 (object size 4194320 @ 0x0000000088d00000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7753ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 146 (object size 2097168 @ 0x0000000089200000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7753ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 149 (object size 4194352 @ 0x0000000089500000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7753ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 154 (object size 4194320 @ 0x0000000089a00000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7753ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 159 (object size 2097168 @ 0x0000000089f00000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7753ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 162 (object size 4194352 @ 0x000000008a200000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7753ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 167 (object size 4194320 @ 0x000000008a700000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7753ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 172 (object size 2097168 @ 0x000000008ac00000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7753ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 175 (object size 4194352 @ 0x000000008af00000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7753ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 180 (object size 4194320 @ 0x000000008b400000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7753ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 185 (object size 2097168 @ 0x000000008b900000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7753ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 188 (object size 4194352 @ 0x000000008bc00000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7753ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 193 (object size 4194320 @ 0x000000008c100000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7753ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 198 (object size 2097168 @ 0x000000008c600000)
+[2026-12-16T14:25:16.102+0000][1797431116102ms][7753ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 201 (object size 4194352 @ 0x000000008c900000)
+[2026-12-16T14:25:16.103+0000][1797431116103ms][7753ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 206 (object size 4194320 @ 0x000000008ce00000)
+[2026-12-16T14:25:16.103+0000][1797431116103ms][7753ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 211 (object size 2097168 @ 0x000000008d300000)
+[2026-12-16T14:25:16.103+0000][1797431116103ms][7753ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 214 (object size 4194352 @ 0x000000008d600000)
+[2026-12-16T14:25:16.103+0000][1797431116103ms][7753ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 219 (object size 4194320 @ 0x000000008db00000)
+[2026-12-16T14:25:16.103+0000][1797431116103ms][7753ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 224 (object size 2097168 @ 0x000000008e000000)
+[2026-12-16T14:25:16.103+0000][1797431116103ms][7753ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 227 (object size 4194352 @ 0x000000008e300000)
+[2026-12-16T14:25:16.103+0000][1797431116103ms][7753ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 232 (object size 4194320 @ 0x000000008e800000)
+[2026-12-16T14:25:16.103+0000][1797431116103ms][7753ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 237 (object size 2097168 @ 0x000000008ed00000)
+[2026-12-16T14:25:16.103+0000][1797431116103ms][7753ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 240 (object size 4194352 @ 0x000000008f000000)
+[2026-12-16T14:25:16.103+0000][1797431116103ms][7753ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 246 (object size 2097168 @ 0x000000008f600000)
+[2026-12-16T14:25:16.103+0000][1797431116103ms][7753ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 256 (object size 4194320 @ 0x0000000090000000)
+[2026-12-16T14:25:16.103+0000][1797431116103ms][7753ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 261 (object size 2097168 @ 0x0000000090500000)
+[2026-12-16T14:25:16.103+0000][1797431116103ms][7753ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 264 (object size 4194352 @ 0x0000000090800000)
+[2026-12-16T14:25:16.103+0000][1797431116103ms][7753ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 269 (object size 4194320 @ 0x0000000090d00000)
+[2026-12-16T14:25:16.103+0000][1797431116103ms][7753ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 274 (object size 2097168 @ 0x0000000091200000)
+[2026-12-16T14:25:16.103+0000][1797431116103ms][7753ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 277 (object size 4194352 @ 0x0000000091500000)
+[2026-12-16T14:25:16.103+0000][1797431116103ms][7753ms][4295][debug][gc,humongous  ] GC(3) Reclaimed humongous region 282 (object size 4194320 @ 0x0000000091a00000)
+[2026-12-16T14:25:16.103+0000][1797431116103ms][7753ms][4295][debug][gc,alloc,stats] Old generation allocation in the last mutator period, old gen allocated: 380632B, humongous allocated: 286261248B, old gen growth: 380632B.
+[2026-12-16T14:25:16.103+0000][1797431116103ms][7753ms][4295][info ][gc,phases     ] GC(3)   Pre Evacuate Collection Set: 1.21ms
+[2026-12-16T14:25:16.103+0000][1797431116103ms][7753ms][4295][info ][gc,phases     ] GC(3)   Merge Heap Roots: 0.11ms
+[2026-12-16T14:25:16.103+0000][1797431116103ms][7753ms][4295][info ][gc,phases     ] GC(3)   Evacuate Collection Set: 2.66ms
+[2026-12-16T14:25:16.103+0000][1797431116103ms][7754ms][4295][info ][gc,phases     ] GC(3)   Post Evacuate Collection Set: 3.24ms
+[2026-12-16T14:25:16.103+0000][1797431116103ms][7754ms][4295][info ][gc,phases     ] GC(3)   Other: 0.64ms
+[2026-12-16T14:25:16.103+0000][1797431116103ms][7754ms][4295][info ][gc,heap       ] GC(3) Eden regions: 95->0(93)
+[2026-12-16T14:25:16.103+0000][1797431116103ms][7754ms][4295][info ][gc,heap       ] GC(3) Survivor regions: 7->9(13)
+[2026-12-16T14:25:16.103+0000][1797431116103ms][7754ms][4295][info ][gc,heap       ] GC(3) Old regions: 9->9
+[2026-12-16T14:25:16.103+0000][1797431116103ms][7754ms][4295][info ][gc,heap       ] GC(3) Humongous regions: 282->9
+[2026-12-16T14:25:16.103+0000][1797431116103ms][7754ms][4295][info ][gc,metaspace  ] GC(3) Metaspace: 32400K(32960K)->32400K(32960K) NonClass: 28540K(28800K)->28540K(28800K) Class: 3860K(4160K)->3860K(4160K)
+[2026-12-16T14:25:16.103+0000][1797431116103ms][7754ms][4295][info ][gc            ] GC(3) Pause Young (Mixed) (G1 Evacuation Pause) 391M->25M(2048M) 8.016ms
+[2026-12-16T14:25:16.103+0000][1797431116103ms][7754ms][4295][info ][gc,cpu        ] GC(3) User=0.02s Sys=0.01s Real=0.01s
+[2026-12-16T14:25:17.916+0000][1797431117916ms][9566ms][4295][info ][gc,heap,exit  ] Heap
+[2026-12-16T14:25:17.916+0000][1797431117916ms][9566ms][4295][info ][gc,heap,exit  ]  garbage-first heap   total 2097152K, used 218722K [0x0000000080000000, 0x0000000100000000)
+[2026-12-16T14:25:17.916+0000][1797431117916ms][9566ms][4295][info ][gc,heap,exit  ]   region size 1024K, 57 young (58368K), 9 survivors (9216K)
+[2026-12-16T14:25:17.916+0000][1797431117916ms][9566ms][4295][info ][gc,heap,exit  ]  Metaspace       used 32835K, committed 33344K, reserved 1114112K
+[2026-12-16T14:25:17.916+0000][1797431117916ms][9566ms][4295][info ][gc,heap,exit  ]   class space    used 3913K, committed 4160K, reserved 1048576K

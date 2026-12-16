@@ -1,0 +1,634 @@
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: /home/jmh/aiven-jmh/jdk/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseG1GC -XX:MaxGCPauseMillis=20 -XX:InitiatingHeapOccupancyPercent=35 -XX:+UnlockDiagnosticVMOptions -XX:+DebugNonSafepoints -Dbench.gcs.bucket=maxim-muzafaro-test-p-f672eccdbbcee9ea0fe7b1dcb1fa4f9b5dc3771be -Dbench.gcs.credentials=/home/jmh/aiven-jmh/runs/20261216-152318/secrets/gcs-credentials.json -Dbench.gcs.base_path=jmh-kafka -Dbench.trial_log=/home/jmh/aiven-jmh/runs/20261216-152318/metrics/trials.log -Xlog:gc*,gc+humongous=debug,gc+alloc+stats=debug:file=/home/jmh/aiven-jmh/runs/20261216-152318/gc/gc-%p.log:time,timemillis,uptimemillis,pid,level,tags -Xlog:gc+region=trace:file=/home/jmh/aiven-jmh/runs/20261216-152318/gc/region-%p.log:time,timemillis,uptimemillis,pid,level,tags
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 1 s each
+# Measurement: 1 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: io.aiven.kafka.tieredstorage.jmh.GcsFetchBenchmark.fetch
+# Parameters: (object = manifest)
+
+# Run progress: 0.00% complete, ETA 00:01:12
+# Fork: 1 of 1
+# Preparing profilers: AsyncProfiler 
+# Warmup Iteration   1: log4j:WARN No appenders could be found for logger (org.apache.kafka.common.config.AbstractConfig).
+log4j:WARN Please initialize the log4j system properly.
+log4j:WARN See http://logging.apache.org/log4j/1.2/faq.html#noconfig for more info.
+76.595 ms/op
+Iteration   1: 56.846 ms/op
+                 async:              (text only)
+                 gc.alloc.rate:      36.773 MB/sec
+                 gc.alloc.rate.norm: 2344350.091 B/op
+                 gc.count:           ≈ 0 counts
+
+# Processing profiler results: AsyncProfiler 
+
+
+Result "io.aiven.kafka.tieredstorage.jmh.GcsFetchBenchmark.fetch":
+  56.846 ms/op
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.GcsFetchBenchmark.fetch:async":
+Async profiler results:
+  /home/jmh/aiven-jmh/runs/20261216-152318/async/io.aiven.kafka.tieredstorage.jmh.GcsFetchBenchmark.fetch-AverageTime-object-manifest/jfr-cpu.jfr
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.GcsFetchBenchmark.fetch:gc.alloc.rate":
+  36.773 MB/sec
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.GcsFetchBenchmark.fetch:gc.alloc.rate.norm":
+  2344350.091 B/op
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.GcsFetchBenchmark.fetch:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: /home/jmh/aiven-jmh/jdk/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseG1GC -XX:MaxGCPauseMillis=20 -XX:InitiatingHeapOccupancyPercent=35 -XX:+UnlockDiagnosticVMOptions -XX:+DebugNonSafepoints -Dbench.gcs.bucket=maxim-muzafaro-test-p-f672eccdbbcee9ea0fe7b1dcb1fa4f9b5dc3771be -Dbench.gcs.credentials=/home/jmh/aiven-jmh/runs/20261216-152318/secrets/gcs-credentials.json -Dbench.gcs.base_path=jmh-kafka -Dbench.trial_log=/home/jmh/aiven-jmh/runs/20261216-152318/metrics/trials.log -Xlog:gc*,gc+humongous=debug,gc+alloc+stats=debug:file=/home/jmh/aiven-jmh/runs/20261216-152318/gc/gc-%p.log:time,timemillis,uptimemillis,pid,level,tags -Xlog:gc+region=trace:file=/home/jmh/aiven-jmh/runs/20261216-152318/gc/region-%p.log:time,timemillis,uptimemillis,pid,level,tags
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 1 s each
+# Measurement: 1 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: io.aiven.kafka.tieredstorage.jmh.GcsFetchBenchmark.fetch
+# Parameters: (object = index)
+
+# Run progress: 8.33% complete, ETA 00:01:37
+# Fork: 1 of 1
+# Preparing profilers: AsyncProfiler 
+# Warmup Iteration   1: log4j:WARN No appenders could be found for logger (org.apache.kafka.common.config.AbstractConfig).
+log4j:WARN Please initialize the log4j system properly.
+log4j:WARN See http://logging.apache.org/log4j/1.2/faq.html#noconfig for more info.
+63.867 ms/op
+Iteration   1: 51.250 ms/op
+                 async:              (text only)
+                 gc.alloc.rate:      41.367 MB/sec
+                 gc.alloc.rate.norm: 2343754.857 B/op
+                 gc.count:           ≈ 0 counts
+
+# Processing profiler results: AsyncProfiler 
+
+
+Result "io.aiven.kafka.tieredstorage.jmh.GcsFetchBenchmark.fetch":
+  51.250 ms/op
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.GcsFetchBenchmark.fetch:async":
+Async profiler results:
+  /home/jmh/aiven-jmh/runs/20261216-152318/async/io.aiven.kafka.tieredstorage.jmh.GcsFetchBenchmark.fetch-AverageTime-object-index/jfr-cpu.jfr
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.GcsFetchBenchmark.fetch:gc.alloc.rate":
+  41.367 MB/sec
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.GcsFetchBenchmark.fetch:gc.alloc.rate.norm":
+  2343754.857 B/op
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.GcsFetchBenchmark.fetch:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: /home/jmh/aiven-jmh/jdk/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseG1GC -XX:MaxGCPauseMillis=20 -XX:InitiatingHeapOccupancyPercent=35 -XX:+UnlockDiagnosticVMOptions -XX:+DebugNonSafepoints -Dbench.gcs.bucket=maxim-muzafaro-test-p-f672eccdbbcee9ea0fe7b1dcb1fa4f9b5dc3771be -Dbench.gcs.credentials=/home/jmh/aiven-jmh/runs/20261216-152318/secrets/gcs-credentials.json -Dbench.gcs.base_path=jmh-kafka -Dbench.trial_log=/home/jmh/aiven-jmh/runs/20261216-152318/metrics/trials.log -Xlog:gc*,gc+humongous=debug,gc+alloc+stats=debug:file=/home/jmh/aiven-jmh/runs/20261216-152318/gc/gc-%p.log:time,timemillis,uptimemillis,pid,level,tags -Xlog:gc+region=trace:file=/home/jmh/aiven-jmh/runs/20261216-152318/gc/region-%p.log:time,timemillis,uptimemillis,pid,level,tags
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 1 s each
+# Measurement: 1 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: io.aiven.kafka.tieredstorage.jmh.GcsFetchBenchmark.fetch
+# Parameters: (object = chunk)
+
+# Run progress: 16.67% complete, ETA 00:01:27
+# Fork: 1 of 1
+# Preparing profilers: AsyncProfiler 
+# Warmup Iteration   1: log4j:WARN No appenders could be found for logger (org.apache.kafka.common.config.AbstractConfig).
+log4j:WARN Please initialize the log4j system properly.
+log4j:WARN See http://logging.apache.org/log4j/1.2/faq.html#noconfig for more info.
+77.113 ms/op
+Iteration   1: 63.719 ms/op
+                 async:              (text only)
+                 gc.alloc.rate:      33.850 MB/sec
+                 gc.alloc.rate.norm: 2433397.266 B/op
+                 gc.count:           ≈ 0 counts
+
+# Processing profiler results: AsyncProfiler 
+
+
+Result "io.aiven.kafka.tieredstorage.jmh.GcsFetchBenchmark.fetch":
+  63.719 ms/op
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.GcsFetchBenchmark.fetch:async":
+Async profiler results:
+  /home/jmh/aiven-jmh/runs/20261216-152318/async/io.aiven.kafka.tieredstorage.jmh.GcsFetchBenchmark.fetch-AverageTime-object-chunk/jfr-cpu.jfr
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.GcsFetchBenchmark.fetch:gc.alloc.rate":
+  33.850 MB/sec
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.GcsFetchBenchmark.fetch:gc.alloc.rate.norm":
+  2433397.266 B/op
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.GcsFetchBenchmark.fetch:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: /home/jmh/aiven-jmh/jdk/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseG1GC -XX:MaxGCPauseMillis=20 -XX:InitiatingHeapOccupancyPercent=35 -XX:+UnlockDiagnosticVMOptions -XX:+DebugNonSafepoints -Dbench.gcs.bucket=maxim-muzafaro-test-p-f672eccdbbcee9ea0fe7b1dcb1fa4f9b5dc3771be -Dbench.gcs.credentials=/home/jmh/aiven-jmh/runs/20261216-152318/secrets/gcs-credentials.json -Dbench.gcs.base_path=jmh-kafka -Dbench.trial_log=/home/jmh/aiven-jmh/runs/20261216-152318/metrics/trials.log -Xlog:gc*,gc+humongous=debug,gc+alloc+stats=debug:file=/home/jmh/aiven-jmh/runs/20261216-152318/gc/gc-%p.log:time,timemillis,uptimemillis,pid,level,tags -Xlog:gc+region=trace:file=/home/jmh/aiven-jmh/runs/20261216-152318/gc/region-%p.log:time,timemillis,uptimemillis,pid,level,tags
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 1 s each
+# Measurement: 1 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload
+# Parameters: (encryption = true, object = manifest, segmentSize = 16mb)
+
+# Run progress: 25.00% complete, ETA 00:01:18
+# Fork: 1 of 1
+# Preparing profilers: AsyncProfiler 
+# Warmup Iteration   1: log4j:WARN No appenders could be found for logger (org.apache.kafka.common.config.AbstractConfig).
+log4j:WARN Please initialize the log4j system properly.
+log4j:WARN See http://logging.apache.org/log4j/1.2/faq.html#noconfig for more info.
+130.910 ms/op
+Iteration   1: 115.731 ms/op
+                 async:              (text only)
+                 gc.alloc.rate:      129.808 MB/sec
+                 gc.alloc.rate.norm: 17082141.455 B/op
+                 gc.count:           ≈ 0 counts
+
+# Processing profiler results: AsyncProfiler 
+
+
+Result "io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload":
+  115.731 ms/op
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload:async":
+Async profiler results:
+  /home/jmh/aiven-jmh/runs/20261216-152318/async/io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload-AverageTime-encryption-true-object-manifest-segmentSize-16mb/jfr-cpu.jfr
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload:gc.alloc.rate":
+  129.808 MB/sec
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload:gc.alloc.rate.norm":
+  17082141.455 B/op
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: /home/jmh/aiven-jmh/jdk/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseG1GC -XX:MaxGCPauseMillis=20 -XX:InitiatingHeapOccupancyPercent=35 -XX:+UnlockDiagnosticVMOptions -XX:+DebugNonSafepoints -Dbench.gcs.bucket=maxim-muzafaro-test-p-f672eccdbbcee9ea0fe7b1dcb1fa4f9b5dc3771be -Dbench.gcs.credentials=/home/jmh/aiven-jmh/runs/20261216-152318/secrets/gcs-credentials.json -Dbench.gcs.base_path=jmh-kafka -Dbench.trial_log=/home/jmh/aiven-jmh/runs/20261216-152318/metrics/trials.log -Xlog:gc*,gc+humongous=debug,gc+alloc+stats=debug:file=/home/jmh/aiven-jmh/runs/20261216-152318/gc/gc-%p.log:time,timemillis,uptimemillis,pid,level,tags -Xlog:gc+region=trace:file=/home/jmh/aiven-jmh/runs/20261216-152318/gc/region-%p.log:time,timemillis,uptimemillis,pid,level,tags
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 1 s each
+# Measurement: 1 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload
+# Parameters: (encryption = true, object = indexes, segmentSize = 16mb)
+
+# Run progress: 33.33% complete, ETA 00:01:08
+# Fork: 1 of 1
+# Preparing profilers: AsyncProfiler 
+# Warmup Iteration   1: log4j:WARN No appenders could be found for logger (org.apache.kafka.common.config.AbstractConfig).
+log4j:WARN Please initialize the log4j system properly.
+log4j:WARN See http://logging.apache.org/log4j/1.2/faq.html#noconfig for more info.
+128.255 ms/op
+Iteration   1: 114.063 ms/op
+                 async:              (text only)
+                 gc.alloc.rate:      133.163 MB/sec
+                 gc.alloc.rate.norm: 17345158.545 B/op
+                 gc.count:           ≈ 0 counts
+
+# Processing profiler results: AsyncProfiler 
+
+
+Result "io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload":
+  114.063 ms/op
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload:async":
+Async profiler results:
+  /home/jmh/aiven-jmh/runs/20261216-152318/async/io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload-AverageTime-encryption-true-object-indexes-segmentSize-16mb/jfr-cpu.jfr
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload:gc.alloc.rate":
+  133.163 MB/sec
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload:gc.alloc.rate.norm":
+  17345158.545 B/op
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: /home/jmh/aiven-jmh/jdk/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseG1GC -XX:MaxGCPauseMillis=20 -XX:InitiatingHeapOccupancyPercent=35 -XX:+UnlockDiagnosticVMOptions -XX:+DebugNonSafepoints -Dbench.gcs.bucket=maxim-muzafaro-test-p-f672eccdbbcee9ea0fe7b1dcb1fa4f9b5dc3771be -Dbench.gcs.credentials=/home/jmh/aiven-jmh/runs/20261216-152318/secrets/gcs-credentials.json -Dbench.gcs.base_path=jmh-kafka -Dbench.trial_log=/home/jmh/aiven-jmh/runs/20261216-152318/metrics/trials.log -Xlog:gc*,gc+humongous=debug,gc+alloc+stats=debug:file=/home/jmh/aiven-jmh/runs/20261216-152318/gc/gc-%p.log:time,timemillis,uptimemillis,pid,level,tags -Xlog:gc+region=trace:file=/home/jmh/aiven-jmh/runs/20261216-152318/gc/region-%p.log:time,timemillis,uptimemillis,pid,level,tags
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 1 s each
+# Measurement: 1 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload
+# Parameters: (encryption = true, object = log, segmentSize = 16mb)
+
+# Run progress: 41.67% complete, ETA 00:00:59
+# Fork: 1 of 1
+# Preparing profilers: AsyncProfiler 
+# Warmup Iteration   1: log4j:WARN No appenders could be found for logger (org.apache.kafka.common.config.AbstractConfig).
+log4j:WARN Please initialize the log4j system properly.
+log4j:WARN See http://logging.apache.org/log4j/1.2/faq.html#noconfig for more info.
+598.924 ms/op
+Iteration   1: 536.338 ms/op
+                 async:              (text only)
+                 gc.alloc.rate:      85.263 MB/sec
+                 gc.alloc.rate.norm: 51283084.000 B/op
+                 gc.count:           ≈ 0 counts
+
+# Processing profiler results: AsyncProfiler 
+
+
+Result "io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload":
+  536.338 ms/op
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload:async":
+Async profiler results:
+  /home/jmh/aiven-jmh/runs/20261216-152318/async/io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload-AverageTime-encryption-true-object-log-segmentSize-16mb/jfr-cpu.jfr
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload:gc.alloc.rate":
+  85.263 MB/sec
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload:gc.alloc.rate.norm":
+  51283084.000 B/op
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: /home/jmh/aiven-jmh/jdk/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseG1GC -XX:MaxGCPauseMillis=20 -XX:InitiatingHeapOccupancyPercent=35 -XX:+UnlockDiagnosticVMOptions -XX:+DebugNonSafepoints -Dbench.gcs.bucket=maxim-muzafaro-test-p-f672eccdbbcee9ea0fe7b1dcb1fa4f9b5dc3771be -Dbench.gcs.credentials=/home/jmh/aiven-jmh/runs/20261216-152318/secrets/gcs-credentials.json -Dbench.gcs.base_path=jmh-kafka -Dbench.trial_log=/home/jmh/aiven-jmh/runs/20261216-152318/metrics/trials.log -Xlog:gc*,gc+humongous=debug,gc+alloc+stats=debug:file=/home/jmh/aiven-jmh/runs/20261216-152318/gc/gc-%p.log:time,timemillis,uptimemillis,pid,level,tags -Xlog:gc+region=trace:file=/home/jmh/aiven-jmh/runs/20261216-152318/gc/region-%p.log:time,timemillis,uptimemillis,pid,level,tags
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 1 s each
+# Measurement: 1 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload
+# Parameters: (encryption = false, object = manifest, segmentSize = 16mb)
+
+# Run progress: 50.00% complete, ETA 00:00:50
+# Fork: 1 of 1
+# Preparing profilers: AsyncProfiler 
+# Warmup Iteration   1: log4j:WARN No appenders could be found for logger (org.apache.kafka.common.config.AbstractConfig).
+log4j:WARN Please initialize the log4j system properly.
+log4j:WARN See http://logging.apache.org/log4j/1.2/faq.html#noconfig for more info.
+114.096 ms/op
+Iteration   1: 108.858 ms/op
+                 async:              (text only)
+                 gc.alloc.rate:      138.314 MB/sec
+                 gc.alloc.rate.norm: 17087134.087 B/op
+                 gc.count:           ≈ 0 counts
+
+# Processing profiler results: AsyncProfiler 
+
+
+Result "io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload":
+  108.858 ms/op
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload:async":
+Async profiler results:
+  /home/jmh/aiven-jmh/runs/20261216-152318/async/io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload-AverageTime-encryption-false-object-manifest-segmentSize-16mb/jfr-cpu.jfr
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload:gc.alloc.rate":
+  138.314 MB/sec
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload:gc.alloc.rate.norm":
+  17087134.087 B/op
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: /home/jmh/aiven-jmh/jdk/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseG1GC -XX:MaxGCPauseMillis=20 -XX:InitiatingHeapOccupancyPercent=35 -XX:+UnlockDiagnosticVMOptions -XX:+DebugNonSafepoints -Dbench.gcs.bucket=maxim-muzafaro-test-p-f672eccdbbcee9ea0fe7b1dcb1fa4f9b5dc3771be -Dbench.gcs.credentials=/home/jmh/aiven-jmh/runs/20261216-152318/secrets/gcs-credentials.json -Dbench.gcs.base_path=jmh-kafka -Dbench.trial_log=/home/jmh/aiven-jmh/runs/20261216-152318/metrics/trials.log -Xlog:gc*,gc+humongous=debug,gc+alloc+stats=debug:file=/home/jmh/aiven-jmh/runs/20261216-152318/gc/gc-%p.log:time,timemillis,uptimemillis,pid,level,tags -Xlog:gc+region=trace:file=/home/jmh/aiven-jmh/runs/20261216-152318/gc/region-%p.log:time,timemillis,uptimemillis,pid,level,tags
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 1 s each
+# Measurement: 1 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload
+# Parameters: (encryption = false, object = indexes, segmentSize = 16mb)
+
+# Run progress: 58.33% complete, ETA 00:00:42
+# Fork: 1 of 1
+# Preparing profilers: AsyncProfiler 
+# Warmup Iteration   1: log4j:WARN No appenders could be found for logger (org.apache.kafka.common.config.AbstractConfig).
+log4j:WARN Please initialize the log4j system properly.
+log4j:WARN See http://logging.apache.org/log4j/1.2/faq.html#noconfig for more info.
+115.452 ms/op
+Iteration   1: 106.527 ms/op
+                 async:              (text only)
+                 gc.alloc.rate:      143.350 MB/sec
+                 gc.alloc.rate.norm: 17214556.766 B/op
+                 gc.count:           ≈ 0 counts
+
+# Processing profiler results: AsyncProfiler 
+
+
+Result "io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload":
+  106.527 ms/op
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload:async":
+Async profiler results:
+  /home/jmh/aiven-jmh/runs/20261216-152318/async/io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload-AverageTime-encryption-false-object-indexes-segmentSize-16mb/jfr-cpu.jfr
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload:gc.alloc.rate":
+  143.350 MB/sec
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload:gc.alloc.rate.norm":
+  17214556.766 B/op
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: /home/jmh/aiven-jmh/jdk/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseG1GC -XX:MaxGCPauseMillis=20 -XX:InitiatingHeapOccupancyPercent=35 -XX:+UnlockDiagnosticVMOptions -XX:+DebugNonSafepoints -Dbench.gcs.bucket=maxim-muzafaro-test-p-f672eccdbbcee9ea0fe7b1dcb1fa4f9b5dc3771be -Dbench.gcs.credentials=/home/jmh/aiven-jmh/runs/20261216-152318/secrets/gcs-credentials.json -Dbench.gcs.base_path=jmh-kafka -Dbench.trial_log=/home/jmh/aiven-jmh/runs/20261216-152318/metrics/trials.log -Xlog:gc*,gc+humongous=debug,gc+alloc+stats=debug:file=/home/jmh/aiven-jmh/runs/20261216-152318/gc/gc-%p.log:time,timemillis,uptimemillis,pid,level,tags -Xlog:gc+region=trace:file=/home/jmh/aiven-jmh/runs/20261216-152318/gc/region-%p.log:time,timemillis,uptimemillis,pid,level,tags
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 1 s each
+# Measurement: 1 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload
+# Parameters: (encryption = false, object = log, segmentSize = 16mb)
+
+# Run progress: 66.67% complete, ETA 00:00:33
+# Fork: 1 of 1
+# Preparing profilers: AsyncProfiler 
+# Warmup Iteration   1: log4j:WARN No appenders could be found for logger (org.apache.kafka.common.config.AbstractConfig).
+log4j:WARN Please initialize the log4j system properly.
+log4j:WARN See http://logging.apache.org/log4j/1.2/faq.html#noconfig for more info.
+307.551 ms/op
+Iteration   1: 268.008 ms/op
+                 async:              (text only)
+                 gc.alloc.rate:      85.174 MB/sec
+                 gc.alloc.rate.norm: 25939921.684 B/op
+                 gc.count:           ≈ 0 counts
+
+# Processing profiler results: AsyncProfiler 
+
+
+Result "io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload":
+  268.008 ms/op
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload:async":
+Async profiler results:
+  /home/jmh/aiven-jmh/runs/20261216-152318/async/io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload-AverageTime-encryption-false-object-log-segmentSize-16mb/jfr-cpu.jfr
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload:gc.alloc.rate":
+  85.174 MB/sec
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload:gc.alloc.rate.norm":
+  25939921.684 B/op
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: /home/jmh/aiven-jmh/jdk/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseG1GC -XX:MaxGCPauseMillis=20 -XX:InitiatingHeapOccupancyPercent=35 -XX:+UnlockDiagnosticVMOptions -XX:+DebugNonSafepoints -Dbench.gcs.bucket=maxim-muzafaro-test-p-f672eccdbbcee9ea0fe7b1dcb1fa4f9b5dc3771be -Dbench.gcs.credentials=/home/jmh/aiven-jmh/runs/20261216-152318/secrets/gcs-credentials.json -Dbench.gcs.base_path=jmh-kafka -Dbench.trial_log=/home/jmh/aiven-jmh/runs/20261216-152318/metrics/trials.log -Xlog:gc*,gc+humongous=debug,gc+alloc+stats=debug:file=/home/jmh/aiven-jmh/runs/20261216-152318/gc/gc-%p.log:time,timemillis,uptimemillis,pid,level,tags -Xlog:gc+region=trace:file=/home/jmh/aiven-jmh/runs/20261216-152318/gc/region-%p.log:time,timemillis,uptimemillis,pid,level,tags
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 1 s each
+# Measurement: 1 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: io.aiven.kafka.tieredstorage.jmh.SegmentCopyBenchmark.copySegment
+# Parameters: (rateLimit = off, segmentSize = 16mb)
+
+# Run progress: 75.00% complete, ETA 00:00:25
+# Fork: 1 of 1
+# Preparing profilers: AsyncProfiler 
+# Warmup Iteration   1: log4j:WARN No appenders could be found for logger (org.apache.kafka.common.config.AbstractConfig).
+log4j:WARN Please initialize the log4j system properly.
+log4j:WARN See http://logging.apache.org/log4j/1.2/faq.html#noconfig for more info.
+1077.174 ms/op
+Iteration   1: 785.777 ms/op
+                 async:              (text only)
+                 gc.alloc.rate:      96.470 MB/sec
+                 gc.alloc.rate.norm: 86007078.857 B/op
+                 gc.count:           ≈ 0 counts
+
+# Processing profiler results: AsyncProfiler 
+
+
+Result "io.aiven.kafka.tieredstorage.jmh.SegmentCopyBenchmark.copySegment":
+  785.777 ms/op
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.SegmentCopyBenchmark.copySegment:async":
+Async profiler results:
+  /home/jmh/aiven-jmh/runs/20261216-152318/async/io.aiven.kafka.tieredstorage.jmh.SegmentCopyBenchmark.copySegment-AverageTime-rateLimit-off-segmentSize-16mb/jfr-cpu.jfr
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.SegmentCopyBenchmark.copySegment:gc.alloc.rate":
+  96.470 MB/sec
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.SegmentCopyBenchmark.copySegment:gc.alloc.rate.norm":
+  86007078.857 B/op
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.SegmentCopyBenchmark.copySegment:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: /home/jmh/aiven-jmh/jdk/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseG1GC -XX:MaxGCPauseMillis=20 -XX:InitiatingHeapOccupancyPercent=35 -XX:+UnlockDiagnosticVMOptions -XX:+DebugNonSafepoints -Dbench.gcs.bucket=maxim-muzafaro-test-p-f672eccdbbcee9ea0fe7b1dcb1fa4f9b5dc3771be -Dbench.gcs.credentials=/home/jmh/aiven-jmh/runs/20261216-152318/secrets/gcs-credentials.json -Dbench.gcs.base_path=jmh-kafka -Dbench.trial_log=/home/jmh/aiven-jmh/runs/20261216-152318/metrics/trials.log -Xlog:gc*,gc+humongous=debug,gc+alloc+stats=debug:file=/home/jmh/aiven-jmh/runs/20261216-152318/gc/gc-%p.log:time,timemillis,uptimemillis,pid,level,tags -Xlog:gc+region=trace:file=/home/jmh/aiven-jmh/runs/20261216-152318/gc/region-%p.log:time,timemillis,uptimemillis,pid,level,tags
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 1 s each
+# Measurement: 1 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: io.aiven.kafka.tieredstorage.jmh.SegmentCopyBenchmark.copySegment
+# Parameters: (rateLimit = aiven, segmentSize = 16mb)
+
+# Run progress: 83.33% complete, ETA 00:00:16
+# Fork: 1 of 1
+# Preparing profilers: AsyncProfiler 
+# Warmup Iteration   1: log4j:WARN No appenders could be found for logger (org.apache.kafka.common.config.AbstractConfig).
+log4j:WARN Please initialize the log4j system properly.
+log4j:WARN See http://logging.apache.org/log4j/1.2/faq.html#noconfig for more info.
+1021.378 ms/op
+Iteration   1: 755.571 ms/op
+                 async:              (text only)
+                 gc.alloc.rate:      99.323 MB/sec
+                 gc.alloc.rate.norm: 86138493.714 B/op
+                 gc.count:           ≈ 0 counts
+
+# Processing profiler results: AsyncProfiler 
+
+
+Result "io.aiven.kafka.tieredstorage.jmh.SegmentCopyBenchmark.copySegment":
+  755.571 ms/op
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.SegmentCopyBenchmark.copySegment:async":
+Async profiler results:
+  /home/jmh/aiven-jmh/runs/20261216-152318/async/io.aiven.kafka.tieredstorage.jmh.SegmentCopyBenchmark.copySegment-AverageTime-rateLimit-aiven-segmentSize-16mb/jfr-cpu.jfr
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.SegmentCopyBenchmark.copySegment:gc.alloc.rate":
+  99.323 MB/sec
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.SegmentCopyBenchmark.copySegment:gc.alloc.rate.norm":
+  86138493.714 B/op
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.SegmentCopyBenchmark.copySegment:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: /home/jmh/aiven-jmh/jdk/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseG1GC -XX:MaxGCPauseMillis=20 -XX:InitiatingHeapOccupancyPercent=35 -XX:+UnlockDiagnosticVMOptions -XX:+DebugNonSafepoints -Dbench.gcs.bucket=maxim-muzafaro-test-p-f672eccdbbcee9ea0fe7b1dcb1fa4f9b5dc3771be -Dbench.gcs.credentials=/home/jmh/aiven-jmh/runs/20261216-152318/secrets/gcs-credentials.json -Dbench.gcs.base_path=jmh-kafka -Dbench.trial_log=/home/jmh/aiven-jmh/runs/20261216-152318/metrics/trials.log -Xlog:gc*,gc+humongous=debug,gc+alloc+stats=debug:file=/home/jmh/aiven-jmh/runs/20261216-152318/gc/gc-%p.log:time,timemillis,uptimemillis,pid,level,tags -Xlog:gc+region=trace:file=/home/jmh/aiven-jmh/runs/20261216-152318/gc/region-%p.log:time,timemillis,uptimemillis,pid,level,tags
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 1 s each
+# Measurement: 1 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: io.aiven.kafka.tieredstorage.jmh.SegmentFetchBenchmark.fetch
+# Parameters: (fetchSize = 1mb, segmentSize = 16mb)
+
+# Run progress: 91.67% complete, ETA 00:00:08
+# Fork: 1 of 1
+# Preparing profilers: AsyncProfiler 
+# Warmup Iteration   1: log4j:WARN No appenders could be found for logger (org.apache.kafka.common.config.AbstractConfig).
+log4j:WARN Please initialize the log4j system properly.
+log4j:WARN See http://logging.apache.org/log4j/1.2/faq.html#noconfig for more info.
+260.779 ms/op
+Iteration   1: 172.141 ms/op
+                 async:              (text only)
+                 gc.alloc.rate:      95.914 MB/sec
+                 gc.alloc.rate.norm: 18609014.133 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            19.000 ms
+
+# Processing profiler results: AsyncProfiler 
+
+
+Result "io.aiven.kafka.tieredstorage.jmh.SegmentFetchBenchmark.fetch":
+  172.141 ms/op
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.SegmentFetchBenchmark.fetch:async":
+Async profiler results:
+  /home/jmh/aiven-jmh/runs/20261216-152318/async/io.aiven.kafka.tieredstorage.jmh.SegmentFetchBenchmark.fetch-AverageTime-fetchSize-1mb-segmentSize-16mb/jfr-cpu.jfr
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.SegmentFetchBenchmark.fetch:gc.alloc.rate":
+  95.914 MB/sec
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.SegmentFetchBenchmark.fetch:gc.alloc.rate.norm":
+  18609014.133 B/op
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.SegmentFetchBenchmark.fetch:gc.count":
+  2.000 counts
+
+Secondary result "io.aiven.kafka.tieredstorage.jmh.SegmentFetchBenchmark.fetch:gc.time":
+  19.000 ms
+
+
+# Run complete. Total time: 00:01:42
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                                            (encryption)  (fetchSize)  (object)  (rateLimit)  (segmentSize)  Mode  Cnt         Score   Error   Units
+GcsFetchBenchmark.fetch                                       N/A          N/A  manifest          N/A            N/A  avgt             56.846           ms/op
+GcsFetchBenchmark.fetch:async                                 N/A          N/A  manifest          N/A            N/A  avgt                NaN             ---
+GcsFetchBenchmark.fetch:gc.alloc.rate                         N/A          N/A  manifest          N/A            N/A  avgt             36.773          MB/sec
+GcsFetchBenchmark.fetch:gc.alloc.rate.norm                    N/A          N/A  manifest          N/A            N/A  avgt        2344350.091            B/op
+GcsFetchBenchmark.fetch:gc.count                              N/A          N/A  manifest          N/A            N/A  avgt                ≈ 0          counts
+GcsFetchBenchmark.fetch                                       N/A          N/A     index          N/A            N/A  avgt             51.250           ms/op
+GcsFetchBenchmark.fetch:async                                 N/A          N/A     index          N/A            N/A  avgt                NaN             ---
+GcsFetchBenchmark.fetch:gc.alloc.rate                         N/A          N/A     index          N/A            N/A  avgt             41.367          MB/sec
+GcsFetchBenchmark.fetch:gc.alloc.rate.norm                    N/A          N/A     index          N/A            N/A  avgt        2343754.857            B/op
+GcsFetchBenchmark.fetch:gc.count                              N/A          N/A     index          N/A            N/A  avgt                ≈ 0          counts
+GcsFetchBenchmark.fetch                                       N/A          N/A     chunk          N/A            N/A  avgt             63.719           ms/op
+GcsFetchBenchmark.fetch:async                                 N/A          N/A     chunk          N/A            N/A  avgt                NaN             ---
+GcsFetchBenchmark.fetch:gc.alloc.rate                         N/A          N/A     chunk          N/A            N/A  avgt             33.850          MB/sec
+GcsFetchBenchmark.fetch:gc.alloc.rate.norm                    N/A          N/A     chunk          N/A            N/A  avgt        2433397.266            B/op
+GcsFetchBenchmark.fetch:gc.count                              N/A          N/A     chunk          N/A            N/A  avgt                ≈ 0          counts
+GcsUploadBenchmark.upload                                    true          N/A  manifest          N/A           16mb  avgt            115.731           ms/op
+GcsUploadBenchmark.upload:async                              true          N/A  manifest          N/A           16mb  avgt                NaN             ---
+GcsUploadBenchmark.upload:gc.alloc.rate                      true          N/A  manifest          N/A           16mb  avgt            129.808          MB/sec
+GcsUploadBenchmark.upload:gc.alloc.rate.norm                 true          N/A  manifest          N/A           16mb  avgt       17082141.455            B/op
+GcsUploadBenchmark.upload:gc.count                           true          N/A  manifest          N/A           16mb  avgt                ≈ 0          counts
+GcsUploadBenchmark.upload                                    true          N/A   indexes          N/A           16mb  avgt            114.063           ms/op
+GcsUploadBenchmark.upload:async                              true          N/A   indexes          N/A           16mb  avgt                NaN             ---
+GcsUploadBenchmark.upload:gc.alloc.rate                      true          N/A   indexes          N/A           16mb  avgt            133.163          MB/sec
+GcsUploadBenchmark.upload:gc.alloc.rate.norm                 true          N/A   indexes          N/A           16mb  avgt       17345158.545            B/op
+GcsUploadBenchmark.upload:gc.count                           true          N/A   indexes          N/A           16mb  avgt                ≈ 0          counts
+GcsUploadBenchmark.upload                                    true          N/A       log          N/A           16mb  avgt            536.338           ms/op
+GcsUploadBenchmark.upload:async                              true          N/A       log          N/A           16mb  avgt                NaN             ---
+GcsUploadBenchmark.upload:gc.alloc.rate                      true          N/A       log          N/A           16mb  avgt             85.263          MB/sec
+GcsUploadBenchmark.upload:gc.alloc.rate.norm                 true          N/A       log          N/A           16mb  avgt       51283084.000            B/op
+GcsUploadBenchmark.upload:gc.count                           true          N/A       log          N/A           16mb  avgt                ≈ 0          counts
+GcsUploadBenchmark.upload                                   false          N/A  manifest          N/A           16mb  avgt            108.858           ms/op
+GcsUploadBenchmark.upload:async                             false          N/A  manifest          N/A           16mb  avgt                NaN             ---
+GcsUploadBenchmark.upload:gc.alloc.rate                     false          N/A  manifest          N/A           16mb  avgt            138.314          MB/sec
+GcsUploadBenchmark.upload:gc.alloc.rate.norm                false          N/A  manifest          N/A           16mb  avgt       17087134.087            B/op
+GcsUploadBenchmark.upload:gc.count                          false          N/A  manifest          N/A           16mb  avgt                ≈ 0          counts
+GcsUploadBenchmark.upload                                   false          N/A   indexes          N/A           16mb  avgt            106.527           ms/op
+GcsUploadBenchmark.upload:async                             false          N/A   indexes          N/A           16mb  avgt                NaN             ---
+GcsUploadBenchmark.upload:gc.alloc.rate                     false          N/A   indexes          N/A           16mb  avgt            143.350          MB/sec
+GcsUploadBenchmark.upload:gc.alloc.rate.norm                false          N/A   indexes          N/A           16mb  avgt       17214556.766            B/op
+GcsUploadBenchmark.upload:gc.count                          false          N/A   indexes          N/A           16mb  avgt                ≈ 0          counts
+GcsUploadBenchmark.upload                                   false          N/A       log          N/A           16mb  avgt            268.008           ms/op
+GcsUploadBenchmark.upload:async                             false          N/A       log          N/A           16mb  avgt                NaN             ---
+GcsUploadBenchmark.upload:gc.alloc.rate                     false          N/A       log          N/A           16mb  avgt             85.174          MB/sec
+GcsUploadBenchmark.upload:gc.alloc.rate.norm                false          N/A       log          N/A           16mb  avgt       25939921.684            B/op
+GcsUploadBenchmark.upload:gc.count                          false          N/A       log          N/A           16mb  avgt                ≈ 0          counts
+SegmentCopyBenchmark.copySegment                              N/A          N/A       N/A          off           16mb  avgt            785.777           ms/op
+SegmentCopyBenchmark.copySegment:async                        N/A          N/A       N/A          off           16mb  avgt                NaN             ---
+SegmentCopyBenchmark.copySegment:gc.alloc.rate                N/A          N/A       N/A          off           16mb  avgt             96.470          MB/sec
+SegmentCopyBenchmark.copySegment:gc.alloc.rate.norm           N/A          N/A       N/A          off           16mb  avgt       86007078.857            B/op
+SegmentCopyBenchmark.copySegment:gc.count                     N/A          N/A       N/A          off           16mb  avgt                ≈ 0          counts
+SegmentCopyBenchmark.copySegment                              N/A          N/A       N/A        aiven           16mb  avgt            755.571           ms/op
+SegmentCopyBenchmark.copySegment:async                        N/A          N/A       N/A        aiven           16mb  avgt                NaN             ---
+SegmentCopyBenchmark.copySegment:gc.alloc.rate                N/A          N/A       N/A        aiven           16mb  avgt             99.323          MB/sec
+SegmentCopyBenchmark.copySegment:gc.alloc.rate.norm           N/A          N/A       N/A        aiven           16mb  avgt       86138493.714            B/op
+SegmentCopyBenchmark.copySegment:gc.count                     N/A          N/A       N/A        aiven           16mb  avgt                ≈ 0          counts
+SegmentFetchBenchmark.fetch                                   N/A          1mb       N/A          N/A           16mb  avgt            172.141           ms/op
+SegmentFetchBenchmark.fetch:async                             N/A          1mb       N/A          N/A           16mb  avgt                NaN             ---
+SegmentFetchBenchmark.fetch:gc.alloc.rate                     N/A          1mb       N/A          N/A           16mb  avgt             95.914          MB/sec
+SegmentFetchBenchmark.fetch:gc.alloc.rate.norm                N/A          1mb       N/A          N/A           16mb  avgt       18609014.133            B/op
+SegmentFetchBenchmark.fetch:gc.count                          N/A          1mb       N/A          N/A           16mb  avgt              2.000          counts
+SegmentFetchBenchmark.fetch:gc.time                           N/A          1mb       N/A          N/A           16mb  avgt             19.000              ms
+
+Benchmark result is saved to /home/jmh/aiven-jmh/runs/20261216-152318/results/results-heap-2g-threads-1.json

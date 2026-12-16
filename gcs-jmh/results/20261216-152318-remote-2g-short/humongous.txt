@@ -1,0 +1,13 @@
+benchmark params                                                            ops humongous/op humongous MiB/op pauses/min        ms/op     alloc B/op   region
+GcsFetchBenchmark.fetch object=manifest,threads=1                            88         1.00             3.00       0.00        56.85        2344350       1M
+GcsFetchBenchmark.fetch object=index,threads=1                               98         1.00             3.00       0.00        51.25        2343755       1M
+GcsFetchBenchmark.fetch object=chunk,threads=1                               79         1.00             3.00       0.00        63.72        2433397       1M
+GcsUploadBenchmark.upload encryption=true,object=manifest,segmentSize=16mb,threads=1       44         2.00            18.00       0.00       115.73       17082141       1M
+GcsUploadBenchmark.upload encryption=true,object=indexes,segmentSize=16mb,threads=1       44         2.00            18.00       0.00       114.06       17345159       1M
+GcsUploadBenchmark.upload encryption=true,object=log,segmentSize=16mb,threads=1       10        10.00            58.00       0.00       536.34       51283084       1M
+GcsUploadBenchmark.upload encryption=false,object=manifest,segmentSize=16mb,threads=1       46         2.00            18.00       0.00       108.86       17087134       1M
+GcsUploadBenchmark.upload encryption=false,object=indexes,segmentSize=16mb,threads=1       47         2.00            18.00       0.00       106.53       17214557       1M
+GcsUploadBenchmark.upload encryption=false,object=log,segmentSize=16mb,threads=1       19         5.00            29.00       0.00       268.01       25939922       1M
+SegmentCopyBenchmark.copySegment rateLimit=off,segmentSize=16mb,threads=1        7        14.00            94.00       0.00       785.78       86007079       1M
+SegmentCopyBenchmark.copySegment rateLimit=aiven,segmentSize=16mb,threads=1        7        14.00            94.00       0.00       755.57       86138494       1M
+SegmentFetchBenchmark.fetch fetchSize=1mb,segmentSize=16mb,threads=1         30         3.70            16.03       0.00       172.14       18609014       1M

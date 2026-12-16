@@ -1,0 +1,4 @@
+1797430545026 59091 start WARMUP io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload encryption=true,object=manifest,segmentSize=1mb,threads=1
+1797430546052 59091 end WARMUP io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload encryption=true,object=manifest,segmentSize=1mb,threads=1 ops=4
+1797430546063 59091 start MEASUREMENT io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload encryption=true,object=manifest,segmentSize=1mb,threads=1
+1797430551181 59091 end MEASUREMENT io.aiven.kafka.tieredstorage.jmh.GcsUploadBenchmark.upload encryption=true,object=manifest,segmentSize=1mb,threads=1 ops=24
