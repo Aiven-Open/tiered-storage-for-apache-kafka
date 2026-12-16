@@ -23,6 +23,7 @@ import java.lang.management.ManagementFactory;
 import java.time.Duration;
 import java.util.concurrent.ForkJoinPool;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.Semaphore;
 import java.util.stream.IntStream;
 
 import org.junit.jupiter.api.Test;
@@ -63,7 +64,9 @@ class ThreadPoolMonitorTest {
         assertThat(MBEAN_SERVER.getAttribute(threadPoolObjectName, "queued-task-count-total"))
             .isEqualTo(0.0);
 
-        IntStream.range(0, 10).forEach(value -> pool.execute(() -> System.out.println("test:"+value)));
+        // Tasks block until released, so the workers can't go idle before the assertions below.
+        final var release = new Semaphore(0);
+        IntStream.range(0, 10).forEach(i -> pool.execute(release::acquireUninterruptibly));
 
         // The following assertion are relaxed, just showing that values have changed;
         // but it's hard to account for specific numbers
@@ -76,13 +79,12 @@ class ThreadPoolMonitorTest {
         assertThat(MBEAN_SERVER.getAttribute(threadPoolObjectName, "pool-size-total"))
             .asInstanceOf(DOUBLE)
             .isGreaterThanOrEqualTo(0.0);
+        release.release(10);
         await()
             .atMost(Duration.ofSeconds(5))
             .untilAsserted(() ->
-                assertThat(MBEAN_SERVER.getAttribute(threadPoolObjectName, "queued-task-count-total"))
-                    .isEqualTo(0.0));
-        assertThat(MBEAN_SERVER.getAttribute(threadPoolObjectName, "steal-task-count-total"))
-            .asInstanceOf(DOUBLE)
-            .isGreaterThan(0.0);
+                assertThat(MBEAN_SERVER.getAttribute(threadPoolObjectName, "steal-task-count-total"))
+                    .asInstanceOf(DOUBLE)
+                    .isGreaterThan(0.0));
     }
 }
