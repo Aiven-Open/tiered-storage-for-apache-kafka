@@ -51,7 +51,6 @@ class MemorySegmentIndexesCacheMetricsTest {
         final var cache = new MemorySegmentIndexesCache();
         cache.configure(Map.of(
             "size", "-1",
-            "retention.ms", "100",
             "thread.pool.size", "4"
         ));
 
@@ -72,13 +71,17 @@ class MemorySegmentIndexesCacheMetricsTest {
             .isEqualTo(1.0);
         assertThat(MBEAN_SERVER.getAttribute(objectName, "cache-misses-total"))
             .isEqualTo(1.0);
-        assertThat(MBEAN_SERVER.getAttribute(objectName, "cache-load-success-time-total"))
-            .asInstanceOf(DOUBLE)
-            .isGreaterThan(0);
-
-        // compute returning the present value unchanged is not a load, so only the miss counts
-        assertThat(MBEAN_SERVER.getAttribute(objectName, "cache-load-success-total"))
-            .isEqualTo(1.0);
+        // Caffeine records load stats in a callback on the loading future, which can run after get() returns.
+        // The second get is not a load, so only the miss counts.
+        await()
+            .atMost(Duration.ofSeconds(5))
+            .untilAsserted(() -> {
+                assertThat(MBEAN_SERVER.getAttribute(objectName, "cache-load-success-time-total"))
+                    .asInstanceOf(DOUBLE)
+                    .isGreaterThan(0);
+                assertThat(MBEAN_SERVER.getAttribute(objectName, "cache-load-success-total"))
+                    .isEqualTo(1.0);
+            });
         assertThat(MBEAN_SERVER.getAttribute(objectName, "cache-load-failure-time-total"))
             .isEqualTo(0.0);
 
