@@ -25,4 +25,18 @@ public interface ObjectUploader {
      * @return number of bytes uploaded
      */
     long upload(InputStream inputStream, ObjectKey key) throws StorageBackendException;
+
+    /**
+     * Same as {@link #upload(InputStream, ObjectKey)}, with the expected size of the content so that a backend can
+     * size its upload buffers up front. The hint is only an estimate: the whole stream is uploaded whatever its size.
+     *
+     * @param inputStream content to upload. Not closed as part of the upload.
+     * @param key         path to an object within a storage backend.
+     * @param sizeHint    expected number of bytes in {@code inputStream}, or a non-positive value if unknown.
+     * @return number of bytes uploaded
+     */
+    default long upload(final InputStream inputStream, final ObjectKey key, final long sizeHint)
+        throws StorageBackendException {
+        return upload(inputStream, key);
+    }
 }

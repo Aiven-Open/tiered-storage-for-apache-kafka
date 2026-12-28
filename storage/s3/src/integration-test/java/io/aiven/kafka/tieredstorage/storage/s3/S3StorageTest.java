@@ -113,26 +113,29 @@ public class S3StorageTest extends BaseStorageTest {
 
     @Test
     void partSizePassedToStream() throws IOException {
-        try (final var os = ((S3Storage) storage()).s3OutputStream(new TestObjectKey("test"))) {
+        try (final var os = ((S3Storage) storage()).s3OutputStream(new TestObjectKey("test"), -1)) {
             assertThat(os.partSize).isEqualTo(PART_SIZE);
         }
     }
 
     @Test
-    void logSegmentStreamStartsWithWholePart() throws IOException {
-        final var key = new TestObjectKey("prefix/topic-0/00000000000000000000-id.log");
-        try (final var os = ((S3Storage) storage()).s3OutputStream(key)) {
-            assertThat(os.bufferCapacity()).isEqualTo(PART_SIZE);
+    void streamWithoutSizeHintStartsWithWholePart() throws IOException {
+        // zero is treated as no hint, as the buffer cannot be empty
+        for (final long sizeHint : new long[] {-1, 0}) {
+            try (final var os = ((S3Storage) storage()).s3OutputStream(new TestObjectKey("test"), sizeHint)) {
+                assertThat(os.bufferCapacity()).isEqualTo(PART_SIZE);
+            }
         }
     }
 
     @Test
-    void otherObjectStreamsStartSmall() throws IOException {
-        for (final String suffix : List.of("indexes", "rsm-manifest")) {
-            final var key = new TestObjectKey("prefix/topic-0/00000000000000000000-id." + suffix);
-            try (final var os = ((S3Storage) storage()).s3OutputStream(key)) {
-                assertThat(os.bufferCapacity()).isEqualTo(S3UploadOutputStream.SMALL_OBJECT_BUFFER_SIZE);
-            }
+    void streamWithSizeHintStartsWithThatSizeUpToPartSize() throws IOException {
+        final var key = new TestObjectKey("test");
+        try (final var os = ((S3Storage) storage()).s3OutputStream(key, 100)) {
+            assertThat(os.bufferCapacity()).isEqualTo(100);
+        }
+        try (final var os = ((S3Storage) storage()).s3OutputStream(key, 3L * PART_SIZE)) {
+            assertThat(os.bufferCapacity()).isEqualTo(PART_SIZE);
         }
     }
 

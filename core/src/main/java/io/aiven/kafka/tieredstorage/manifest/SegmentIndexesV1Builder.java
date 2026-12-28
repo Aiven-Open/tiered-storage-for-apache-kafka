@@ -37,6 +37,11 @@ public class SegmentIndexesV1Builder {
         return this;
     }
 
+    // total size of the indexes added so far, in the order they are concatenated
+    public int size() {
+        return currentPosition;
+    }
+
     // for testing and logging purposes
     public List<IndexType> indexes() {
         final var indexTypes = new ArrayList<>(indexes.keySet());

@@ -365,7 +365,8 @@ public class RemoteStorageManager implements org.apache.kafka.server.log.remote.
             final var suffix = ObjectKeyFactory.Suffix.INDEXES;
             final ObjectKey key = objectKeyFactory.key(remoteLogSegmentMetadata, suffix);
             try (final var in = new SequenceInputStream(Collections.enumeration(indexes))) {
-                final var bytes = uploader.upload(in, key);
+                // the indexes are already transformed, so their size is exact
+                final var bytes = uploader.upload(in, key, segmentIndexBuilder.size());
                 metrics.recordObjectUpload(
                     remoteLogSegmentMetadata.remoteLogSegmentId().topicIdPartition().topicPartition(),
                     suffix,
@@ -539,8 +540,9 @@ public class RemoteStorageManager implements org.apache.kafka.server.log.remote.
         final ObjectKey manifestObjectKey =
             objectKeyFactory.key(remoteLogSegmentMetadata, ObjectKeyFactory.Suffix.MANIFEST);
 
-        try (final ByteArrayInputStream manifestContent = new ByteArrayInputStream(manifest.getBytes())) {
-            final var bytes = uploader.upload(manifestContent, manifestObjectKey);
+        final byte[] manifestBytes = manifest.getBytes();
+        try (final ByteArrayInputStream manifestContent = new ByteArrayInputStream(manifestBytes)) {
+            final var bytes = uploader.upload(manifestContent, manifestObjectKey, manifestBytes.length);
             metrics.recordObjectUpload(
                 remoteLogSegmentMetadata.remoteLogSegmentId().topicIdPartition().topicPartition(),
                 ObjectKeyFactory.Suffix.MANIFEST,

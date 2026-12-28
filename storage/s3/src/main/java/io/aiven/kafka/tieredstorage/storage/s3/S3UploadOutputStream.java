@@ -56,10 +56,6 @@ public class S3UploadOutputStream extends OutputStream {
 
     private static final Logger log = LoggerFactory.getLogger(S3UploadOutputStream.class);
 
-    // Small objects (manifest, indexes) start with a small buffer that doubles up to partSize as data arrives, so they
-    // do not take a whole part. Log segments start at partSize, see S3Storage.
-    static final int SMALL_OBJECT_BUFFER_SIZE = 256 * 1024;
-
     private final S3Client client;
     private ByteBuffer partBuffer;
     private final String bucketName;

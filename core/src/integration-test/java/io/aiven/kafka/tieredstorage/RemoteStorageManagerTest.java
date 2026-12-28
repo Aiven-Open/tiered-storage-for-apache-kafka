@@ -63,6 +63,9 @@ import io.aiven.kafka.tieredstorage.security.DataKeyAndAAD;
 import io.aiven.kafka.tieredstorage.security.EncryptedDataKey;
 import io.aiven.kafka.tieredstorage.security.RsaEncryptionProvider;
 import io.aiven.kafka.tieredstorage.storage.KeyNotFoundException;
+import io.aiven.kafka.tieredstorage.storage.ObjectKey;
+import io.aiven.kafka.tieredstorage.storage.StorageBackendException;
+import io.aiven.kafka.tieredstorage.storage.filesystem.FileSystemStorage;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -113,6 +116,8 @@ class RemoteStorageManagerTest extends RsaKeyAwareTest {
         "test/topic-AAAAAAAAAAAAAAAAAAAAAQ/7/00000000000000000023-AAAAAAAAAAAAAAAAAAAAAA.log";
     static final String TARGET_MANIFEST_FILE =
         "test/topic-AAAAAAAAAAAAAAAAAAAAAQ/7/00000000000000000023-AAAAAAAAAAAAAAAAAAAAAA.rsm-manifest";
+    static final String TARGET_INDEXES_FILE =
+        "test/topic-AAAAAAAAAAAAAAAAAAAAAQ/7/00000000000000000023-AAAAAAAAAAAAAAAAAAAAAA.indexes";
 
     static final SegmentCustomMetadataSerde CUSTOM_METADATA_SERDE = new SegmentCustomMetadataSerde();
 
@@ -195,7 +200,7 @@ class RemoteStorageManagerTest extends RsaKeyAwareTest {
         Files.createDirectories(cacheDir);
         final Map<String, String> config = new HashMap<>(Map.of(
             "chunk.size", Integer.toString(chunkSize),
-            "storage.backend.class", "io.aiven.kafka.tieredstorage.storage.filesystem.FileSystemStorage",
+            "storage.backend.class", SizeHintRecordingStorage.class.getName(),
             "key.prefix", "test/",
             "storage.root", targetDir.toString(),
             "compression.enabled", Boolean.toString(compression),
@@ -212,6 +217,7 @@ class RemoteStorageManagerTest extends RsaKeyAwareTest {
             config.put("encryption.key.pairs." + KEY_ENCRYPTION_KEY_ID + ".private.key.file", privateKeyPem.toString());
         }
         rsm.configure(config);
+        SizeHintRecordingStorage.SIZE_HINTS.clear();
 
         // Copy the segment.
         final Optional<Path> txnIndexPath = hasTxnIndex
@@ -227,6 +233,7 @@ class RemoteStorageManagerTest extends RsaKeyAwareTest {
         assertThat(customMetadata).isPresent();
         checkCustomMetadata(customMetadata.get());
         checkFilesInTargetDirectory();
+        checkUploadSizeHints();
         checkManifest(chunkSize, compression, encryption);
         if (encryption) {
             checkEncryption(compression);
@@ -234,6 +241,25 @@ class RemoteStorageManagerTest extends RsaKeyAwareTest {
         checkIndexContents(hasTxnIndex);
         checkFetching(chunkSize);
         checkDeletion();
+    }
+
+    // indexes and manifest are passed their exact size; log segments are uploaded without a hint
+    private void checkUploadSizeHints() throws IOException {
+        assertThat(SizeHintRecordingStorage.SIZE_HINTS).containsOnly(
+            Map.entry(TARGET_INDEXES_FILE, Files.size(targetDir.resolve(TARGET_INDEXES_FILE))),
+            Map.entry(TARGET_MANIFEST_FILE, Files.size(targetDir.resolve(TARGET_MANIFEST_FILE))));
+    }
+
+    // The RSM creates the storage from its class name, so the hints are recorded in a static map.
+    public static class SizeHintRecordingStorage extends FileSystemStorage {
+        static final Map<String, Long> SIZE_HINTS = new HashMap<>();
+
+        @Override
+        public long upload(final InputStream inputStream, final ObjectKey key, final long sizeHint)
+            throws StorageBackendException {
+            SIZE_HINTS.put(key.value(), sizeHint);
+            return super.upload(inputStream, key, sizeHint);
+        }
     }
 
     private void checkCustomMetadata(final RemoteLogSegmentMetadata.CustomMetadata customMetadata) {
