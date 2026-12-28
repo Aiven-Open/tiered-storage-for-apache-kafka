@@ -43,8 +43,6 @@ import software.amazon.awssdk.services.s3.model.ObjectIdentifier;
 
 public class S3Storage implements StorageBackend {
     private static final int MAX_DELETE_OBJECTS = 1000;
-    // The suffix ObjectKeyFactory gives log segments in core.
-    private static final String LOG_SEGMENT_SUFFIX = ".log";
 
     S3Client s3Client;
 
@@ -63,7 +61,13 @@ public class S3Storage implements StorageBackend {
 
     @Override
     public long upload(final InputStream inputStream, final ObjectKey key) throws StorageBackendException {
-        final var out = s3OutputStream(key);
+        return upload(inputStream, key, -1);
+    }
+
+    @Override
+    public long upload(final InputStream inputStream, final ObjectKey key, final long sizeHint)
+        throws StorageBackendException {
+        final var out = s3OutputStream(key, sizeHint);
         try (out) {
             inputStream.transferTo(out);
         } catch (final IOException e) {
@@ -73,14 +77,15 @@ public class S3Storage implements StorageBackend {
         return out.processedBytes();
     }
 
-    S3UploadOutputStream s3OutputStream(final ObjectKey key) {
+    S3UploadOutputStream s3OutputStream(final ObjectKey key, final long sizeHint) {
         return new S3UploadOutputStream(bucketName, key, storageClass, partSize,
-            initialBufferSize(key, partSize), s3Client);
+            initialBufferSize(partSize, sizeHint), s3Client);
     }
 
-    // Log segments fill whole parts; the other objects of a segment (indexes, manifest) are small.
-    static int initialBufferSize(final ObjectKey key, final int partSize) {
-        return key.value().endsWith(LOG_SEGMENT_SUFFIX) ? partSize : S3UploadOutputStream.SMALL_OBJECT_BUFFER_SIZE;
+    // With a size hint the buffer is allocated once; if more data arrives it still grows up to partSize.
+    // Without a hint the buffer is a whole part.
+    static int initialBufferSize(final int partSize, final long sizeHint) {
+        return sizeHint > 0 ? (int) Math.min(sizeHint, partSize) : partSize;
     }
 
     @Override
