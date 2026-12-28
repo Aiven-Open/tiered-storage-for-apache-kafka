@@ -86,4 +86,22 @@ public class FixedSizeChunkIndexBuilderTest extends ChunkIndexBuilderCommonTest 
         assertThat(index.findChunkForOriginalOffset(253)).isNull();
         assertThat(index.findChunkForOriginalOffset(254)).isNull();
     }
+
+    @Test
+    void findInFileOfMaxSize() {
+        // The last chunk ends beyond Integer.MAX_VALUE if counted as full-sized.
+        final int chunkSize = 4 * 1024 * 1024;
+        final var builder = new FixedSizeChunkIndexBuilder(chunkSize, Integer.MAX_VALUE, 100);
+        for (int i = 0; i < 511; i++) {
+            builder.addChunk(100);
+        }
+        final ChunkIndex index = builder.finish(50);
+
+        assertThat(index.chunks()).hasSize(512);
+        for (final Chunk chunk : index.chunks()) {
+            final int lastOffset = chunk.originalPosition + (chunk.originalSize - 1);
+            assertThat(index.findChunkForOriginalOffset(chunk.originalPosition)).isEqualTo(chunk);
+            assertThat(index.findChunkForOriginalOffset(lastOffset)).isEqualTo(chunk);
+        }
+    }
 }

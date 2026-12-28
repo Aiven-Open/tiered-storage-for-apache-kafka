@@ -91,7 +91,8 @@ public abstract class AbstractChunkIndex implements ChunkIndex {
             // |-----|-----|--*--|-----|-----
             //                ^
             //             offset
-            final int firstOffsetBeyondCurOriginalChunk = (chunkI + 1) * originalChunkSize;
+            // Long, because for the final chunk it may exceed Integer.MAX_VALUE.
+            final long firstOffsetBeyondCurOriginalChunk = (chunkI + 1L) * originalChunkSize;
             if (offset < firstOffsetBeyondCurOriginalChunk) {
                 break;
             }
