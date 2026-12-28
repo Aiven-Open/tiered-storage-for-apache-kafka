@@ -17,6 +17,7 @@
 package io.aiven.kafka.tieredstorage.manifest.index;
 
 import io.aiven.kafka.tieredstorage.Chunk;
+import io.aiven.kafka.tieredstorage.storage.BytesRange;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -124,5 +125,17 @@ public abstract class ChunkIndexBuilderCommonTest {
 
         assertThat(index.findChunkForOriginalOffset(NON_EMPTY_FILE_SIZE)).isNull();
         assertThat(index.findChunkForOriginalOffset(NON_EMPTY_FILE_SIZE + 1)).isNull();
+    }
+
+    @Test
+    void chunksForRangeStartingMidChunk() {
+        normalInitedChunkIndexBuilder.addChunk(113);
+        normalInitedChunkIndexBuilder.addChunk(113);
+        final ChunkIndex index = normalInitedChunkIndexBuilder.finish(113);
+
+        // The start offset in the first chunk (90) exceeds the size of the final chunk (50).
+        assertThat(index.chunksForRange(BytesRange.of(90, NON_EMPTY_FILE_SIZE - 1)))
+            .containsExactlyElementsOf(index.chunks());
+        assertThat(index.chunksForRange(BytesRange.of(NON_EMPTY_FILE_SIZE, NON_EMPTY_FILE_SIZE + 10))).isEmpty();
     }
 }

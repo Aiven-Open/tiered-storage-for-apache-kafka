@@ -112,13 +112,12 @@ public abstract class AbstractChunkIndex implements ChunkIndex {
 
     @Override
     public List<Chunk> chunksForRange(final BytesRange bytesRange) {
-        Chunk current;
         final var result = new ArrayList<Chunk>();
-        for (int i = bytesRange.firstPosition();
-             i <= bytesRange.lastPosition() && i < originalFileSize;
-             i += current.originalSize) {
-            current = findChunkForOriginalOffset(i);
+        int position = bytesRange.firstPosition();
+        while (position <= bytesRange.lastPosition() && position < originalFileSize) {
+            final Chunk current = findChunkForOriginalOffset(position);
             result.add(current);
+            position = current.originalPosition + current.originalSize;
         }
         return result;
     }
