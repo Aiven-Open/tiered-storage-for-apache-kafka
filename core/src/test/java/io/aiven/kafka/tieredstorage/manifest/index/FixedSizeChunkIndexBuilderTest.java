@@ -17,6 +17,7 @@
 package io.aiven.kafka.tieredstorage.manifest.index;
 
 import io.aiven.kafka.tieredstorage.Chunk;
+import io.aiven.kafka.tieredstorage.storage.BytesRange;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -103,5 +104,22 @@ public class FixedSizeChunkIndexBuilderTest extends ChunkIndexBuilderCommonTest 
             assertThat(index.findChunkForOriginalOffset(chunk.originalPosition)).isEqualTo(chunk);
             assertThat(index.findChunkForOriginalOffset(lastOffset)).isEqualTo(chunk);
         }
+    }
+
+    @Test
+    void chunksForRangeInFileOfMaxSize() {
+        final int chunkSize = 4 * 1024 * 1024;
+        final var builder = new FixedSizeChunkIndexBuilder(chunkSize, Integer.MAX_VALUE, 100);
+        for (int i = 0; i < 511; i++) {
+            builder.addChunk(100);
+        }
+        final ChunkIndex index = builder.finish(50);
+
+        // Starts at a chunk boundary, the end is clamped to Integer.MAX_VALUE, as in prefetching.
+        assertThat(index.chunksForRange(BytesRange.of(400 * chunkSize, Integer.MAX_VALUE)))
+            .containsExactlyElementsOf(index.chunks().subList(400, 512));
+        // Starts mid-chunk; the end is clamped to Integer.MAX_VALUE, as in prefetching.
+        assertThat(index.chunksForRange(BytesRange.of(400 * chunkSize + 5, Integer.MAX_VALUE)))
+            .containsExactlyElementsOf(index.chunks().subList(400, 512));
     }
 }
