@@ -32,7 +32,7 @@ public interface ObjectUploader {
      *
      * @param inputStream content to upload. Not closed as part of the upload.
      * @param key         path to an object within a storage backend.
-     * @param sizeHint    expected number of bytes in {@code inputStream}, or a negative value if unknown.
+     * @param sizeHint    expected number of bytes in {@code inputStream}, or a non-positive value if unknown.
      * @return number of bytes uploaded
      */
     default long upload(final InputStream inputStream, final ObjectKey key, final long sizeHint)
