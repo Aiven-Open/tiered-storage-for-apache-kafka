@@ -128,7 +128,7 @@ subprojects {
 
         awaitilityVersion = "4.4.0"
 
-        awsSdkVersion = "2.59.11"
+        awsSdkVersion = "2.61.9"
 
         gcpSdkVersion = "2.79.0"
 
