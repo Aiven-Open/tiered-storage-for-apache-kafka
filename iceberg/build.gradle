@@ -24,7 +24,7 @@ ext {
     // lines would make its pull requests conflict with each other.
     zstdVersion = "1.5.7-10"
 
-    lz4Version = "1.8.0"
+    lz4Version = "1.8.1"
 
     icebergVersion = "1.12.0"
 
