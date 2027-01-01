@@ -22,7 +22,7 @@ base.archivesName = "iceberg"
 ext {
     // Keep a blank line between the versions: Dependabot bumps one line at a time, and neighbouring
     // lines would make its pull requests conflict with each other.
-    zstdVersion = "1.5.7-10"
+    zstdVersion = "1.6.0-3"
 
     lz4Version = "1.8.0"
 

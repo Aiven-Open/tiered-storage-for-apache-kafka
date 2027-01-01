@@ -26,7 +26,7 @@ ext {
 
     caffeineVersion = "3.3.1"
 
-    zstdVersion = "1.5.7-10"
+    zstdVersion = "1.6.0-3"
     // Oldest versions that Kafka ships. The broker provides snappy and lz4 at runtime.
     snappyVersion = "1.1.10.5"
     lz4Version = "1.8.0"
